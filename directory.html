@@ -39,6 +39,7 @@
       <div class="wrap">
         <h1>Use-case directory</h1>
         <nav class="jump" aria-label="Jump to a section"><a href="#screening">Screening</a> <a href="#lease-start">Lease start</a> <a href="#late-rent">Late rent</a> <a href="#move-out">Move-out &amp; deposits</a> <a href="#maintenance">Maintenance</a> <a href="#str-vs-ltr">STR vs long-term</a> <a href="#eviction">Eviction</a> <a href="#insurance">Insurance</a> <a href="#tax-records">Tax &amp; records</a> <a href="#licensing">Licensing</a> <a href="#turnovers">Turnovers</a> <a href="#leases-renewals">Leases &amp; renewals</a></nav>
+        <form class="dir-search" role="search" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search the directory" autocomplete="off"></form>
         <p class="lede">
           Pick the job you’re doing this week. Each card has the forms, a checklist,
           and local notes (Tahlequah / Wagoner / Tulsa). Full playbooks are linked
@@ -48,16 +49,10 @@
           Informational only — not legal, tax, or insurance advice. Oklahoma rules
           and local ordinances change; verify before you act.
         </p>
-        <p class="muted">Statute-cited answers for late rent, deposits, entry, and evictions: <a href="https://rentstatute.com/">RentStatute</a>, free Oklahoma landlord-law pages that cite the statute. Start with the <a href="https://rentstatute.com/oklahoma/">Oklahoma Landlord-Tenant Act guide</a>, the <a href="https://rentstatute.com/oklahoma/late-rent-5-day-notice/">5-day late-rent notice</a>, or <a href="https://rentstatute.com/oklahoma/security-deposit/">security deposit rules</a>.</p>
-
-<aside class="notice" role="note" id="law-watch-2026">
-  <p><strong>2026 law watch:</strong> No bill from Oklahoma’s 2026 session changed the Residential Landlord and Tenant Act or the eviction statutes. Several were proposed. None became law. (Last checked 2026-10-26.)</p>
-  <p><a href="https://rentstatute.com/oklahoma/landlord-tenant-law-2026/">Did the law change in 2026? See the bill-by-bill status on RentStatute →</a></p>
-</aside>
       </div>
     </section>
 
-    <figure class="photo-band" aria-hidden="true"><img src="img/tallgrass-prairie-overlook-osage.webp" alt="" fetchpriority="high" decoding="async"></figure>
+    <figure class="photo-band photo-band--dir" aria-hidden="true"><img src="img/tallgrass-prairie-overlook-osage.webp" alt="" fetchpriority="high" decoding="async"></figure>
 
     <section class="section" style="padding-top:0">
       <div class="wrap">
@@ -474,6 +469,14 @@
             </div>
           </div>
         </details>
+        <div class="dir-intro">
+        <p class="muted">Statute-cited answers for late rent, deposits, entry, and evictions: <a href="https://rentstatute.com/">RentStatute</a>, free Oklahoma landlord-law pages that cite the statute. Start with the <a href="https://rentstatute.com/oklahoma/">Oklahoma Landlord-Tenant Act guide</a>, the <a href="https://rentstatute.com/oklahoma/late-rent-5-day-notice/">5-day late-rent notice</a>, or <a href="https://rentstatute.com/oklahoma/security-deposit/">security deposit rules</a>.</p>
+
+        <aside class="notice" role="note" id="law-watch-2026">
+  <p><strong>2026 law watch:</strong> No bill from Oklahoma’s 2026 session changed the Residential Landlord and Tenant Act or the eviction statutes. Several were proposed. None became law. (Last checked 2026-10-26.)</p>
+  <p><a href="https://rentstatute.com/oklahoma/landlord-tenant-law-2026/">Did the law change in 2026? See the bill-by-bill status on RentStatute →</a></p>
+</aside>
+        </div>
 
       </div>
     </section>
@@ -488,5 +491,6 @@
   </footer>
 <script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView()}}window.addEventListener("hashchange",o);document.addEventListener("DOMContentLoaded",o)})();</script>
+<script>(function(){var q=document.getElementById("dir-q");if(!q)return;var ds=[].slice.call(document.querySelectorAll("details.usecase"));q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();ds.forEach(function(d){var hit=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.hidden=!hit;d.open=!!v&&hit&&v.length>2})})})();</script>
 </body>
 </html>

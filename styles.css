@@ -201,3 +201,17 @@ a.card:hover,.card:has(a):hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){a.card:hover,.card:has(a):hover{transform:none}}
 details.usecase{scroll-margin-top:90px}
 .hero aside.notice a{color:#7a5c1f}
+
+/* ===== A+ follow-up (Nov 28): directory search, intro blocks moved below the jump list ===== */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dir-search{margin:0 0 1.25rem;max-width:32rem}
+.dir-search input{width:100%;font:inherit;font-size:1rem;padding:.75rem 1rem;border-radius:999px;border:0;background:#fffdf8;color:var(--ink)}
+.dir-search input::placeholder{color:#5f6b62}
+.dir-search input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dir-intro{max-width:46rem;margin:0 0 1.5rem}
+.dir-intro .notice{margin:1rem 0 0;padding:.75rem 1rem}
+.dir-intro .notice p{margin:0 0 .35rem}
+details.usecase[hidden]{display:none}
+.photo-band--dir{display:none}
+.photo-band--dir + .section{padding-top:2rem!important}
+.dir-intro{margin:1.5rem 0 0}
