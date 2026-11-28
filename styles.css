@@ -235,6 +235,9 @@ details.usecase[hidden]{display:none}
 .hero--home .who li:not(:last-child)::after{margin:0 .4rem}
 }
 
+/* Spacing fix (Nov 28): playbook pages with no photo band - first section clears the hero. CSS only, no wording */
+.hero--inner + .section{padding-top:2.75rem!important}
+@media (max-width:600px){.hero--inner + .section{padding-top:2rem!important}}
 /* HOA/STR page only (Nov 28): long side notice made the title row tall. Notice spans title+lede rows; last-verified aligns to the lede bottom. CSS only, no wording */
 @media (min-width:900px){
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > h1{grid-row:2}
