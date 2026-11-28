@@ -154,3 +154,50 @@ details.usecase[open] summary::after{background:var(--gold);color:var(--forest)}
 
 .breadcrumb{font-size:.85rem;margin:0 0 .6rem;opacity:.85}
 .breadcrumb a{color:inherit;text-decoration:underline}
+
+/* ===== Looks fixes 1-9 (Nov 28, 2026; refactoring-ui grade) ===== */
+/* 1 home hero: two columns, photo in the right column */
+@media(min-width:900px){.hero--home .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}}
+.hero--home h1{font-size:clamp(2.4rem,5vw,4rem)}
+.hero-photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--forest-2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* 2 compact inner-page hero */
+.hero--inner{padding:2.5rem 0 2rem}
+.hero--inner h1{font-size:clamp(2rem,4vw,3rem);max-width:22ch}
+.hero--inner + .photo-band{height:clamp(96px,10vw,128px)}
+.hero--inner .lede{font-size:clamp(1.02rem,1.6vw,1.15rem);margin-bottom:1rem;max-width:44rem}
+.hero--inner .muted{font-size:.95rem}
+.hero--inner p.notice{margin-bottom:.6rem}
+.hero--inner aside.notice{padding:.75rem 1rem;margin:1rem 0 0;max-width:44rem}
+.hero--inner aside.notice p{margin:0 0 .35rem}
+/* 3 one quiet disclaimer line; law watch keeps only a left bar */
+.notice{border:0;border-left:4px solid var(--clay)}
+.hero p.notice{background:none;border:0;padding:0;border-radius:0;color:#c9d6cc;font-size:.9rem;margin:0 0 1rem}
+/* 4 cards: no border, soft shadow */
+.card{border:0;background:#fffdf8;box-shadow:0 1px 3px rgba(19,39,29,.08)}
+details.usecase{border:0;background:#fffdf8;box-shadow:0 1px 3px rgba(19,39,29,.08)}
+/* 5 chips become one muted line (same words) */
+.who{gap:0;margin:0 0 1.75rem}
+.who li{border:0!important;background:none!important;padding:0;border-radius:0;color:#c9d6cc;font-size:.95rem}
+.who li:not(:last-child)::after{content:"·";margin:0 .55rem}
+/* 6 hover lift only where clickable */
+.card{transition:box-shadow .25s}
+.card:hover{transform:none}
+a.card:hover,.card:has(a):hover{transform:translateY(-2px)}
+/* 7 directory jump list */
+.jump{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:0 0 1.25rem;font-size:.95rem}
+.jump a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.jump a:hover{color:#e0bd78}
+/* 9 second home photo band shrunk */
+.photo-band--inset{height:clamp(120px,16vw,200px)}
+/* 8 phone */
+@media(max-width:600px){
+  .photo-band,.hero-photo{display:none}
+  .hero{padding:2rem 0 2rem}
+  .hero .btn-row{flex-wrap:nowrap;gap:.5rem}
+  .hero .btn-row .btn{font-size:.95rem;padding:.7rem 1rem}
+  .hero .btn::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){a.card:hover,.card:has(a):hover{transform:none}}
+details.usecase{scroll-margin-top:90px}
+.hero aside.notice a{color:#7a5c1f}
