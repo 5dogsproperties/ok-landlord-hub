@@ -263,3 +263,10 @@ html:has(link[rel="canonical"][href$="/turnover-cleaning-checklist.html"]) .phot
 .section .muted.verified-note{font-size:.95rem;margin:0 0 1.75rem}
 /* 5: cards that are not links get no hover shadow */
 .card:not(:has(a)):hover{box-shadow:0 1px 3px rgba(19,39,29,.08)}
+
+/* Regrade fixes (Nov 28) - layout only, no wording changes. Each rule is scoped to one page. */
+/* L3 support: entry-notice "Page updated / How we check" lines now sit below the short answer, outside the hero */
+html:has(link[rel="canonical"][href$="/entry-notice.html"]) .section > .wrap > p.muted{font-size:.95rem;margin:0 0 .75rem}
+html:has(link[rel="canonical"][href$="/entry-notice.html"]) .section > .wrap > p.muted:first-of-type{margin-top:1.5rem}
+/* L2: sponsor page photo band same height as the playbook bands (was clamp(220px,42vw,520px)) */
+html:has(link[rel="canonical"][href$="/sponsorship.html"]) .photo-band{height:clamp(96px,10vw,128px)}

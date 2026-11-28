@@ -492,6 +492,6 @@
   </footer>
 <script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView()}}window.addEventListener("hashchange",o);document.addEventListener("DOMContentLoaded",o)})();</script>
-<script>(function(){var q=document.getElementById("dir-q");if(!q)return;var ds=[].slice.call(document.querySelectorAll("details.usecase"));q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();ds.forEach(function(d){var hit=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.hidden=!hit;d.open=!!v&&hit&&v.length>2});var e=document.getElementById("dir-empty");if(e)e.hidden=!ds.every(function(d){return d.hidden})})})();</script>
+<script>(function(){var q=document.getElementById("dir-q");if(!q)return;var ds=[].slice.call(document.querySelectorAll("details.usecase"));q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();var th=v?ds.filter(function(d){return d.querySelector("summary").textContent.toLowerCase().indexOf(v)>-1}):[];ds.forEach(function(d){var hit=!v||(th.length?th.indexOf(d)>-1:d.textContent.toLowerCase().indexOf(v)>-1);d.hidden=!hit;d.open=!!v&&hit&&v.length>2});var e=document.getElementById("dir-empty");if(e)e.hidden=!ds.every(function(d){return d.hidden})})})();</script>
 </body>
 </html>
