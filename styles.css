@@ -234,3 +234,7 @@ details.usecase[hidden]{display:none}
 .hero--home .who li{font-size:.84rem;white-space:nowrap}
 .hero--home .who li:not(:last-child)::after{margin:0 .4rem}
 }
+
+/* Spacing fix (Nov 28): playbook pages with no photo band - first section clears the hero. CSS only, no wording */
+.hero--inner + .section{padding-top:2.75rem!important}
+@media (max-width:600px){.hero--inner + .section{padding-top:2rem!important}}
