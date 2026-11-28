@@ -245,3 +245,20 @@ html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .h
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .notice{grid-row:2 / 4;align-self:start;margin-top:.4rem}
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .muted{grid-row:4;align-self:end}
 }
+
+/* Research second-opinion 5 fixes (Nov 28) - layout only, no wording changes */
+/* 1: icons were set by card position; keep them only on the home "What you get" grid, where the order matches */
+.card::before{display:none}
+.hero--home + .section .card::before{display:block}
+/* 2: directory hero uses the right half at >=900px (notice in a side column, same wording) */
+@media (min-width:900px){
+html:has(link[rel="canonical"][href$="/directory.html"]) .hero--inner .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:3.5rem;align-items:start}
+html:has(link[rel="canonical"][href$="/directory.html"]) .hero--inner .wrap > *{grid-column:1}
+html:has(link[rel="canonical"][href$="/directory.html"]) .hero--inner .wrap > .notice{grid-column:2;grid-row:1 / span 4;align-self:center;margin:0;padding:.2rem 0 .6rem 1.1rem;border-left:3px solid rgba(201,162,74,.7)}
+}
+/* 3: turnover desktop first screen reaches the checklist (photo band dropped on this page) */
+html:has(link[rel="canonical"][href$="/turnover-cleaning-checklist.html"]) .photo-band{display:none}
+/* 4: eviction "last verified" line moved below step 1 (HTML position only); style it for the light section */
+.section .muted.verified-note{font-size:.95rem;margin:0 0 1.75rem}
+/* 5: cards that are not links get no hover shadow */
+.card:not(:has(a)):hover{box-shadow:0 1px 3px rgba(19,39,29,.08)}
