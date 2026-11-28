@@ -217,3 +217,20 @@ details.usecase[hidden]{display:none}
 .dir-intro{margin:1.5rem 0 0}
 .dir-empty{color:#c9d6cc;font-size:.95rem;margin:-.5rem 0 1rem}
 .dir-empty[hidden]{display:none}
+
+/* Last 2 looks fixes (Nov 28) - CSS only, no wording */
+/* A: playbook hero fills the right half at >=900px (notice + last-verified in a side column) */
+@media (min-width:900px){
+.hero--inner .wrap:has(> .breadcrumb){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:3.5rem;grid-auto-flow:row dense;align-items:start}
+.hero--inner .wrap:has(> .breadcrumb) > *{grid-column:1}
+.hero--inner .wrap:has(> .breadcrumb) > .breadcrumb{grid-column:1 / -1}
+.hero--inner .wrap:has(> .breadcrumb) > .notice,.hero--inner .wrap:has(> .breadcrumb) > .muted{grid-column:2;margin:0;padding-left:1.1rem;border-left:3px solid rgba(201,162,74,.7)}
+.hero--inner .wrap:has(> .breadcrumb) > .notice{align-self:end;padding-top:.2rem;padding-bottom:.6rem}
+.hero--inner .wrap:has(> .breadcrumb) > .muted{font-size:.9rem;padding-top:.6rem}
+.hero--inner .wrap:has(> .breadcrumb) > h1{max-width:none}
+}
+/* B: phone home who-list fits in 2 lines */
+@media (max-width:600px){
+.hero--home .who li{font-size:.84rem;white-space:nowrap}
+.hero--home .who li:not(:last-child)::after{margin:0 .4rem}
+}
