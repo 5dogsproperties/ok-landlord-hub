@@ -384,3 +384,11 @@ h1,h2,h3,.card h3 a,details.usecase summary,.local-notes,.notice{color:var(--ink
 .sponsor-label,.sponsor-logo,.sponsor-note{color:var(--muted)}
 .hero p.notice{color:var(--on-dark-2)}
 .hero--inner .notice a{color:var(--gold)}
+
+/* Round 5 (Nov 28): fair-housing desktop short answer must end above the 800px fold.
+   Photo-band 128→104px and the following section padding 2.5rem→1.5rem (40px total).
+   Scoped to this page at ≥900px. CSS only; no wording. */
+@media (min-width:900px){
+html:has(link[rel="canonical"][href$="/fair-housing-families.html"]) .hero--inner + .photo-band{height:104px}
+html:has(link[rel="canonical"][href$="/fair-housing-families.html"]) .photo-band + .section{padding-top:1.5rem!important}
+}
