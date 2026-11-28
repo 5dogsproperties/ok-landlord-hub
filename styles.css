@@ -351,7 +351,7 @@ h2[id]{scroll-margin-top:84px}
 .toc summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 .toc ul{margin:.6rem 0 0;padding:0;list-style:none;columns:2;column-gap:2rem;font-size:.92rem}
 .toc li{break-inside:avoid;margin:0 0 .35rem}
-@media (min-width:900px){.hero--inner .wrap:has(> .breadcrumb) > .toc{grid-column:1}}
+@media (min-width:900px){.hero--inner .wrap:has(> .breadcrumb) > .toc{grid-column:2;margin:0;padding-left:1.1rem}}
 @media (max-width:600px){.toc{margin-top:.6rem}.toc ul{columns:1}}
 /* R4: pet-fee table on phone - edge shade (scroll-aware, no JS) + a caption cue */
 .scroll-cue{display:none}
@@ -367,10 +367,10 @@ main table{background:
 @media (max-width:600px){.nav{gap:0}.nav a{font-size:.9rem;padding:.4rem .5rem}}
 /* R2: HOA phone - tighter lede leading and hero spacing so the first heading ends above the 844px fold (no wording change) */
 @media (max-width:600px){
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner{padding:1.25rem 0 1rem}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .lede{line-height:1.4;margin-bottom:.6rem}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner p.notice{line-height:1.4;margin-bottom:.4rem}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner + .section{padding-top:1.25rem!important}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner{padding:1.25rem 0 .75rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .lede{line-height:1.35;margin-bottom:.5rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner p.notice{line-height:1.35;margin-bottom:.4rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner + .section{padding-top:1rem!important}
 }
 /* R6: text colours - 3 per surface. Dark (forest): white, #d7e0d4, gold accent. Light (sand/card): ink #16222b, muted #4a5862, teal links. Contrast re-measured after this block. */
 :root{--on-dark-1:#d7e0d4;--on-dark-2:#d7e0d4;--on-dark-3:#d7e0d4}
