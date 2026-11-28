@@ -244,7 +244,6 @@ html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .h
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb){grid-template-rows:auto auto auto auto 1fr}
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .lede{grid-row:3 / 6}
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .notice{grid-row:2 / 4;align-self:start;margin-top:.4rem}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .muted{grid-row:4;align-self:start;margin-top:1.25rem}
 }
 
 /* Research second-opinion 5 fixes (Nov 28) - layout only, no wording changes */
@@ -267,9 +266,53 @@ html:has(link[rel="canonical"][href$="/turnover-cleaning-checklist.html"]) .phot
 /* Regrade fixes (Nov 28) - layout only, no wording changes. Each rule is scoped to one page. */
 /* L3 support: entry-notice "Page updated / How we check" lines now sit below the short answer, outside the hero */
 html:has(link[rel="canonical"][href$="/entry-notice.html"]) .section > .wrap > p.muted{font-size:.95rem;margin:0 0 .75rem}
-html:has(link[rel="canonical"][href$="/entry-notice.html"]) .section > .wrap > p.muted:first-of-type{margin-top:1.5rem}
+html:has(link[rel="canonical"][href$="/entry-notice.html"]) .card-grid + p.muted{margin-top:1.5rem}
 /* L2: sponsor page photo band same height as the playbook bands (was clamp(220px,42vw,520px)) */
 html:has(link[rel="canonical"][href$="/sponsorship.html"]) .photo-band{height:clamp(96px,10vw,128px)}
+
+/* A+ fixes (Nov 28, PR A) - layout only, no wording changes */
+/* L1/L2: phone playbook heroes are shorter so the first section heading is on the first screen (type sizes only; same words) */
+@media (max-width:600px){
+.hero--inner{padding:1.5rem 0 1.25rem}
+.hero--inner .breadcrumb{margin-bottom:.4rem}
+.hero--inner h1{line-height:1.1;margin-bottom:.75rem}
+.hero--inner .lede{font-size:1rem;line-height:1.5;margin-bottom:.75rem}
+.hero--inner p.notice{font-size:.84rem;line-height:1.45;margin-bottom:.5rem}
+.hero--inner .muted{font-size:.84rem;line-height:1.45}
+.hero--inner + .section,.hero--inner + .photo-band + .section{padding-top:1.5rem!important}
+}
+/* L1 HOA: the "Legal points checked" line now sits after the "What this does not mean" list (HTML position only, same bytes) */
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .section > .wrap > ul + p.muted{font-size:.95rem;margin:1rem 0 1.75rem}
+/* HOA desktop: with only the notice left in the side column, a narrower side column, centred on the title and lede, keeps the two columns balanced */
+@media (min-width:900px){
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb){grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr)}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .lede{max-width:none}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .notice{grid-row:2 / 6;align-self:center;margin-top:0}
+}
+/* About: hero right half shows the page photo (same image as the band below, which is then hidden) at >=900px */
+@media (min-width:900px){
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:1fr auto auto 1fr;column-gap:3.5rem}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner .wrap > h1{grid-row:2}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner .wrap > .lede{grid-row:3;margin-bottom:0}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner .wrap > *{grid-column:1}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner .wrap::after{content:"";grid-column:2;grid-row:1 / 5;aspect-ratio:16 / 9;border-radius:16px;background:var(--forest-2) url("img/illinois-river-tenkiller-bluffs.webp") center / cover no-repeat}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner + .photo-band{display:none}
+html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner + .photo-band + .section{padding-top:2.75rem!important}
+}
+/* L6: home desktop intro under "What you get" clears the fold */
+@media (min-width:900px){.hero--home{padding-bottom:3rem}}
+/* L7: three light tints on forest (was 9 near-identical values); logo 800 -> 700 (the only 800 left; hero titles are 600) */
+:root{--on-dark-1:#e6f1f3;--on-dark-2:#d7e0d4;--on-dark-3:#c9d6cc}
+.logo{font-weight:700}
+.nav a,.site-footer a,.contact-box{color:var(--on-dark-1)}
+.hero .lede,.hero .muted{color:var(--on-dark-2)}
+.hero p.notice,.who li,.dir-empty,.logo span,.contact-box .muted,.site-footer{color:var(--on-dark-3)}
+/* L0: the pet-fee table had no styles and pushed the phone page 58px sideways (scrollWidth 448 at 390); it now scrolls inside its own box */
+.section table{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 1.5rem}
+.section th,.section td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--border)}
+.section th{font-weight:700}
+main table{max-width:100%}
+@media (max-width:600px){main table{display:block;overflow-x:auto;font-size:.85rem}}
 
 /* Sponsor offer (draft for John, Nov 28) - sponsorship page only */
 .hero--sponsor .btn-row{margin-top:1.5rem}
