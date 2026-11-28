@@ -234,3 +234,11 @@ details.usecase[hidden]{display:none}
 .hero--home .who li{font-size:.84rem;white-space:nowrap}
 .hero--home .who li:not(:last-child)::after{margin:0 .4rem}
 }
+
+/* HOA/STR page only (Nov 28): long side notice made the title row tall. Notice spans title+lede rows; last-verified aligns to the lede bottom. CSS only, no wording */
+@media (min-width:900px){
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > h1{grid-row:2}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .lede{grid-row:3 / 5}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .notice{grid-row:2 / 4;align-self:start;margin-top:.4rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .muted{grid-row:4;align-self:end}
+}
