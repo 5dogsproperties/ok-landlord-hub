@@ -238,10 +238,11 @@ details.usecase[hidden]{display:none}
 /* Spacing fix (Nov 28): playbook pages with no photo band - first section clears the hero. CSS only, no wording */
 .hero--inner + .section{padding-top:2.75rem!important}
 @media (max-width:600px){.hero--inner + .section{padding-top:2rem!important}}
-/* HOA/STR page only (Nov 28): long side notice made the title row tall. Notice spans title+lede rows; last-verified aligns to the lede bottom. CSS only, no wording */
+/* HOA/STR page only (Nov 28): long side notice made the title row tall. Notice spans title+lede rows; last-verified sits right under the notice (no right-column gap). CSS only, no wording */
 @media (min-width:900px){
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > h1{grid-row:2}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .lede{grid-row:3 / 5}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb){grid-template-rows:auto auto auto auto 1fr}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .lede{grid-row:3 / 6}
 html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .notice{grid-row:2 / 4;align-self:start;margin-top:.4rem}
-html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .muted{grid-row:4;align-self:end}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .wrap:has(> .breadcrumb) > .muted{grid-row:4;align-self:start;margin-top:1.25rem}
 }
