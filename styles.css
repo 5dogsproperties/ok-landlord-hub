@@ -331,3 +331,56 @@ main table{max-width:100%}
 .hero--sponsor .sponsor-sample{margin:0;justify-self:end;width:100%}
 }
 @media (max-width:600px){.hero--sponsor .sponsor-sample{display:none}}
+
+/* ===== A+ round 4 (Nov 28) - layout, labels and colour only; no legal wording ===== */
+/* R1: home hero, desktop - shorter top section so the "What you get" cards start above the fold at 1280x800 */
+@media (min-width:900px){
+.hero--home{padding:2.75rem 0 2.25rem}
+.hero--home h1{font-size:clamp(2.4rem,4.2vw,3.5rem);max-width:none}
+.hero--home .hero-photo{aspect-ratio:16/10}
+.hero--home .lede{margin-bottom:1.1rem}
+.hero--home .who{margin-bottom:1.25rem}
+}
+/* R3: "On this page" jump list (headings only) */
+h2[id]{scroll-margin-top:84px}
+.toc{margin:1rem 0 0;max-width:44rem}
+.toc summary{cursor:pointer;display:inline-block;font-size:.95rem;font-weight:600;color:var(--gold);list-style:none;text-decoration:underline;text-underline-offset:3px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:" ▾"}
+.toc[open] summary::after{content:" ▴"}
+.toc summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.toc ul{margin:.6rem 0 0;padding:0;list-style:none;columns:2;column-gap:2rem;font-size:.92rem}
+.toc li{break-inside:avoid;margin:0 0 .35rem}
+@media (min-width:900px){.hero--inner .wrap:has(> .breadcrumb) > .toc{grid-column:2;margin:0;padding-left:1.1rem}}
+@media (max-width:600px){.toc{margin-top:.6rem}.toc ul{columns:1}}
+/* R4: pet-fee table on phone - edge shade (scroll-aware, no JS) + a caption cue */
+.scroll-cue{display:none}
+@media (max-width:600px){
+.scroll-cue{display:block;margin:0 0 .35rem;font-size:.85rem;color:var(--muted)}
+main table{background:
+  linear-gradient(90deg,var(--sand),var(--sand)) left center/20px 100% no-repeat local,
+  linear-gradient(270deg,var(--sand),var(--sand)) right center/20px 100% no-repeat local,
+  linear-gradient(90deg,rgba(19,39,29,.22),rgba(19,39,29,0)) left center/16px 100% no-repeat scroll,
+  linear-gradient(270deg,rgba(19,39,29,.22),rgba(19,39,29,0)) right center/16px 100% no-repeat scroll}
+}
+/* R5: phone nav keeps one row now that the last item reads "Sponsor the hub" */
+@media (max-width:600px){.nav{gap:0}.nav a{font-size:.9rem;padding:.4rem .5rem}}
+/* R2: HOA phone - tighter lede leading and hero spacing so the first heading ends above the 844px fold (no wording change) */
+@media (max-width:600px){
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner{padding:1.25rem 0 .75rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner .lede{line-height:1.35;margin-bottom:.5rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner p.notice{line-height:1.35;margin-bottom:.4rem}
+html:has(link[rel="canonical"][href$="/oklahoma-hoa-short-term-rental.html"]) .hero--inner + .section{padding-top:1rem!important}
+}
+/* R6: text colours - 3 per surface. Dark (forest): white, #d7e0d4, gold accent. Light (sand/card): ink #16222b, muted #4a5862, teal links. Contrast re-measured after this block. */
+:root{--on-dark-1:#d7e0d4;--on-dark-2:#d7e0d4;--on-dark-3:#d7e0d4}
+.nav a,.site-footer a,.photo-credit,.contact-box,.hero .muted,.hero .lede,.logo span,.breadcrumb a{color:var(--on-dark-2)}
+h1,h2,h3,.card h3 a,details.usecase summary,.local-notes,.notice{color:var(--ink)}
+.btn-outline{color:var(--ink)!important}
+.hero .btn-outline{color:#fff!important}
+.btn-outline:hover{color:#fff!important}
+.usecase-body h4{color:var(--muted)}
+.dir-search input::placeholder{color:var(--muted)}
+.sponsor-label,.sponsor-logo,.sponsor-note{color:var(--muted)}
+.hero p.notice{color:var(--on-dark-2)}
+.hero--inner .notice a{color:var(--gold)}
