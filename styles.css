@@ -313,3 +313,21 @@ html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner + .photo-band 
 .section th{font-weight:700}
 main table{max-width:100%}
 @media (max-width:600px){main table{display:block;overflow-x:auto;font-size:.85rem}}
+
+/* Sponsor offer (draft for John, Nov 28) - sponsorship page only */
+.hero--sponsor .btn-row{margin-top:1.5rem}
+.sponsor-sample{margin:2rem 0 0;max-width:30rem}
+.sponsor-sample figcaption{font-size:.84rem;color:var(--on-dark-3,#c9d6cc);margin:0 0 .5rem}
+.sponsor-box{border:1px solid #d6d3c4;border-left:4px solid #b8860b;border-radius:8px;padding:1rem 1.1rem;margin:0;background:#fffdf5;color:var(--ink)}
+.sponsor-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .5rem;color:#6b5c30}
+.sponsor-row{display:flex;gap:1rem;align-items:flex-start}
+.sponsor-logo{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.75rem;color:#5f6b62;border:1px dashed #b9b29c;border-radius:6px;background:#fff}
+.sponsor-name,.sponsor-blurb,.sponsor-meta{margin:.15rem 0;color:var(--ink)}
+.sponsor-note{font-size:.8rem;margin:.6rem 0 0;color:#5f6b62}
+.sponsor-steps{padding-left:1.25rem}.sponsor-steps li{margin:0 0 .4rem}
+@media (min-width:900px){
+.hero--sponsor{padding:3.5rem 0 3rem}
+.hero--sponsor .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:3.5rem;align-items:center}
+.hero--sponsor .sponsor-sample{margin:0;justify-self:end;width:100%}
+}
+@media (max-width:600px){.hero--sponsor .sponsor-sample{display:none}}
