@@ -215,3 +215,5 @@ details.usecase[hidden]{display:none}
 .photo-band--dir{display:none}
 .photo-band--dir + .section{padding-top:2rem!important}
 .dir-intro{margin:1.5rem 0 0}
+.dir-empty{color:#c9d6cc;font-size:.95rem;margin:-.5rem 0 1rem}
+.dir-empty[hidden]{display:none}
