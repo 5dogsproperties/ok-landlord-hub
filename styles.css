@@ -399,3 +399,15 @@ html:has(link[rel="canonical"][href$="/fair-housing-families.html"]) .photo-band
 @media (max-width:737px){h2[id],details.usecase{scroll-margin-top:132px}}
 @media (max-width:374px){h2[id],details.usecase{scroll-margin-top:166px}}
 @media (max-width:329px){h2[id],details.usecase{scroll-margin-top:200px}}
+
+/* Dec 7 A+ round: "Skip to main content" link (WCAG 2.2 SC 2.4.1 Bypass Blocks). Fixed and moved off-screen until it has keyboard focus, so it adds
+   no height and moves nothing at scroll 0 (header heights unchanged). Reuses the gold button colors (#16261c on #d2ac62 = 7.39). The #main target uses the
+   same scroll-margin steps as the jump headings above (header height + about 22px). HTML change on each page: one link after <body>, id and tabindex on <main>. */
+.skip-link{position:fixed;top:.75rem;left:.75rem;z-index:100;transform:translateY(-250%);background:var(--gold);color:#16261c;font-weight:600;font-size:1rem;line-height:1.3;padding:.7rem 1.1rem;border:2px solid #16261c;border-radius:999px;text-decoration:none}
+.skip-link:hover{color:#16261c;background:#e0bd78}
+.skip-link:focus,.skip-link:focus-visible{transform:none;outline:3px solid #fff;outline-offset:0;border-radius:999px}
+main[id]{scroll-margin-top:84px}
+main[id]:focus{outline:none}
+@media (max-width:737px){main[id]{scroll-margin-top:132px}}
+@media (max-width:374px){main[id]{scroll-margin-top:166px}}
+@media (max-width:329px){main[id]{scroll-margin-top:200px}}
