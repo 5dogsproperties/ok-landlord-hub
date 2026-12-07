@@ -314,7 +314,6 @@ html:has(link[rel="canonical"][href$="/about.html"]) .hero--inner + .photo-band 
 main table{max-width:100%}
 @media (max-width:600px){main table{display:block;overflow-x:auto;font-size:.85rem}}
 
-/* Sponsor offer (draft for John, Nov 28) - sponsorship page only */
 .hero--sponsor .btn-row{margin-top:1.5rem}
 .sponsor-sample{margin:2rem 0 0;max-width:30rem}
 .sponsor-sample figcaption{font-size:.84rem;color:var(--on-dark-3,#c9d6cc);margin:0 0 .5rem}
@@ -411,3 +410,11 @@ main[id]:focus{outline:none}
 @media (max-width:737px){main[id]{scroll-margin-top:132px}}
 @media (max-width:374px){main[id]{scroll-margin-top:166px}}
 @media (max-width:329px){main[id]{scroll-margin-top:200px}}
+
+/* Dec 7 round 2 (draft). A: directory heading outline. Use-case titles are h2 inside the summary, the sub-heads are h3.
+   Every rule below re-states what the old h4 and bare summary looked like, so the page should render the same. */
+details.usecase summary h2{margin:0;padding:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;display:block}
+details.usecase summary h2::before{content:none;display:none}
+.usecase-body h3{margin:1.25rem 0 .4rem;font-family:var(--sans);font-size:.78rem;font-weight:700;line-height:inherit;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+/* B: hit area only, no layout shift. Vertical padding on an inline link grows its target to 24 px or more without moving any line. */
+.breadcrumb a,.site-footer a{padding-block:.3rem}
