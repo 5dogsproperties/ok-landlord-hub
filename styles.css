@@ -418,3 +418,9 @@ details.usecase summary h2::before{content:none;display:none}
 .usecase-body h3{margin:1.25rem 0 .4rem;font-family:var(--sans);font-size:.78rem;font-weight:700;line-height:inherit;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 /* B: hit area only, no layout shift. Vertical padding on an inline link grows its target to 24 px or more without moving any line. */
 .breadcrumb a,.site-footer a{padding-block:.3rem}
+/* C: phone header only, 600 px and below. Less padding and a tighter second row. */
+@media (max-width:600px){.site-header{padding:.55rem 0}.site-header .wrap{gap:.25rem 1.25rem}.nav a{padding:.3rem .5rem}}
+/* C: scroll margins re-set for the shorter phone header. Steps follow the measured header height: 154.4 px up to 329, 121.1 px from 330 to 363, 88.5 px from 364 to 600. Margin is the header plus 22.9 to 23.6 px. */
+@media (max-width:600px){h2[id],details.usecase,main[id]{scroll-margin-top:112px}}
+@media (max-width:363px){h2[id],details.usecase,main[id]{scroll-margin-top:144px}}
+@media (max-width:329px){h2[id],details.usecase,main[id]{scroll-margin-top:178px}}
