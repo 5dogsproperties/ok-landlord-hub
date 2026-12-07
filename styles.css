@@ -392,3 +392,10 @@ h1,h2,h3,.card h3 a,details.usecase summary,.local-notes,.notice{color:var(--ink
 html:has(link[rel="canonical"][href$="/fair-housing-families.html"]) .hero--inner + .photo-band{height:104px}
 html:has(link[rel="canonical"][href$="/fair-housing-families.html"]) .photo-band + .section{padding-top:1.5rem!important}
 }
+
+/* Dec 3 A+ round: anchor jumps must clear the sticky header. The header is two rows below ~740px (about 108px at 375-600, 110px at 601-730,
+   144px at 360, 178px at 320), but the jump targets only reserved 84px (h2[id]) or 90px (details.usecase), so the heading landed under the header.
+   Scroll margin = header height + about 22px (desktop already leaves 17-24px). CSS only; no wording, no layout change at scroll position 0. */
+@media (max-width:737px){h2[id],details.usecase{scroll-margin-top:132px}}
+@media (max-width:374px){h2[id],details.usecase{scroll-margin-top:166px}}
+@media (max-width:329px){h2[id],details.usecase{scroll-margin-top:200px}}
