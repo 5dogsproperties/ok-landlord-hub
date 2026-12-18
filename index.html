@@ -194,8 +194,11 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .dcard details summary::-webkit-details-marker{display:none}
 .dcard details[open] summary .chev{transform:rotate(180deg)}
 .dcard details .db{padding:0 20px 16px;font-size:14.5px;color:var(--ink)}
-@media (max-width:360px){.dcard details .db{padding-left:10px;padding-right:10px}}
+@media (max-width:360px){.dcard details .db{padding-left:8px;padding-right:8px}}
 .dcard details .db a{font-weight:600}
+.dcard details .db a.law{display:block;white-space:nowrap;margin-top:4px}
+@media (max-width:1100px){.dcard details .db a.law{font-size:11.5px}}
+@media (max-width:340px){.dcard details .db a.law{font-size:11px}}
 .noresult{padding:28px;text-align:center;color:var(--ink-2);margin-top:16px}
 .useful{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 22px}
 .useful b{font:600 18px/1.2 var(--serif)}
@@ -383,7 +386,7 @@ function makeCard(c){
  var h=document.createElement("h4");var a=document.createElement("a");a.href=c.url;a.textContent=c.t;h.appendChild(a);el.appendChild(h);
  var p=document.createElement("p");p.className="sum";p.textContent=c.sum;el.appendChild(p);
  var ft=document.createElement("div");ft.className="ft";var u=document.createElement("span");u.textContent=(c.updl||"Updated")+" "+fd(c.upd);ft.appendChild(u);el.appendChild(ft);
- var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var l1=document.createElement("a");l1.href=c.url;l1.style.whiteSpace="nowrap";l1.textContent="Open the playbook";db.appendChild(l1);if(c.law){var l2=document.createElement("a");l2.href=c.law.u;var bits=(c.law.t+" (RentStatute)").replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011").split(" ");var headN=1;if(bits.length>1&&!/^(and|or)$/i.test(bits[1])&&(bits[0].length+bits[1].length)<=12)headN=2;var head=bits.slice(0,headN).join("\u00a0");var tail=bits.slice(headN);if(tail.length&&/^(and|or)$/i.test(tail[0])&&tail[1])tail.splice(0,2,tail[0]+"\u00a0"+tail[1]);var sp=document.createElement("span");sp.style.whiteSpace="nowrap";sp.textContent="\u00a0\u2192\u00a0\u00b7\u00a0"+head;l2.appendChild(sp);if(tail.length){var tailText=tail.join(" ").replace(/ (and|or) /g," $1\u00a0");var rs=tailText.lastIndexOf(" (RentStatute)");if(rs>0)tailText=tailText.slice(0,rs)+"\u00a0(RentStatute)";l2.appendChild(document.createTextNode(" "+tailText))}db.appendChild(l2)}d.appendChild(db);el.appendChild(d);
+ var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var l1=document.createElement("a");l1.href=c.url;l1.className="play";l1.style.whiteSpace="nowrap";l1.textContent="Open the playbook";db.appendChild(l1);if(c.law){var l2=document.createElement("a");l2.className="law";l2.href=c.law.u;l2.textContent="\u2192\u00a0\u00b7\u00a0"+(c.law.t+" (RentStatute)").replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011");db.appendChild(l2)}d.appendChild(db);el.appendChild(d);
  return el;
 }
 H.cards.forEach(function(c){(c.mk.indexOf("state")>-1?gCore:gLocal).appendChild(makeCard(c))});
@@ -418,7 +421,7 @@ function filt(){
  $("cnt-core").textContent=shownCore+" playbook"+(shownCore===1?"":"s");
  $("cnt-local").textContent=shownLocal+" note"+(shownLocal===1?"":"s");
  var total=shownCore+shownLocal;
- $("count").textContent=total+" card"+(total===1?"":"s")+(mkt==="all"?"":" · "+shownLocal+" local to "+MK[mkt]);
+ $("count").textContent=total+" card"+(total===1?"":"s")+(mkt==="all"?"":" · "+shownLocal+" "+"local to "+MK[mkt]);
  $("noresult").hidden=total>0;
  renderSnap();
 }
