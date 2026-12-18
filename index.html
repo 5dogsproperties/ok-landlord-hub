@@ -458,7 +458,7 @@ function leadSplit(title,room,maxW,measure){
  }
  return best?best.lines:null;
 }
-function citeBesidePlay(title,room,maxW,measure){
+function titleThenCite(title,maxW,measure){
  var toks=statuteTokens(title);
  var last=toks[toks.length-1]||"";
  var cut=last.lastIndexOf("\u00a0(RentStatute)");
@@ -471,9 +471,17 @@ function citeBesidePlay(title,room,maxW,measure){
  var FUN=/^(and|or|to|of|in|for)$/i;
  var bits=name.replace(/\u00a0/g," ").replace(/\u2011/g,"-").trim().split(/\s+/);
  if(bits.length<2||FUN.test(bits[0])||FUN.test(bits[bits.length-1]))return null;
- var cite="(RentStatute)";
- if(room+measure(cite)>maxW||measure(name)>maxW)return null;
- return [cite,name];
+ if(measure(name)>maxW||measure("(RentStatute)")>maxW)return null;
+ return [name,"(RentStatute)"];
+}
+function widenStatuteCard(row,title,measure){
+ var card=row.closest(".dcard");
+ card.style.gridColumn="";
+ if(title.indexOf("repair-and-deduct")<0||measure(title)<=row.clientWidth+1)return row.clientWidth;
+ var cols=getComputedStyle(card.parentElement).gridTemplateColumns.split(" ").filter(Boolean).length;
+ if(cols<2)return row.clientWidth;
+ card.style.gridColumn="1 / -1";
+ return row.clientWidth;
 }
 function measureLink(el){
  var cs=getComputedStyle(el),probe=document.createElement("span");
@@ -493,7 +501,8 @@ function pairLinks(){
   var law=row.querySelector(".statute");
   if(!play||!law)return;
   var measure=measureLink(law);
-  var maxW=row.clientWidth,title=law.dataset.title;
+  var title=law.dataset.title;
+  var maxW=widenStatuteCard(row,title,measure);
   if(sep)sep.hidden=false;
   law.style.display="";law.style.whiteSpace="nowrap";law.textContent=title;
   var sepW=0;
@@ -511,11 +520,11 @@ function pairLinks(){
    law.style.display="";law.style.whiteSpace="normal";
    paintStatute(law,lead);measure.done();return;
   }
-  var cite=citeBesidePlay(title,play.offsetWidth+sepW,maxW,measure);
-  if(cite){
-   if(sep)sep.hidden=false;
-   law.style.display="";law.style.whiteSpace="normal";
-   paintStatute(law,cite);measure.done();return;
+  var pair=titleThenCite(title,maxW,measure);
+  if(pair){
+   if(sep)sep.hidden=true;
+   law.style.display="block";law.style.whiteSpace="normal";
+   paintStatute(law,pair);measure.done();return;
   }
   if(sep)sep.hidden=true;
   law.style.display="block";law.style.whiteSpace="normal";
