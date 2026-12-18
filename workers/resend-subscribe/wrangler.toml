@@ -1,0 +1,30 @@
+# Free-tier Cloudflare Worker for https://subscribe.oklandlordhub.com/api/subscribe
+# Do not put RESEND_API_KEY in this file. Set it with:
+#   wrangler secret put RESEND_API_KEY
+#
+# The ok-landlord-hub segment id is a plain var, not a secret.
+# At go-live, add a [vars] table with RESEND_AUDIENCE_ID set to the segment id
+# copied from Resend. RESEND_SEGMENT_ID is an alias and wins when both are set.
+# Leave the id unset until it exists. An unset id still saves the contact.
+
+name = "oklandlordhub-subscribe"
+main = "index.js"
+compatibility_date = "2026-12-17"
+workers_dev = false
+upload_source_maps = true
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+# Custom hostname for the public subscribe endpoint. Attached on wrangler deploy.
+[[routes]]
+pattern = "subscribe.oklandlordhub.com"
+custom_domain = true
