@@ -195,7 +195,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .dcard details summary::-webkit-details-marker{display:none}
 .dcard details[open] summary .chev{transform:rotate(180deg)}
 .dcard details .db{padding:0 20px 16px;font-size:14.5px;color:var(--ink)}
-@media (max-width:360px){.dcard details .db{padding-left:0;padding-right:0}}
+@media (max-width:360px){.dcard details .db{padding-left:8px;padding-right:8px}.dcard details summary{padding-left:8px;padding-right:8px}}
 .dcard details .db a{font-weight:600;font-size:14.5px}
 .dcard details .db .link-row{display:block}
 .dcard details .db .play,.dcard details .db .sep{white-space:nowrap}
@@ -225,11 +225,11 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 #updates .updates-privacy a{overflow-wrap:anywhere}
 #updates .hp-field{position:absolute;left:0;top:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}
 @media (max-width:560px){#updates .updates-form{padding:16px}#updates .updates-row{flex-direction:column}#updates .updates-btn{width:100%;min-width:0}}
-@media (max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}#directory .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (max-width:1023px){.layout{grid-template-columns:minmax(0,1fr)}.snap-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.dcard h4{font-size:17px}}
 @media (max-width:400px){.hero .eyebrow{flex-wrap:wrap;row-gap:6px}.hero .eyebrow .eye-label{flex:1 0 100%;white-space:nowrap;letter-spacing:0;font-size:11px}.snap{padding-left:16px;padding-right:16px}.snap-top h3{font-size:17px;white-space:nowrap}}
-@media (max-width:340px){.wrap{padding-left:2px;padding-right:2px}.hero .eyebrow .eye-label{font-size:10.5px}.snap{padding-left:8px;padding-right:8px}.snap-top h3{font-size:16px}.dcard h4{font-size:16px;padding-left:8px;padding-right:8px}.count{white-space:nowrap}}
+@media (max-width:340px){.hero .eyebrow .eye-label{font-size:10.5px}.snap{padding-left:8px;padding-right:8px}.snap-top h3{font-size:16px}.dcard h4{font-size:16px;padding-left:8px;padding-right:8px}.count{white-space:nowrap}}
 @media (max-width:760px){.hero{padding:22px 0 30px}.hero h1{font-size:34px;margin-top:12px}.hero .lede{font-size:16.5px;margin-top:10px}.ctas{margin-top:18px}.ctas .btn{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:minmax(0,1fr)}#vgrid{grid-template-columns:minmax(0,1fr)!important}.now{padding:20px 18px 16px}.now::before{left:18px;right:18px}.flabel{min-width:100%;margin-bottom:-4px}.dir-search kbd{display:none}.count{margin-left:0}.seg button{padding:9px 11px;font-size:13px}.chip{padding:9px 12px;font-size:13px}.mk{display:none}}
 @media (max-width:359px){.hero h1{font-size:28px}}
 @media print{.util,.mast,.jump,.rail-col,#directory,#verify-sec,#law,#updates,#useful,footer,.now .tabs,.now-acts,.ctas,.verify,.mk,.topo{display:none!important}.hero{background:#fff;border:0;padding:0}.hero-grid{display:block}.now{box-shadow:none;border:1px solid #999}.items label{padding:6px 0}}
@@ -458,6 +458,23 @@ function leadSplit(title,room,maxW,measure){
  }
  return best?best.lines:null;
 }
+function citeBesidePlay(title,room,maxW,measure){
+ var toks=statuteTokens(title);
+ var last=toks[toks.length-1]||"";
+ var cut=last.lastIndexOf("\u00a0(RentStatute)");
+ if(cut<0)return null;
+ var stem=last.slice(0,cut);
+ var nameToks=toks.slice(0,-1);
+ if(stem)nameToks.push(stem);
+ var name=nameToks.join(" ");
+ if(!name)return null;
+ var FUN=/^(and|or|to|of|in|for)$/i;
+ var bits=name.replace(/\u00a0/g," ").replace(/\u2011/g,"-").trim().split(/\s+/);
+ if(bits.length<2||FUN.test(bits[0])||FUN.test(bits[bits.length-1]))return null;
+ var cite="(RentStatute)";
+ if(room+measure(cite)>maxW||measure(name)>maxW)return null;
+ return [cite,name];
+}
 function measureLink(el){
  var cs=getComputedStyle(el),probe=document.createElement("span");
  probe.style.cssText="position:fixed;left:0;top:0;visibility:hidden;white-space:nowrap;pointer-events:none";
@@ -494,8 +511,15 @@ function pairLinks(){
    law.style.display="";law.style.whiteSpace="normal";
    paintStatute(law,lead);measure.done();return;
   }
+  var cite=citeBesidePlay(title,play.offsetWidth+sepW,maxW,measure);
+  if(cite){
+   if(sep)sep.hidden=false;
+   law.style.display="";law.style.whiteSpace="normal";
+   paintStatute(law,cite);measure.done();return;
+  }
   if(sep)sep.hidden=true;
-  law.style.display="block";law.style.whiteSpace="nowrap";law.textContent=title;
+  law.style.display="block";law.style.whiteSpace="normal";
+  paintStatute(law,[title]);
   measure.done();
  });
 }
