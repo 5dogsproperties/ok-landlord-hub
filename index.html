@@ -401,30 +401,39 @@ function statuteLines(title,maxW,measure){
   if(/^\(/.test(parts[i])&&toks.length)toks[toks.length-1]+="\u00a0"+parts[i];
   else toks.push(parts[i]);
  }
- function show(tok){return tok;}
- function wordOf(tok){return tok.split("\u00a0")[0];}
+ function show(tok){return tok.replace(/\u2011/g,"-");}
  function words(s){return s.replace(/\u00a0/g," ").trim().split(/\s+/).filter(Boolean).length;}
+ function badEdge(line,start){
+  var bits=line.replace(/\u00a0/g," ").trim().split(/\s+/);
+  var w=(start?bits[0]:bits[bits.length-1]).replace(/-+$/,"");
+  if(FUN.test(w))return true;
+  if(start&&/^(and|or|to|of|in|for)-/i.test(w))return true;
+  return false;
+ }
+ function loneParen(line){return /^\([^)]*\)$/.test(line.replace(/\u00a0/g," ").trim());}
  var full=toks.map(show).join(" ");
  if(measure(full)<=maxW)return [full];
  var best=null;
- for(var n=1;n<toks.length;n++){
-  if(FUN.test(wordOf(toks[n-1]))||FUN.test(wordOf(toks[n])))continue;
-  var a=toks.slice(0,n).map(show).join(" ");
-  var b=toks.slice(n).map(show).join(" ");
-  if(words(a)<2||words(b)<2)continue;
+ function consider(a,b){
+  if(!a||!b||badEdge(a,false)||badEdge(b,true)||loneParen(a)||loneParen(b))return;
   var wa=measure(a),wb=measure(b);
-  if(wa>maxW||wb>maxW)continue;
-  var score=Math.abs(wa-wb);
+  if(wa>maxW||wb>maxW)return;
+  var score=Math.abs(wa-wb)+(words(a)<2||words(b)<2?800:0);
   if(!best||score<best.score)best={score:score,lines:[a,b]};
  }
- if(best)return best.lines;
- var last=toks[toks.length-1],cut=last.lastIndexOf("\u00a0(");
- if(cut>0){
-  var head=toks.slice(0,-1);head.push(last.slice(0,cut));
-  var a2=head.map(show).join(" "),b2=last.slice(cut+1);
-  if(words(a2)>1&&!FUN.test(wordOf(head[head.length-1]))&&measure(a2)<=maxW&&measure(b2)<=maxW)return [a2,b2];
+ for(var n=1;n<toks.length;n++) consider(toks.slice(0,n).map(show).join(" "),toks.slice(n).map(show).join(" "));
+ if(!best){
+  for(var t=0;t<toks.length;t++){
+   var tok=toks[t];
+   for(var c=0;c<tok.length;c++){
+    if(tok[c]!=="\u2011")continue;
+    var left=tok.slice(0,c),right=tok.slice(c+1);
+    if(!left||!right)continue;
+    consider(toks.slice(0,t).concat([left+"-"]).map(show).join(" "),[right].concat(toks.slice(t+1)).map(show).join(" "));
+   }
+  }
  }
- return [full];
+ return best?best.lines:[full];
 }
 function pairLinks(){
  document.querySelectorAll(".link-row").forEach(function(row){
@@ -433,6 +442,9 @@ function pairLinks(){
   var sep=row.querySelector(".sep");
   var law=row.querySelector(".statute");
   if(!play||!law)return;
+  var padR=parseFloat(getComputedStyle(row.parentElement).paddingRight)||0;
+  row.style.marginRight=padR?(-padR)+"px":"";
+  row.style.width=padR?"calc(100% + "+padR+"px)":"";
   if(sep)sep.hidden=false;
   law.style.flex="0 0 auto";
   law.style.whiteSpace="nowrap";
