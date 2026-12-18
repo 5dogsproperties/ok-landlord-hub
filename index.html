@@ -201,8 +201,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .dcard details .db .play,.dcard details .db .sep,.dcard details .db .source{white-space:nowrap}
 .dcard details .db .sep{margin-inline:.25em}
 .dcard details .db .statute-pair{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em;max-width:100%;vertical-align:baseline}
-.dcard details .db a.source{font:500 12px/1.2 var(--mono);color:var(--green);text-decoration:none}
-.dcard details .db a.source:hover{text-decoration:underline}
+.dcard details .db span.source{font:500 12px/1.2 var(--mono);color:var(--green);text-decoration:none}
 .noresult{padding:28px;text-align:center;color:var(--ink-2);margin-top:16px}
 .useful{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 22px}
 .useful b{font:600 18px/1.2 var(--serif)}
@@ -390,7 +389,7 @@ function makeCard(c){
  var h=document.createElement("h4");var a=document.createElement("a");a.href=c.url;a.textContent=c.t;h.appendChild(a);el.appendChild(h);
  var p=document.createElement("p");p.className="sum";p.textContent=c.sum;el.appendChild(p);
  var ft=document.createElement("div");ft.className="ft";var u=document.createElement("span");u.textContent=(c.updl||"Updated")+" "+fd(c.upd);ft.appendChild(u);el.appendChild(ft);
- var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var row=document.createElement("div");row.className="link-row";var l1=document.createElement("a");l1.href=c.url;l1.className="play";l1.textContent=c.law?"Open the playbook \u2192":"Open the playbook";row.appendChild(l1);if(c.law){var sep=document.createElement("span");sep.className="sep";sep.textContent="\u00b7";row.appendChild(sep);var pair=document.createElement("span");pair.className="statute-pair";var l2=document.createElement("a");l2.className="statute";l2.href=c.law.u;l2.dataset.title=c.law.t.replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011");l2.textContent=l2.dataset.title;pair.appendChild(l2);var src=document.createElement("a");src.className="source";src.href=c.law.u;src.textContent="RentStatute";src.setAttribute("aria-label","RentStatute source");pair.appendChild(src);row.appendChild(pair)}db.appendChild(row);d.appendChild(db);el.appendChild(d);
+ var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var row=document.createElement("div");row.className="link-row";var l1=document.createElement("a");l1.href=c.url;l1.className="play";l1.textContent=c.law?"Open the playbook \u2192":"Open the playbook";row.appendChild(l1);if(c.law){var sep=document.createElement("span");sep.className="sep";sep.textContent="\u00b7";row.appendChild(sep);var pair=document.createElement("span");pair.className="statute-pair";var l2=document.createElement("a");l2.className="statute";l2.href=c.law.u;l2.dataset.title=c.law.t.replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011");l2.textContent=l2.dataset.title;pair.appendChild(l2);var src=document.createElement("span");src.className="source";src.textContent="RentStatute";pair.appendChild(src);row.appendChild(pair)}db.appendChild(row);d.appendChild(db);el.appendChild(d);
  return el;
 }
 H.cards.forEach(function(c){(c.mk.indexOf("state")>-1?gCore:gLocal).appendChild(makeCard(c))});
