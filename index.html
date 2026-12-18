@@ -253,6 +253,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .dir-search input{min-height:44px}
 footer.site .wrap{align-items:center}
 footer.site a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.rail-col a[href="https://rentstatute.com/oklahoma/"]{min-height:44px;display:inline-flex;align-items:center}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <div class="util"><div class="wrap">
@@ -362,7 +363,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <div class="eyebrow">Updates · Oklahoma landlords</div>
    <h2 id="updates-h">Get new Oklahoma playbooks when they&nbsp;publish.</h2>
    <p class="updates-lede">One short email when a new Oklahoma playbook, checklist, or county guide publishes. No account, no fixed newsletter schedule, unsubscribe&nbsp;anytime.</p>
-   <form id="updates-form" class="card updates-form" action="https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe" method="POST" aria-labelledby="updates-h">
+   <form id="updates-form" class="card updates-form" action="https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe" method="POST" aria-labelledby="updates-h" novalidate>
     <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
     <input type="hidden" name="source" value="oklandlordhub-home">
     <label class="updates-label" for="updates-email">Email address</label>
@@ -596,7 +597,7 @@ if(updatesForm){
   var company=companyEl?companyEl.value:"";
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>320){
    updatesStatus.className="updates-status is-err";
-   updatesStatus.textContent="Enter a valid email address, then try again.";
+   updatesStatus.textContent="Enter a valid email address, then\u00a0try\u00a0again.";
    updatesEmail.setAttribute("aria-invalid","true");
    return;
   }
