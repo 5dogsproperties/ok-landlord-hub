@@ -1,0 +1,30 @@
+# Free-tier Cloudflare Worker.
+# Signup endpoint, not deployed yet:
+#   https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe
+# workers_dev publishes that hostname on the account subdomain oklandlordhub.workers.dev.
+# Porkbun nameservers for oklandlordhub.com stay unchanged. This file has no route.
+#
+# Do not put RESEND_API_KEY in this file. Set it with:
+#   wrangler secret put RESEND_API_KEY
+#
+# The ok-landlord-hub segment id is a plain var, not a secret.
+# At go-live, add a [vars] table with RESEND_AUDIENCE_ID set to the segment id
+# copied from Resend. RESEND_SEGMENT_ID is an alias and wins when both are set.
+# Leave the id unset until it exists. An unset id still saves the contact.
+
+name = "oklandlordhub-subscribe"
+main = "index.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+upload_source_maps = true
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
