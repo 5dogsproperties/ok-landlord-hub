@@ -4,7 +4,7 @@ Cloudflare Worker that accepts `POST /api/subscribe` from OK Landlord Hub and st
 
 The homepage form posts here with progressive enhancement. With JavaScript it sends JSON `{ email, company, source }`. Without JavaScript the browser submits the form fields and the Worker replies with an HTML confirmation.
 
-This directory is source only. Nothing here is deployed by the draft pull request.
+This directory is source only. The Worker is not deployed yet. Porkbun nameservers for oklandlordhub.com stay unchanged. The signup endpoint is `https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe`.
 
 ## Request
 
@@ -21,9 +21,9 @@ This directory is source only. Nothing here is deployed by the draft pull reques
 
 Run these commands from `workers/resend-subscribe`. Install Wrangler locally or call it with `npx wrangler`. Do not print the API key into the shell history; `wrangler secret put` prompts for it.
 
-0. `oklandlordhub.com` must first become an active Cloudflare zone. The domain currently uses Porkbun nameservers, and `subscribe.oklandlordhub.com` does not resolve. Any Porkbun nameserver change needs John's approval. Before that change, copy and then preserve the existing GitHub Pages records (A, AAAA, and the www CNAME), the Google verification TXT record, MX, SPF, and `_acme-challenge` records, and any Resend DNS records. The form already posts to `https://subscribe.oklandlordhub.com/api/subscribe`, and `wrangler.toml` names that same hostname, but the custom domain cannot attach until this zone exists. Deploy the Worker and check `https://subscribe.oklandlordhub.com/api/subscribe` before `index.html` merges.
+0. The signup endpoint is `https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe`. The Cloudflare account subdomain is `oklandlordhub.workers.dev` and the Worker name is `oklandlordhub-subscribe`. `workers_dev` is true, and `wrangler.toml` has no route. Porkbun nameservers stay unchanged. `oklandlordhub.com` does not need to become a Cloudflare zone for this endpoint. The Worker is not deployed yet.
 
-1. In Resend, add and verify the sending domain `oklandlordhub.com`. Copy the SPF, DKIM, and DMARC records from the Resend domain page into DNS for that domain. The Worker does not send mail. Verification is what lets a later broadcast come from `oklandlordhub.com`. Keep the records from Step 0 in place when those Resend records are added.
+1. Resend domain verification is a future go-live note and needs John's approval. It is not part of this draft. When he approves it, add and verify the sending domain `oklandlordhub.com` in Resend, then copy the SPF, DKIM, and DMARC records from the Resend domain page into the existing Porkbun DNS. Do not change nameservers. The Worker does not send mail. Verification is what lets a later broadcast come from `oklandlordhub.com`.
 2. In Resend, create a segment named `ok-landlord-hub` and copy its segment id.
 3. Create a Resend API key that can manage contacts. Store it as a Worker secret:
 
@@ -33,16 +33,16 @@ Run these commands from `workers/resend-subscribe`. Install Wrangler locally or 
 
 4. Open `wrangler.toml` and add a `[vars]` table. Set `RESEND_AUDIENCE_ID` to the segment id copied in step 2. `RESEND_SEGMENT_ID` may be used instead. If both are present, `RESEND_SEGMENT_ID` is the one that is sent.
 
-5. Deploy only after Step 0. `workers_dev` is false, so deploy does not publish a `workers.dev` hostname. `wrangler deploy` attaches `subscribe.oklandlordhub.com` only when `oklandlordhub.com` is already an active Cloudflare zone. It does not attach that hostname while DNS is still at Porkbun.
+5. A deploy is not part of this draft. The Worker is not deployed yet. When John approves a deploy, run it from this directory. `workers_dev` is true, so that publishes `https://oklandlordhub-subscribe.oklandlordhub.workers.dev` and does not change Porkbun nameservers.
 
    ```sh
    wrangler deploy
    ```
 
-6. Confirm the hostname answers `https://subscribe.oklandlordhub.com/api/subscribe`. The form on `https://oklandlordhub.com/` already posts to that URL.
+6. After that future deploy, confirm `https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe` answers. The form on `https://oklandlordhub.com/` already posts to that URL.
 7. Submit one test address from the homepage. In Resend, confirm the contact exists, `unsubscribed` is false, and the contact is in `ok-landlord-hub`.
 
-Local development uses `.dev.vars` for `RESEND_API_KEY`. That file is gitignored. `wrangler dev` serves the Worker on localhost and does not replace the production route.
+Local development uses `.dev.vars` for `RESEND_API_KEY`. That file is gitignored. `wrangler dev` serves the Worker on localhost. It does not deploy the Worker and does not change Porkbun nameservers.
 
 ## Sending a playbook note
 

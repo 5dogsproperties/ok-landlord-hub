@@ -1,4 +1,9 @@
-# Free-tier Cloudflare Worker for https://subscribe.oklandlordhub.com/api/subscribe
+# Free-tier Cloudflare Worker.
+# Signup endpoint, not deployed yet:
+#   https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe
+# workers_dev publishes that hostname on the account subdomain oklandlordhub.workers.dev.
+# Porkbun nameservers for oklandlordhub.com stay unchanged. This file has no route.
+#
 # Do not put RESEND_API_KEY in this file. Set it with:
 #   wrangler secret put RESEND_API_KEY
 #
@@ -10,7 +15,7 @@
 name = "oklandlordhub-subscribe"
 main = "index.js"
 compatibility_date = "2026-12-17"
-workers_dev = false
+workers_dev = true
 upload_source_maps = true
 
 [observability]
@@ -23,11 +28,3 @@ head_sampling_rate = 1
 [observability.traces]
 enabled = true
 head_sampling_rate = 1
-
-# Intended hostname: subscribe.oklandlordhub.com
-# custom_domain can attach only after oklandlordhub.com is an active Cloudflare
-# zone. That zone does not exist yet (DNS is at Porkbun). See README Step 0.
-# Do not change nameservers from this file.
-[[routes]]
-pattern = "subscribe.oklandlordhub.com"
-custom_domain = true

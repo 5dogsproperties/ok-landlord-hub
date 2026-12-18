@@ -13,7 +13,7 @@ globalThis.fetch = async (url, init) => {
 function post(body, { origin = ORIGIN, path = "/api/subscribe", contentType = "application/json", accept = "application/json" } = {}) {
   const headers = { "Content-Type": contentType, Accept: accept };
   if (origin) headers.Origin = origin;
-  return new Request("https://subscribe.oklandlordhub.com" + path, {
+  return new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev" + path, {
     method: "POST",
     headers,
     body: typeof body === "string" ? body : JSON.stringify(body),
@@ -33,7 +33,7 @@ async function test(name, fn) {
 }
 
 await test("preflight allows the site origin", async () => {
-  const res = await worker.fetch(new Request("https://subscribe.oklandlordhub.com/api/subscribe", {
+  const res = await worker.fetch(new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe", {
     method: "OPTIONS",
     headers: { Origin: ORIGIN, "Access-Control-Request-Method": "POST" },
   }), {});
@@ -44,7 +44,7 @@ await test("preflight allows the site origin", async () => {
 });
 
 await test("preflight rejects other origins", async () => {
-  const res = await worker.fetch(new Request("https://subscribe.oklandlordhub.com/api/subscribe", {
+  const res = await worker.fetch(new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe", {
     method: "OPTIONS",
     headers: { Origin: "https://evil.example", "Access-Control-Request-Method": "POST" },
   }), {});
@@ -132,7 +132,7 @@ await test("missing API key does not call Resend", async () => {
 });
 
 await test("urlencoded form returns HTML", async () => {
-  const bad = await worker.fetch(new Request("https://subscribe.oklandlordhub.com/api/subscribe", {
+  const bad = await worker.fetch(new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe", {
     method: "POST",
     headers: {
       Origin: ORIGIN,
@@ -150,7 +150,7 @@ await test("urlencoded form returns HTML", async () => {
     calls.push({ url: String(url), init });
     return new Response(JSON.stringify({ id: "c" }), { status: 200 });
   };
-  const ok = await worker.fetch(new Request("https://subscribe.oklandlordhub.com/api/subscribe", {
+  const ok = await worker.fetch(new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe", {
     method: "POST",
     headers: {
       Origin: "https://www.oklandlordhub.com",
@@ -173,7 +173,7 @@ await test("urlencoded form returns HTML", async () => {
 await test("unknown path is 404 and GET is 405", async () => {
   const missing = await worker.fetch(post({ email: "a@b.co" }, { path: "/other" }), { RESEND_API_KEY: KEY });
   assert.equal(missing.status, 404);
-  const get = await worker.fetch(new Request("https://subscribe.oklandlordhub.com/api/subscribe"), { RESEND_API_KEY: KEY });
+  const get = await worker.fetch(new Request("https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe"), { RESEND_API_KEY: KEY });
   assert.equal(get.status, 405);
 });
 
