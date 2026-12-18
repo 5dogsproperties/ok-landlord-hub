@@ -24,7 +24,10 @@ head_sampling_rate = 1
 enabled = true
 head_sampling_rate = 1
 
-# Custom hostname for the public subscribe endpoint. Attached on wrangler deploy.
+# Intended hostname: subscribe.oklandlordhub.com
+# custom_domain can attach only after oklandlordhub.com is an active Cloudflare
+# zone. That zone does not exist yet (DNS is at Porkbun). See README Step 0.
+# Do not change nameservers from this file.
 [[routes]]
 pattern = "subscribe.oklandlordhub.com"
 custom_domain = true

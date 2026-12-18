@@ -21,7 +21,9 @@ This directory is source only. Nothing here is deployed by the draft pull reques
 
 Run these commands from `workers/resend-subscribe`. Install Wrangler locally or call it with `npx wrangler`. Do not print the API key into the shell history; `wrangler secret put` prompts for it.
 
-1. In Resend, add and verify the sending domain `oklandlordhub.com`. Copy the SPF, DKIM, and DMARC records from the Resend domain page into DNS for that domain. The Worker does not send mail. Verification is what lets a later broadcast come from `oklandlordhub.com`.
+0. `oklandlordhub.com` must first become an active Cloudflare zone. The domain currently uses Porkbun nameservers, and `subscribe.oklandlordhub.com` does not resolve. Any Porkbun nameserver change needs John's approval. Before that change, copy and then preserve the existing GitHub Pages records (A, AAAA, and the www CNAME), the Google verification TXT record, MX, SPF, and `_acme-challenge` records, and any Resend DNS records. The form already posts to `https://subscribe.oklandlordhub.com/api/subscribe`, and `wrangler.toml` names that same hostname, but the custom domain cannot attach until this zone exists. Deploy the Worker and check `https://subscribe.oklandlordhub.com/api/subscribe` before `index.html` merges.
+
+1. In Resend, add and verify the sending domain `oklandlordhub.com`. Copy the SPF, DKIM, and DMARC records from the Resend domain page into DNS for that domain. The Worker does not send mail. Verification is what lets a later broadcast come from `oklandlordhub.com`. Keep the records from Step 0 in place when those Resend records are added.
 2. In Resend, create a segment named `ok-landlord-hub` and copy its segment id.
 3. Create a Resend API key that can manage contacts. Store it as a Worker secret:
 
@@ -31,7 +33,7 @@ Run these commands from `workers/resend-subscribe`. Install Wrangler locally or 
 
 4. Open `wrangler.toml` and add a `[vars]` table. Set `RESEND_AUDIENCE_ID` to the segment id copied in step 2. `RESEND_SEGMENT_ID` may be used instead. If both are present, `RESEND_SEGMENT_ID` is the one that is sent.
 
-5. Deploy. `wrangler.toml` sets `workers_dev = false` and attaches the custom domain `subscribe.oklandlordhub.com` on the `oklandlordhub.com` zone.
+5. Deploy only after Step 0. `workers_dev` is false, so deploy does not publish a `workers.dev` hostname. `wrangler deploy` attaches `subscribe.oklandlordhub.com` only when `oklandlordhub.com` is already an active Cloudflare zone. It does not attach that hostname while DNS is still at Porkbun.
 
    ```sh
    wrangler deploy
