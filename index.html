@@ -152,7 +152,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:56px}
 .dir-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line-2);border-radius:12px;padding:4px 10px 4px 14px;margin-bottom:14px;transition:border-color .15s,box-shadow .15s}
 .dir-search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--gold-tint)}
-.dir-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 15.5px/1.2 var(--sans);color:var(--ink);padding:10px 0}
+.dir-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px/1.2 var(--sans);color:var(--ink);padding:10px 0}
 .dir-search input::placeholder{color:#5F6B64}
 .dir-search kbd{font:500 12px/1 var(--mono);color:var(--ink-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:4px 7px;background:var(--paper)}
 .filters{background:var(--paper);padding:4px 0 14px;margin:0 0 10px;border-bottom:1px solid var(--line)}
@@ -170,9 +170,10 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .snap-item b{display:block;font:600 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
 .snap-item p{margin:0;font-size:14px;color:var(--ink);line-height:1.45}
 .dir-groups{display:flex;flex-direction:column;gap:28px;margin-top:16px}
-.dgrp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.dgrp-head h3{font-size:21px}
-.dgrp-head span{font:500 12.5px/1 var(--mono);color:var(--ink-2);white-space:nowrap;flex-shrink:0}
+.dgrp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:nowrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.dgrp-head h3{font-size:21px;white-space:nowrap;min-width:0}
+.dgrp-head span{font:500 12.5px/1 var(--mono);color:var(--ink-2);white-space:nowrap;flex-shrink:0;margin-left:auto}
+@media (max-width:420px){.dgrp-head{gap:8px}.dgrp-head h3{font-size:16px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .dcard{display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .dcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
@@ -292,7 +293,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
     <div class="dir-search" role="search">
      <span style="color:var(--ink-2);display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
      <label class="sr" for="dir-q">Search playbooks, forms, or cities</label>
-     <input id="dir-q" type="search" autocomplete="off" placeholder="Search playbooks, forms, or cities (e.g. “eviction”, “lake”, “§115”)">
+     <input id="dir-q" type="search" autocomplete="off" placeholder="Search playbooks or cities">
      <kbd>/</kbd>
     </div>
     <div class="frow"><span class="flabel">Market</span><div class="seg chiprow" role="group" aria-label="Market" id="mkts">
@@ -308,7 +309,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
      <div class="grid" id="grid-local"></div>
     </div>
     <div id="grp-core">
-     <div class="dgrp-head"><h3 style="white-space:nowrap">Core Oklahoma Playbooks</h3><span id="cnt-core"></span></div>
+     <div class="dgrp-head"><h3>Core Oklahoma Playbooks</h3><span id="cnt-core"></span></div>
      <div class="grid" id="grid-core"></div>
     </div>
    </div>
