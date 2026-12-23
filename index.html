@@ -392,7 +392,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
   <section id="updates" class="sec" aria-labelledby="updates-h">
    <div class="eyebrow">Updates · Oklahoma landlords</div>
    <h2 id="updates-h">Get new Oklahoma playbooks when they&nbsp;publish.</h2>
-   <p class="updates-lede">One short email when a new Oklahoma playbook, checklist, or county guide publishes. No account, no fixed newsletter schedule, unsubscribe&nbsp;anytime.</p>
+   <p class="updates-lede">You'll get 4 short welcome emails over 9 days pointing to our live Oklahoma playbooks, then one short email only when a new playbook, checklist, or county guide publishes. No account, no fixed newsletter schedule, unsubscribe anytime.</p>
    <form id="updates-form" class="card updates-form" action="https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe" method="POST" aria-labelledby="updates-h" novalidate>
     <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
     <input type="hidden" name="source" value="oklandlordhub-home">
@@ -406,7 +406,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
      <p>Share this hub with another Oklahoma landlord or lake host.</p>
      <div class="share-wrap"><button type="button" class="share-btn" data-share data-share-url="https://oklandlordhub.com/" data-share-title="OK Landlord Hub" data-share-text="Playbooks for Oklahoma landlords and Fort Gibson Lake STR hosts"><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
     </div>
-    <p id="updates-privacy" class="updates-privacy">Sent via Resend from oklandlordhub.com when a new Oklahoma playbook publishes. Used only for OK Landlord Hub updates, never sold. Unsubscribe in one click <span style="white-space:nowrap">or email</span> <a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a>.</p>
+    <p id="updates-privacy" class="updates-privacy">Sent via Resend from hello@oklandlordhub.com. Used only for OK Landlord Hub updates, never sold. Unsubscribe in one click <span style="white-space:nowrap">or email</span> <a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a>.</p>
    </form>
   </section>
   <section class="sec" id="useful" aria-labelledby="u-h" style="padding-bottom:64px">
@@ -620,7 +620,7 @@ if(updatesForm){
  var updatesEmail=$("updates-email");
  var updatesStatus=$("updates-status");
  var updatesBusy=false;
- var updatesOk="You're on the list. We'll email you when a new Oklahoma playbook publishes.";
+ var updatesOk="You're on the list. Check your inbox for your first welcome email with the playbook directory.";
  function updatesReset(){updatesStatus.className="updates-status";updatesStatus.replaceChildren();updatesEmail.removeAttribute("aria-invalid");var shareBox=$("updates-share");if(shareBox)shareBox.hidden=true}
  updatesEmail.addEventListener("input",function(){if(updatesEmail.getAttribute("aria-invalid")==="true")updatesReset()});
  updatesForm.addEventListener("submit",function(e){
