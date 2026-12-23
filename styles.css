@@ -285,7 +285,7 @@ details.toc li a:hover{text-decoration:underline;color:var(--green-d)}
 .share-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:1rem 0 0;position:relative}
 .share-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:44px;min-width:44px;padding:10px 14px;
+  min-height:44px;min-width:10.75rem;padding:10px 14px;
   border-radius:10px;border:1px solid var(--line-2);
   background:var(--card);color:var(--green);
   font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap;
@@ -411,6 +411,10 @@ details.usecase[open] summary::after{content:"−";background:var(--green);color
 }
 
 /* Tables */
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:1.25rem 0}
+.table-scroll table{margin:0;min-width:36rem}
+.scroll-cue{display:none;margin:0 0 .45rem;font:500 .82rem/1.3 var(--mono);color:var(--ink-2)}
+@media (max-width:760px){.scroll-cue{display:block}}
 table{width:100%;border-collapse:collapse;font-size:0.94rem;background:var(--card);margin:1.25rem 0;border:1px solid var(--line)}
 th,td{padding:0.75rem 0.9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--paper-2);font:600 0.82rem/1.3 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
