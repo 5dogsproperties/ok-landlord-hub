@@ -104,6 +104,13 @@ h3{font-weight:600;font-size:19px;line-height:1.25}
 .btn.ghost{background:var(--card);color:var(--green);border-color:var(--line-2)}
 .btn.ghost:hover{background:var(--paper-2);color:var(--green-d)}
 .btn.copied{background:#1F5A3F!important;border-color:#1F5A3F!important;color:#fff!important}
+.share-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;position:relative}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:10.75rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--green);font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.share-btn:hover{background:var(--paper-2);border-color:var(--green);color:var(--green-d)}
+.share-btn svg,.share-btn .share-icon{flex-shrink:0}
+.share-btn.is-copied{background:#1F5A3F;border-color:#1F5A3F;color:#fff}
+.share-btn.is-failed{background:#fff;border-color:#9B1C1C;color:#9B1C1C}
+.share-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* Hero */
 .hero{padding:34px 0 32px;background:linear-gradient(180deg,var(--paper),var(--paper-2));border-bottom:1px solid var(--line)}
@@ -253,7 +260,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
 @media print{
   @page{margin:0.55in}
   body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
-  .util,.mast,.jump,.rail-col,.controls,.crumb,.ctrl-acts,footer.site,.no-print{display:none!important}
+  .util,.mast,.jump,.rail-col,.controls,.crumb,.ctrl-acts,footer.site,.no-print,.share-wrap,.share-btn{display:none!important}
   .print-banner{display:block;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;font-size:9.5pt}
   .print-banner strong{font-size:11pt}
   .hero{background:#fff;border:0;padding:0 0 10px}
@@ -325,6 +332,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
       <div class="eyebrow">District 14 &amp; District 15 · FED &amp; Small Claims</div>
       <h1 id="h1">Oklahoma County Court &amp; <em>Clerk Lookup</em></h1>
       <p class="lede">Verified court clerk contacts, courthouse addresses, office hours, local rules, official forms, and Oklahoma statutory base filing fees for Tulsa, Wagoner, and Cherokee Counties.</p>
+      <div class="share-wrap"><button type="button" class="share-btn" data-share><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
       <div class="hero-meta">
         <span class="pill green">Last checked: 2026-12-17</span>
         <span class="pill neutral">Primary sources: OSCN &amp; official county clerk pages</span>
@@ -952,6 +960,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
   applyFilter("all");
 })();
 </script>
+<script src="share.js" defer></script>
 <script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

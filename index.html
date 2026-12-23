@@ -93,6 +93,16 @@ h3{font-weight:600;font-size:20px;line-height:1.25}
 .btn.ghost:hover{background:var(--paper-2);color:var(--green-d)}
 .btn.sm{font-size:13.5px;padding:9px 12px;border-radius:9px}
 .copied{background:#1F5A3F!important;border-color:#1F5A3F!important;color:#fff!important}
+.share-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;position:relative}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:10.75rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--green);font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.share-btn:hover{background:var(--paper-2);border-color:var(--green);color:var(--green-d)}
+.share-btn svg,.share-btn .share-icon{flex-shrink:0}
+.share-btn.is-copied,.btn.share-btn.is-copied{background:#1F5A3F!important;border-color:#1F5A3F!important;color:#fff!important}
+.share-btn.is-failed{background:#fff;border-color:#9B1C1C;color:#9B1C1C}
+.share-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.updates-share{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #CFE0D4}
+.updates-share[hidden]{display:none}
+.updates-share p{margin:0 0 10px;color:#133124;font:500 15px/1.45 var(--sans)}
 .chip{font:500 14px/1 var(--sans);padding:9px 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .12s}
 .chip:hover{border-color:var(--green);color:var(--green)}
 .chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
@@ -252,7 +262,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 @media (max-width:340px){.hero .eyebrow .eye-label{font-size:10.5px}.snap{padding-left:8px;padding-right:8px}.snap-top h3{font-size:16px}.dcard h4{font-size:16px;padding-left:8px;padding-right:8px}.count{white-space:nowrap}}
 @media (max-width:760px){.hero{padding:22px 0 30px}.hero h1{font-size:34px;margin-top:12px}.hero .lede{font-size:16.5px;margin-top:10px}.ctas{margin-top:18px}.ctas .btn{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:minmax(0,1fr)}#vgrid{grid-template-columns:minmax(0,1fr)!important}.now{padding:20px 18px 16px}.now::before{left:18px;right:18px}.flabel{min-width:100%;margin-bottom:-4px}.dir-search kbd{display:none}.count{margin-left:0}.seg button{padding:9px 11px;font-size:13px}.chip{padding:9px 12px;font-size:13px}.mk{display:none}}
 @media (max-width:359px){.hero h1{font-size:28px}}
-@media print{.util,.mast,.jump,.rail-col,#directory,#verify-sec,#law,#updates,#useful,footer,.now .tabs,.now-acts,.ctas,.verify,.mk,.topo{display:none!important}.hero{background:#fff;border:0;padding:0}.hero-grid{display:block}.now{box-shadow:none;border:1px solid #999}.items label{padding:6px 0}}
+@media print{.util,.mast,.jump,.rail-col,#directory,#verify-sec,#law,#updates,#useful,footer,.now .tabs,.now-acts,.ctas,.verify,.mk,.topo,.share-wrap,.share-btn,.updates-share{display:none!important}.hero{background:#fff;border:0;padding:0}.hero-grid{display:block}.now{box-shadow:none;border:1px solid #999}.items label{padding:6px 0}}
 
 @page{margin:0.65in}
 @media print{body{background:#fff!important;color:#000!important;font:400 10.5pt/1.45 var(--sans)!important}h1,h2,h3{color:#000!important;break-after:avoid;page-break-after:avoid}.now,.card{break-inside:avoid;page-break-inside:avoid;background:#fff!important;color:#000!important}}
@@ -295,6 +305,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <h1 id="h1">The playbook <span style="white-space:nowrap">Oklahoma landlords</span> <em><span style="white-space:nowrap">actually use.</span></em></h1>
    <p class="lede">Which tools, forms, vendors and checklists to reach for, with local notes for Tahlequah, Wagoner, Tulsa and Fort Gibson Lake. Practical ops, not legal advice.</p>
    <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="https://rentstatute.com/oklahoma/">Look up the statute</a></div>
+   <div class="share-wrap"><button type="button" class="share-btn" data-share data-share-url="https://oklandlordhub.com/" data-share-text="Playbooks for Oklahoma landlords and Fort Gibson Lake STR hosts"><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
    <details class="verify" id="verify"><summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> How we verify <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
     <div class="card vbody"><ul>
      <li><b>Who runs it:</b> John Ogorzalek of 5 Dogs Properties, who runs rentals in eastern Oklahoma: long-term units around Tahlequah and Tulsa, and lake STRs on Fort Gibson Lake near Wagoner. He is not a lawyer.</li>
@@ -391,6 +402,10 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
      <button type="submit" class="btn updates-btn">Send me updates</button>
     </div>
     <p id="updates-status" class="updates-status" role="status" aria-live="polite"></p>
+    <div id="updates-share" class="updates-share" hidden>
+     <p>Share this hub with another Oklahoma landlord or lake host.</p>
+     <div class="share-wrap"><button type="button" class="share-btn" data-share data-share-url="https://oklandlordhub.com/" data-share-title="OK Landlord Hub" data-share-text="Playbooks for Oklahoma landlords and Fort Gibson Lake STR hosts"><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
+    </div>
     <p id="updates-privacy" class="updates-privacy">Sent via Resend from oklandlordhub.com when a new Oklahoma playbook publishes. Used only for OK Landlord Hub updates, never sold. Unsubscribe in one click <span style="white-space:nowrap">or email</span> <a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a>.</p>
    </form>
   </section>
@@ -606,7 +621,7 @@ if(updatesForm){
  var updatesStatus=$("updates-status");
  var updatesBusy=false;
  var updatesOk="You're on the list. We'll email you when a new Oklahoma playbook publishes.";
- function updatesReset(){updatesStatus.className="updates-status";updatesStatus.replaceChildren();updatesEmail.removeAttribute("aria-invalid")}
+ function updatesReset(){updatesStatus.className="updates-status";updatesStatus.replaceChildren();updatesEmail.removeAttribute("aria-invalid");var shareBox=$("updates-share");if(shareBox)shareBox.hidden=true}
  updatesEmail.addEventListener("input",function(){if(updatesEmail.getAttribute("aria-invalid")==="true")updatesReset()});
  updatesForm.addEventListener("submit",function(e){
   e.preventDefault();
@@ -625,7 +640,9 @@ if(updatesForm){
   if(typeof AbortSignal!=="undefined"&&AbortSignal.timeout)opts.signal=AbortSignal.timeout(12000);
   fetch(updatesForm.action,opts).then(function(res){if(!res.ok)throw new Error("bad")}).then(function(){
    updatesStatus.className="updates-status is-ok";updatesStatus.textContent=updatesOk;updatesEmail.value="";updatesEmail.removeAttribute("aria-invalid");
+   var shareBox=$("updates-share");if(shareBox){shareBox.hidden=false;if(window.OKHShare)window.OKHShare.init(shareBox)}
   }).catch(function(){
+   var shareBox=$("updates-share");if(shareBox)shareBox.hidden=true;
    updatesStatus.className="updates-status is-err";updatesStatus.replaceChildren(document.createTextNode("That didn't go through. Email "));
    var a=document.createElement("a");a.href="mailto:5dogsproperties@gmail.com";a.textContent="5dogsproperties@gmail.com";updatesStatus.appendChild(a);
    updatesStatus.appendChild(document.createTextNode(" and we'll add you."));updatesEmail.setAttribute("aria-invalid","true");
@@ -638,7 +655,7 @@ function spy(){var y=window.scrollY+160,c="now";secs.forEach(function(s){if(s.ge
 window.addEventListener("scroll",spy,{passive:true});
 document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener("click",function(){$("jumpd").open=false})});
 filt();renderList();
-</script><script>
+</script><script src="share.js" defer></script><script>
 window.addEventListener('load',function(){var run=function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://5dogsproperties.goatcounter.com/count');s.src='//gc.zgo.at/count.js';document.body.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(run,{timeout:1500});}else{setTimeout(run,1);}});
 </script>
 </body></html>
