@@ -82,9 +82,34 @@
 
   menu.addEventListener("toggle", sync);
 
+  function eventPoint(e) {
+    if (typeof e.clientX === "number" && typeof e.clientY === "number") {
+      return { x: e.clientX, y: e.clientY };
+    }
+    var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+    if (touch) return { x: touch.clientX, y: touch.clientY };
+    return null;
+  }
+
+  function rectContains(rect, point) {
+    return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
+  }
+
   function outsideEvent(e) {
     if (!menu.open) return false;
-    if (menu.contains(e.target)) return false;
+    var point = eventPoint(e);
+    var panelEl = menu.querySelector(".mob-menu-panel");
+    if (point && panelEl) {
+      var r = panelEl.getBoundingClientRect();
+      var outsidePanel = point.x < r.left || point.x > r.right || point.y < r.top || point.y > r.bottom;
+      var buttonRect = summary ? summary.getBoundingClientRect() : null;
+      var mastRect = mast ? mast.getBoundingClientRect() : null;
+      var insideButton = buttonRect && rectContains(buttonRect, point);
+      var insideMast = mastRect && rectContains(mastRect, point);
+      if (!outsidePanel || insideButton || insideMast) return false;
+    } else if (menu.contains(e.target)) {
+      return false;
+    }
     e.preventDefault();
     e.stopPropagation();
     suppressClick = true;
