@@ -254,7 +254,24 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
   .seg button{font-size:12px;padding:8px 6px}
   .btn{font-size:13px;padding:9px 10px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.btn:hover,.tabbtn:hover{transform:none}}
+::selection{background:#E8F0EA;color:#133124}
+.rail-label{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 12px}
+.skip,.brand,.util a,.nav a,.iconbtn,.jump summary,.jump nav a,.tabbtn,.btn,.seg button,.share-btn,.rail li a,.crumb a,footer.site a,.phone-list a,.link-list a{min-height:44px}
+.skip,.brand,.util a,.nav a,.jump nav a,.rail li a,.crumb a,footer.site a,.phone-list a{display:inline-flex;align-items:center}
+.iconbtn{width:44px;height:44px}
+.tabbtn,.btn,.seg button{min-height:44px}
+.tbl-wrap:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer.site a{text-decoration:underline;text-underline-offset:3px}
+.card,.county-panel,.tabbtn,.btn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.tabbtn:hover,.btn:hover{transform:translateY(-1px)}
+@media (max-width:760px){
+  body{font-size:16px;line-height:1.7}
+  .lede,.sub,.v,.info-item .v,.note-box,.unpub,.disclaim,.addon-note,.rules-list,.rules-list li,
+  .sec-head p,table.data,table.data th,table.data td,.link-list li a,.phone-list li,footer.site{font-size:16px}
+  .tabbtn,.seg button,.btn{font-size:16px;min-height:44px}
+  .rail-label,p[style*="font-size:13px"]{font-size:16px!important}
+}
 
 /* Print sheet */
 @media print{
@@ -286,13 +303,13 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 
-<div class="util"><div class="wrap">
+<nav class="util" aria-label="Sister publications"><div class="wrap">
   <a href="https://rentstatute.com/oklahoma/"><span class="dot"></span>RentStatute<span class="label-long sep">·</span><span class="label-long">Oklahoma Law</span></a>
   <a href="https://oklandlordhub.com/" aria-current="page"><span class="dot" style="background:#8FB89C"></span>OK Landlord Hub<span class="label-long sep">·</span><span class="label-long">Field Playbooks</span></a>
-</div></div>
+</div></nav>
 
 <header class="mast"><div class="wrap">
-  <a class="brand" href="https://oklandlordhub.com/" aria-label="OK Landlord Hub home">
+  <a class="brand" href="https://oklandlordhub.com/">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg>
     <b>OK Landlord Hub</b><small>Green Country</small>
   </a>
@@ -385,7 +402,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
     <div id="county-card">
 
       <!-- ==================== TULSA COUNTY ==================== -->
-      <article class="card county-panel" id="panel-tulsa" role="tabpanel" aria-labelledby="tab-tulsa" data-panel="tulsa">
+      <div class="card county-panel" id="panel-tulsa" role="tabpanel" aria-labelledby="tab-tulsa" data-panel="tulsa">
         <div class="county-head">
           <div>
             <div class="eyebrow">14th Judicial District · Tulsa County</div>
@@ -462,10 +479,10 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
             </ul>
           </div>
         </div>
-      </article>
+      </div>
 
       <!-- ==================== WAGONER COUNTY ==================== -->
-      <article class="card county-panel" id="panel-wagoner" role="tabpanel" aria-labelledby="tab-wagoner" data-panel="wagoner" hidden>
+      <div class="card county-panel" id="panel-wagoner" role="tabpanel" aria-labelledby="tab-wagoner" data-panel="wagoner" hidden>
         <div class="county-head">
           <div>
             <div class="eyebrow">15th Judicial District · Wagoner County</div>
@@ -542,10 +559,10 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
             </ul>
           </div>
         </div>
-      </article>
+      </div>
 
       <!-- ==================== CHEROKEE COUNTY ==================== -->
-      <article class="card county-panel" id="panel-cherokee" role="tabpanel" aria-labelledby="tab-cherokee" data-panel="cherokee" hidden>
+      <div class="card county-panel" id="panel-cherokee" role="tabpanel" aria-labelledby="tab-cherokee" data-panel="cherokee" hidden>
         <div class="county-head">
           <div>
             <div class="eyebrow">15th Judicial District · Cherokee County (Tahlequah)</div>
@@ -592,7 +609,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
               <span class="tag both">Clerk page</span>
             </div>
             <p class="sub" style="margin-bottom:10px">Quoted from <a href="https://cherokee.okcounties.org/departments/court-clerk/small-claims" target="_blank" rel="noopener">cherokee.okcounties.org/departments/court-clerk/small-claims ↗</a>. Filing fees must be paid at the time of filing. Payment methods: cash, cashier's check, money order, credit cards (AmEx, MasterCard, Visa), or online (<a href="https://odcr.com/pay" target="_blank" rel="noopener">odcr.com/pay ↗</a>); checks payable to <em>"Lesa Rousey-Daniels Court Clerk"</em>.</p>
-            <div class="tbl-wrap">
+            <div class="tbl-wrap" tabindex="0" role="region" aria-label="Cherokee County published fee rows">
               <table class="data">
                 <thead><tr><th>Action</th><th>Clerk's published text</th><th>Type</th></tr></thead>
                 <tbody>
@@ -633,7 +650,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
             </ul>
           </div>
         </div>
-      </article>
+      </div>
 
       <!-- ==================== STATEWIDE STATUTORY BASE FEES ==================== -->
       <section class="sec" id="statewide-fees" aria-labelledby="fees-h">
@@ -646,7 +663,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
           <strong>Why counter totals are higher than base fees (<span class="mono">28 O.S. §152(B)–(G)</span>):</strong>
           In addition to subsection A base fees, Oklahoma statutes assess mandatory funds — including Law Library ($6), OCIS ($25), OCASA ($10 as amended effective Nov 1, 2025 under <span class="mono">§152(D)</span>), Judicial Complaints/Interpreter ($2), and Court Clerk Records Management ($10 through Nov 1, 2027) — plus an optional county courthouse security fee of up to $10 (<span class="mono">§152(F)</span>) and service charges (<span class="mono">28 O.S. §152.1</span>).
         </div>
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Statewide statutory base filing fees">
           <table class="data">
             <thead>
               <tr><th>Filing / service</th><th>Statutory base fee</th><th>OSCN statute</th><th>Type</th></tr>
@@ -706,7 +723,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
           <h2 id="timing-h">Statewide FED &amp; Small Claims timing</h2>
           <p>For the full plain-English eviction step-by-step with citations, see <a href="https://rentstatute.com/oklahoma/eviction-timeline/" target="_blank" rel="noopener">RentStatute: Oklahoma Eviction Timeline ↗</a>.</p>
         </div>
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Statewide FED and small claims timing">
           <table class="data">
             <thead>
               <tr><th>Milestone</th><th>Statutory rule</th><th>Citation</th><th>Type</th></tr>
@@ -765,7 +782,7 @@ footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink
 
     <aside class="rail-col" aria-label="On this page">
       <div class="rail">
-        <h4>On this page</h4>
+        <p class="rail-label">On this page</p>
         <ol id="railnav">
           <li><a href="#county-card" class="on">Selected county clerk</a></li>
           <li><a href="#statewide-fees">Statewide base fees</a></li>

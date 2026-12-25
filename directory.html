@@ -29,12 +29,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="util"><div class="wrap">
+  <nav class="util" aria-label="Sister publications"><div class="wrap">
     <a href="https://rentstatute.com/oklahoma/"><span class="dot"></span>RentStatute<span class="label-long sep">·</span><span class="label-long">Oklahoma Law</span></a>
     <a href="https://oklandlordhub.com/" aria-current="page"><span class="dot" style="background:#8FB89C"></span>OK Landlord Hub<span class="label-long sep">·</span><span class="label-long">Field Playbooks</span></a>
-  </div></div>
+  </div></nav>
   <header class="mast"><div class="wrap">
-    <a class="brand" href="index.html" aria-label="OK Landlord Hub home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
+    <a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
     <nav class="mast-nav" aria-label="Primary"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
     <div class="mast-actions">
       <button type="button" class="print-btn" onclick="window.print()" aria-label="Print page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print page</span></button>
@@ -50,10 +50,23 @@
   <main id="main" tabindex="-1">
     <section class="hero hero--inner">
       <div class="wrap">
+        <p class="kicker">Oklahoma field journal</p>
         <h1>Playbook directory</h1>
         <nav class="jump" aria-label="Jump to a section"><a href="#screening">Screening</a> <a href="#lease-start">Lease start</a> <a href="#late-rent">Late rent</a> <a href="#move-out">Move-out &amp; deposits</a> <a href="#maintenance">Maintenance</a> <a href="#str-vs-ltr">STR vs long-term</a> <a href="#eviction">Eviction</a> <a href="#insurance">Insurance</a> <a href="#tax-records">Tax &amp; records</a> <a href="#licensing">Licensing</a> <a href="#turnovers">Turnovers</a> <a href="#leases-renewals">Leases &amp; renewals</a></nav>
+        <div class="dir-toolbar">
         <form class="dir-search" role="search" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search the directory" autocomplete="off"></form>
-        <p class="dir-empty" id="dir-empty" hidden role="status">No sections match. Try another word.</p>
+        <div class="dir-filters" role="group" aria-label="Filter playbooks by audience">
+          <button type="button" class="dir-filter" data-aud="all" aria-pressed="true">All</button>
+          <button type="button" class="dir-filter" data-aud="ltr" aria-pressed="false">Long-term rentals</button>
+          <button type="button" class="dir-filter" data-aud="str" aria-pressed="false">Fort Gibson Lake STRs</button>
+          <button type="button" class="dir-filter" data-aud="law" aria-pressed="false">Law &amp; courts</button>
+        </div>
+        <p class="dir-count" id="dir-count" aria-live="polite">Showing 12 of 12 playbooks</p>
+        <div class="dir-empty" id="dir-empty" hidden>
+          <p>No playbooks match. Try another word or reset the filters.</p>
+          <button type="button" class="dir-reset" id="dir-reset">Reset filters</button>
+        </div>
+        </div>
         <p class="lede">
           Pick the job you’re doing this week. Each card has the forms, a checklist,
           and local notes (Tahlequah / Wagoner / Tulsa). Full playbooks are linked
@@ -74,7 +87,7 @@
       <div class="wrap">
 
         <!-- 1 -->
-        <details class="usecase" id="screening">
+        <details class="usecase" id="screening" data-aud="ltr">
           <summary><h2>Tenant screening</h2></summary>
           <div class="usecase-body">
             <p>Decide who gets the unit with a consistent, documented process — apps, ID, income, background/credit, and fair criteria you can explain.</p>
@@ -105,7 +118,7 @@
         </details>
 
         <!-- 2 -->
-        <details class="usecase" id="lease-start">
+        <details class="usecase" id="lease-start" data-aud="ltr">
           <summary><h2>Lease start</h2></summary>
           <div class="usecase-body">
             <p>From “approved” to keys: lease signed, deposits collected, move-in condition documented, utilities and locks handled.</p>
@@ -139,7 +152,7 @@
         </details>
 
         <!-- 3 -->
-        <details class="usecase" id="late-rent">
+        <details class="usecase" id="late-rent" data-aud="ltr law">
           <summary><h2>Late rent</h2></summary>
           <div class="usecase-body">
             <p>Stay calm, stay documented: when rent is late, what notice to send, how you communicate, and when you escalate — without making it personal.</p>
@@ -169,7 +182,7 @@
         </details>
 
         <!-- 4 -->
-        <details class="usecase" id="move-out">
+        <details class="usecase" id="move-out" data-aud="ltr law">
           <summary><h2>Move-out &amp; security deposits</h2></summary>
           <div class="usecase-body">
             <p>Walkthrough, photos, deductions that you can defend, and deposit return on the Oklahoma timeline. Most fights start with bad move-in docs.</p>
@@ -202,7 +215,7 @@
         </details>
 
         <!-- 5 -->
-        <details class="usecase" id="maintenance">
+        <details class="usecase" id="maintenance" data-aud="ltr str">
           <summary><h2>Maintenance vendors</h2></summary>
           <div class="usecase-body">
             <p>Who you call at 2 a.m., who you call for make-ready, and how tenants submit work orders so nothing falls through a text thread.</p>
@@ -232,7 +245,7 @@
         </details>
 
         <!-- 6 -->
-        <details class="usecase" id="str-vs-ltr">
+        <details class="usecase" id="str-vs-ltr" data-aud="ltr str">
           <summary><h2>STR vs long-term</h2></summary>
           <div class="usecase-body">
             <p>Fort Gibson Lake Airbnbs and residential leases share “property ops” but differ on agreements, taxes, cleaning, insurance, and neighbor/HOA rules. Don’t copy-paste one playbook onto the other.</p>
@@ -267,7 +280,7 @@
         </details>
 
         <!-- 7 -->
-        <details class="usecase" id="eviction">
+        <details class="usecase" id="eviction" data-aud="ltr law">
           <summary><h2>Eviction basics (Oklahoma — informational)</h2></summary>
           <div class="usecase-body">
             <p>Know the path before you’re angry: notice → filing → court → writ. Self-help (changing locks, shutting off utilities to force someone out) is how landlords lose.</p>
@@ -303,7 +316,7 @@
         </details>
 
         <!-- 8 -->
-        <details class="usecase" id="insurance">
+        <details class="usecase" id="insurance" data-aud="ltr str">
           <summary><h2>Insurance</h2></summary>
           <div class="usecase-body">
             <p>Landlord policy, liability, loss of rents, and (for lake STRs) whether your carrier actually covers short-term guests. Gaps show up after the claim.</p>
@@ -335,7 +348,7 @@
         </details>
 
         <!-- 9 -->
-        <details class="usecase" id="tax-records">
+        <details class="usecase" id="tax-records" data-aud="ltr str">
           <summary><h2>Tax &amp; recordkeeping</h2></summary>
           <div class="usecase-body">
             <p>Keep income, expenses, deposits, and CapEx straight so April isn’t archaeology. STRs may have lodging tax duties that LTRs don’t.</p>
@@ -367,7 +380,7 @@
         </details>
 
         <!-- 10 -->
-        <details class="usecase" id="licensing">
+        <details class="usecase" id="licensing" data-aud="ltr str law">
           <summary><h2>Local licensing &amp; compliance notes</h2></summary>
           <div class="usecase-body">
             <p>Some cities care about rental registration, STR permits, occupancy limits, or short-term lodging rules. Assume nothing from a Facebook group post.</p>
@@ -399,7 +412,7 @@
         </details>
 
         <!-- 11 -->
-        <details class="usecase" id="turnovers">
+        <details class="usecase" id="turnovers" data-aud="ltr str">
           <summary><h2>Turnovers &amp; make-ready</h2></summary>
           <div class="usecase-body">
             <p>Empty days are unpaid inventory. A repeatable make-ready sequence (clean → repair → paint → photo → list) beats heroic weekends.</p>
@@ -433,7 +446,7 @@
         </details>
 
         <!-- 12 -->
-        <details class="usecase" id="leases-renewals">
+        <details class="usecase" id="leases-renewals" data-aud="ltr law">
           <summary><h2>Lease renewals &amp; rent increases</h2></summary>
           <div class="usecase-body">
             <p>Keep good tenants longer with clear timelines: renewal offer, rent change notice, or non-renewal — in writing, on time, without surprises.</p>
@@ -484,8 +497,8 @@
     </div>
   </footer>
 <script src="share.js" defer></script>
+<script src="directory.js" defer></script>
 <script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView()}}window.addEventListener("hashchange",o);document.addEventListener("DOMContentLoaded",o)})();</script>
-<script>(function(){var q=document.getElementById("dir-q");if(!q)return;var ds=[].slice.call(document.querySelectorAll("details.usecase"));q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();var th=v?ds.filter(function(d){return d.querySelector("summary").textContent.toLowerCase().indexOf(v)>-1}):[];ds.forEach(function(d){var hit=!v||(th.length?th.indexOf(d)>-1:d.textContent.toLowerCase().indexOf(v)>-1);d.hidden=!hit;d.open=!!v&&hit&&v.length>2});var e=document.getElementById("dir-empty");if(e)e.hidden=!ds.every(function(d){return d.hidden})})})();</script>
 </body>
 </html>
