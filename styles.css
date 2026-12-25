@@ -469,6 +469,7 @@ tr:last-child td{border-bottom:0}
 .site-footer a{color:var(--green);text-decoration:none;padding-block:.25rem}
 .site-footer a:hover{text-decoration:underline;color:var(--green-d)}
 .site-footer .wrap{display:flex;flex-wrap:wrap;gap:0.6rem 1.5rem;justify-content:space-between;align-items:center}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
 .photo-credit{width:100%;margin:0.35rem 0 0;font-size:0.8rem;color:var(--ink-2)}
 
 /* Responsive (1-row mobile header at <=760px) */
