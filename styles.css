@@ -797,6 +797,7 @@ html{color-scheme:light dark}
 .menu-backdrop[hidden]{display:none!important}
 .mast{z-index:60}
 .mob-menu[open] .mob-menu-panel{z-index:70}
-html.menu-open,body.menu-open{overflow:hidden}
-html.menu-open .mast{position:fixed;top:0;left:0;right:0;width:100%}
+body.menu-open{position:fixed;left:0;right:0;width:100%}
+html.menu-open header.mast,body.menu-open header.mast{position:fixed;top:0;left:0;right:0;width:100%}
+.mast-spacer{display:block;width:100%;pointer-events:none}
 .hero-search.dir-search{border:0;padding:0;background:transparent;box-shadow:none}
