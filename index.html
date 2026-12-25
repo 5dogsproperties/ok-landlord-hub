@@ -131,7 +131,8 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grain{background-image:radial-gradient(rgba(20,28,24,.035) 1px,transparent 1px);background-size:4px 4px}
 @media (max-width:1023px){.rail-col{display:none}.jump{display:block}section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-margin-top:124px}}
-@media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.nav{display:none}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],#updates{scroll-margin-top:116px}#now-panel{scroll-margin-top:128px}}
+@media (max-width:980px){.nav{display:none}.iconbtn{display:inline-flex}}
+@media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],#updates{scroll-margin-top:116px}#now-panel{scroll-margin-top:128px}}
 @media (max-width:320px){.wrap{padding:0 12px}.mast .wrap{gap:6px}.brand b{font-size:15px}.brand{gap:6px;min-width:0}}
 @media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}.draft{padding:5px 8px;font-size:10.5px}}
 @media (max-width:360px){.util .lm{display:none}.util a{padding:6px 6px}.brand b{font-size:18px}}
@@ -288,7 +289,13 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
 .hero-now-label{margin:0 0 10px;font:600 18px/1.3 var(--serif);color:var(--ink)}
 .hero-now .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .hero-text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
-.now[hidden]{display:none}
+.now[hidden],.now-rest[hidden]{display:none}
+.now-rest{display:none;padding:22px}
+.now-rest h2{font-size:25px;margin:8px 0 10px}
+.now-rest p{margin:0 0 12px;color:var(--ink-2);font-size:16px;line-height:1.55}
+.now-rest ul{margin:0;padding-left:1.15rem}
+.now-rest li{margin:0 0 6px}
+@media (min-width:1100px){.now-rest:not([hidden]){display:block}}
 .hero-updates{position:relative;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .hero-updates-promise{margin:0 0 10px;color:var(--ink-2);font-size:16px;line-height:1.5}
 .hero-updates .updates-label{display:block;margin:0 0 8px;font:600 16px/1.3 var(--sans)}
@@ -347,10 +354,10 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <div class="hero-now">
     <p class="hero-now-label" id="now-h">What’s happening right now?</p>
     <div class="tabs" role="tablist" aria-label="Situation">
-     <button class="chip" role="tab" id="tab-moveout" aria-controls="now-panel" aria-selected="false" data-list="moveout">Move-out turnover</button>
-     <button class="chip" role="tab" id="tab-late" aria-controls="now-panel" aria-selected="false" data-list="late">Late rent</button>
-     <button class="chip" role="tab" id="tab-freeze" aria-controls="now-panel" aria-selected="false" data-list="freeze">Freeze prep</button>
-     <button class="chip" role="tab" id="tab-applicant" aria-controls="now-panel" aria-selected="false" data-list="applicant">New applicant</button>
+     <button class="chip" role="tab" id="tab-moveout" aria-controls="now-panel" aria-selected="false" tabindex="0" data-list="moveout">Move-out turnover</button>
+     <button class="chip" role="tab" id="tab-late" aria-controls="now-panel" aria-selected="false" tabindex="-1" data-list="late">Late rent</button>
+     <button class="chip" role="tab" id="tab-freeze" aria-controls="now-panel" aria-selected="false" tabindex="-1" data-list="freeze">Freeze prep</button>
+     <button class="chip" role="tab" id="tab-applicant" aria-controls="now-panel" aria-selected="false" tabindex="-1" data-list="applicant">New applicant</button>
     </div>
    </div>
    <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="hero-text-link" href="#updates">Get new playbooks by email</a><a class="hero-text-link" href="https://rentstatute.com/oklahoma/">Look up the statute</a></div>
@@ -365,6 +372,17 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <div class="mk"><span>Small OK landlords</span><span>Fort Gibson Lake STR hosts</span><span>Tahlequah · Wagoner · Tulsa</span></div>
   </div>
   <div id="now">
+   <div class="card now-rest" id="now-rest">
+    <p class="eyebrow">Checklist</p>
+    <h2>Pick a situation to open its checklist</h2>
+    <p>The checklist opens here with Oklahoma statute-cited steps, copy and print actions, and progress saved on this device.</p>
+    <ul>
+     <li>Move-out turnover</li>
+     <li>Late rent</li>
+     <li>Freeze prep</li>
+     <li>New applicant</li>
+    </ul>
+   </div>
    <div class="card now" id="now-panel" role="tabpanel" aria-labelledby="now-title" hidden>
     <div class="now-top"><span class="eyebrow" style="font-size:11.5px">Interactive checklist</span><span class="pill green" id="now-saved">Saved on this device</span></div>
     <h2 id="now-title">Checklist</h2>
@@ -698,7 +716,42 @@ function renderList(){var L=H.lists[cur];$("now-title").textContent=L.t;$("now-s
   inp.addEventListener("change",function(){var k=st.indexOf(i);if(inp.checked&&k<0)st.push(i);if(!inp.checked&&k>-1)st.splice(k,1);save();prog()});
   lab.appendChild(inp);lab.appendChild(bx);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li)});prog()}
 function prog(){var n=H.lists[cur].items.length,d=(state[cur]||[]).length;$("now-count").textContent=d+" of "+n+" done";$("now-bar").style.width=(n?d/n*100:0)+"%"}
-document.querySelectorAll("[data-list]").forEach(function(b){b.addEventListener("click",function(){cur=b.getAttribute("data-list");document.querySelectorAll("[data-list]").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});var panel=$("now-panel");panel.hidden=false;panel.setAttribute("aria-labelledby",b.id||"now-title");renderList();track("checklist_select",{scenario:cur});if(window.innerWidth<1100){var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}})});
+function setTabState(active){
+ document.querySelectorAll("[data-list]").forEach(function(x){
+  var on=x===active;
+  x.setAttribute("aria-selected",on?"true":"false");
+  x.setAttribute("tabindex",on?"0":"-1");
+ });
+}
+function activateTab(btn){
+ cur=btn.getAttribute("data-list");
+ setTabState(btn);
+ var panel=$("now-panel");
+ var rest=$("now-rest");
+ panel.hidden=false;
+ if(rest)rest.hidden=true;
+ panel.setAttribute("aria-labelledby",btn.id||"now-title");
+ renderList();
+ track("checklist_select",{scenario:cur});
+ if(window.innerWidth<1100){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+ }
+}
+document.querySelectorAll("[data-list]").forEach(function(b,i,tabs){
+ b.addEventListener("click",function(){activateTab(b)});
+ b.addEventListener("keydown",function(e){
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!=="Home"&&e.key!=="End")return;
+  e.preventDefault();
+  var n=i;
+  if(e.key==="ArrowRight")n=(i+1)%tabs.length;
+  if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+  if(e.key==="Home")n=0;
+  if(e.key==="End")n=tabs.length-1;
+  tabs[n].focus();
+  activateTab(tabs[n]);
+ });
+});
 $("now-reset").addEventListener("click",function(){state[cur]=[];save();renderList()});
 $("now-copy").addEventListener("click",function(){
  var L=H.lists[cur],st=state[cur]||[];
