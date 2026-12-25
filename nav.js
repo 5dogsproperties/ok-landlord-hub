@@ -95,34 +95,68 @@
     return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
   }
 
-  function outsideEvent(e) {
-    if (!menu.open) return false;
-    var point = eventPoint(e);
+  var drag = null;
+
+  function isOutsideDismissPoint(point) {
+    if (!point) return false;
     var panelEl = menu.querySelector(".mob-menu-panel");
-    if (point && panelEl) {
-      var r = panelEl.getBoundingClientRect();
-      var outsidePanel = point.x < r.left || point.x > r.right || point.y < r.top || point.y > r.bottom;
-      var buttonRect = summary ? summary.getBoundingClientRect() : null;
-      var mastRect = mast ? mast.getBoundingClientRect() : null;
-      var insideButton = buttonRect && rectContains(buttonRect, point);
-      var insideMast = mastRect && rectContains(mastRect, point);
-      if (!outsidePanel || insideButton || insideMast) return false;
-    } else if (menu.contains(e.target)) {
-      return false;
-    }
-    e.preventDefault();
-    e.stopPropagation();
-    suppressClick = true;
-    closeMenu(true);
+    if (!panelEl) return false;
+    var r = panelEl.getBoundingClientRect();
+    var outsidePanel = point.x < r.left || point.x > r.right || point.y < r.top || point.y > r.bottom;
+    if (!outsidePanel) return false;
+    var buttonRect = summary ? summary.getBoundingClientRect() : null;
+    var mastRect = mast ? mast.getBoundingClientRect() : null;
+    if (buttonRect && rectContains(buttonRect, point)) return false;
+    if (mastRect && rectContains(mastRect, point)) return false;
     return true;
   }
 
-  document.addEventListener("pointerdown", outsideEvent, true);
-  backdrop.addEventListener("pointerdown", function (e) {
+  function onPointerDown(e) {
+    if (!menu.open) return;
+    var point = eventPoint(e);
+    if (!isOutsideDismissPoint(point)) {
+      drag = null;
+      return;
+    }
+    drag = { id: e.pointerId, x: point.x, y: point.y };
+  }
+
+  function onPointerUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var point = eventPoint(e);
+    var startX = drag.x;
+    var startY = drag.y;
+    drag = null;
+    if (!menu.open || !point) return;
+    if (Math.hypot(point.x - startX, point.y - startY) > 8) return;
+    if (!isOutsideDismissPoint(point)) return;
     e.preventDefault();
     e.stopPropagation();
     suppressClick = true;
     closeMenu(true);
+  }
+
+  function onPointerCancel(e) {
+    if (!drag) return;
+    if (e.pointerId == null || e.pointerId === drag.id) drag = null;
+  }
+
+  function onTouchMove(e) {
+    if (!menu.open) return;
+    var point = eventPoint(e);
+    var panelEl = menu.querySelector(".mob-menu-panel");
+    if (!point || !panelEl) return;
+    if (rectContains(panelEl.getBoundingClientRect(), point)) return;
+    e.preventDefault();
+  }
+
+  document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("pointerup", onPointerUp, true);
+  document.addEventListener("pointercancel", onPointerCancel, true);
+  document.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+  backdrop.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
   });
 
   document.addEventListener("click", function (e) {
