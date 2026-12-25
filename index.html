@@ -3,10 +3,16 @@
 <meta name="google-site-verification" content="743L6mstXKd1lOTclPl0C3BLfo6pj5KN4j8V_lOBXwE" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B4332" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1A14" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
 <title>OK Landlord Hub — Playbooks for Oklahoma landlords &amp; lake STRs</title>
 <meta name="description" content="Practical tools, forms, vendors, and checklists for Oklahoma small landlords and Fort Gibson Lake short-term rental hosts. Tahlequah, Wagoner, Tulsa.">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/fort-gibson-lake-hero-mobile.webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/fort-gibson-lake-hero.webp" media="(min-width:601px)" fetchpriority="high">
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -37,14 +43,29 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OK Landlord Hub", "alternateName": "Oklahoma Landlord Hub", "url": "https://oklandlordhub.com/", "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com", "url": "https://oklandlordhub.com/"}}</script>
 <!-- Google tag (gtag.js) -->
 <script>
-window.addEventListener('load',function(){var run=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-DMPNE976DK';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(run,{timeout:1500});}else{setTimeout(run,1);}});
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DMPNE976DK');
+(function(){
+  var loaded=false;
+  function load(){
+    if(loaded)return;
+    loaded=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-DMPNE976DK';
+    document.head.appendChild(s);
+  }
+  ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
+    window.addEventListener(ev,load,{once:true,passive:true});
+  });
+  window.addEventListener('load',function(){
+    setTimeout(load,8000);
+  });
+})();
 </script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DMPNE976DK');
-</script>
+
 <style>
 :root{--paper:#FAF8F4;--paper-2:#F3EFE6;--card:#FFFFFF;--line:#E2DCD0;--line-2:#D3CBBB;--ink:#141C18;--ink-2:#45524B;--green:#1B4332;--green-d:#133124;--green-tint:#E8F0EA;--gold:#C5922E;--gold-ink:#7C5810;--gold-tint:#FBF3DF;
 --serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -72,7 +93,13 @@ section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-marg
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
 .nav a:hover{background:var(--paper-2)}
-.iconbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.iconbtn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.mob-menu{display:none;position:relative}
+.mob-menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mob-menu summary::-webkit-details-marker{display:none}
+.mob-menu-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:60}
+.mob-menu-panel a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.print-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:500 13.5px/1 var(--sans);cursor:pointer;min-width:44px;min-height:44px}
 .mast .iconbtn:first-of-type{margin-left:auto}
 .eyebrow{font:500 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block}
@@ -131,7 +158,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grain{background-image:radial-gradient(rgba(20,28,24,.035) 1px,transparent 1px);background-size:4px 4px}
 @media (max-width:1023px){.rail-col{display:none}.jump{display:block}section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-margin-top:124px}}
-@media (max-width:980px){.nav{display:none}.iconbtn{display:inline-flex}}
+@media (max-width:980px){.nav{display:none}.iconbtn,.hdr-search,.mob-menu{display:inline-flex}}
 @media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],#updates{scroll-margin-top:116px}#now-panel{scroll-margin-top:128px}}
 @media (max-width:320px){.wrap{padding:0 12px}.mast .wrap{gap:6px}.brand b{font-size:15px}.brand{gap:6px;min-width:0}}
 @media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}.draft{padding:5px 8px;font-size:10.5px}}
@@ -166,14 +193,14 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .prog b{font:600 13px/1 var(--mono);color:var(--ink);white-space:nowrap}
 .sub{margin:2px 0 0;color:var(--ink-2);font-size:14px}
 .items{list-style:none;margin:10px 0 0;padding:0}
-.items li{border-top:1px solid var(--line)}
+.items li{border-top:1px solid var(--line);text-wrap:pretty}
 .items label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:10px 2px;cursor:pointer;align-items:start}
 .items input{position:absolute;opacity:0;width:1px;height:1px}
 .box{width:22px;height:22px;border:1.5px solid var(--line-2);border-radius:7px;background:var(--card);display:grid;place-items:center;color:transparent;transition:all .12s;margin-top:1px}
 .items label:hover .box{border-color:var(--green)}
 .items input:checked+.box{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.04)}
 .items input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:2px}
-.items .tx{font-size:15px;line-height:1.45;color:var(--ink)}
+.items .tx{font-size:15px;line-height:1.45;color:var(--ink);text-wrap:pretty}
 .items input:checked~.tx .t{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line-2)}
 .items .law{display:inline-flex;margin-top:5px;font:500 12px/1 var(--mono);color:var(--green);text-decoration:none;background:var(--green-tint);border:1px solid #CFE0D4;padding:5px 8px;border-radius:6px;gap:6px}
 .items .law:hover{text-decoration:underline}
@@ -278,7 +305,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .jump summary,.verify summary,.dcard details summary{min-height:44px}
 .jump nav a,.rail li a{min-height:44px;display:flex;align-items:center}
 .btn,.chip,.seg button,.linkbtn,.items .law{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
-.items .law{white-space:nowrap}
+.items .law{white-space:normal}
 .items label{min-height:44px}
 .iconbtn{width:44px;height:44px}
 .dir-search input{min-height:44px}
@@ -327,8 +354,120 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
   .chip,.seg button,.btn,.share-btn,.linkbtn{min-height:44px;font-size:16px}
   .dcard details summary{min-height:44px;font-size:16px}
 }
+
+.hero{padding:0 0 28px;background:var(--paper)}
+.hero-visual{position:relative;min-height:35vh;height:clamp(220px,35vh,320px);overflow:hidden;background:#1B4332}
+.hero-visual picture,.hero-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,20,.18) 0%,rgba(15,26,20,.55) 48%,rgba(15,26,20,.82) 100%)}
+.hero-visual-copy{position:absolute;left:0;right:0;bottom:16px;z-index:1}
+.hero-visual-copy .eyebrow,.hero-visual-copy .eyebrow .eye-label{color:#F4F1E8!important}
+.hero-visual-copy h1{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);margin-top:8px}
+.hero-search{margin:16px 0 0;max-width:40rem}
+.hero-search input{width:100%;min-height:48px;font:500 16px/1.2 var(--sans);padding:12px 16px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink)}
+.hero .lede{margin-top:16px}
+@media (min-width:601px){
+  .hero-visual{height:280px;min-height:280px;margin:18px auto 0;max-width:1200px;border-radius:18px;width:calc(100% - 56px)}
+}
+@media (max-width:600px){
+  .hero-visual{min-height:35vh;height:35vh}
+  .hero h1{font-size:28px}
+  .hero-now{margin-top:14px}
+}
+@media (max-width:360px){.hero h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){
   .dcard:hover,.card:hover,.btn:hover,.chip:hover,.share-btn:hover{transform:none}
+}
+
+:root{color-scheme:light dark;--bg:var(--paper);--surface:var(--card);--surface-2:var(--paper-2);--muted:var(--ink-2);--accent:var(--green)}
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0F1A14;--paper-2:#1D2E24;--card:#16241C;--line:#2C4034;--line-2:#3D5648;--ink:#EDEAE2;--ink-2:#B8C4BC;--muted:#B8C4BC;--green:#1F5A3F;--green-d:#174833;--green-tint:#1D2E24;--gold:#D9A845;--gold-ink:#E8C56A;--gold-tint:#2A2414;--bg:#0F1A14;--surface:#16241C;--surface-2:#1D2E24;--accent:#7FC8A0;--shadow:0 1px 0 rgba(0,0,0,.25),0 8px 24px -12px rgba(0,0,0,.45)}
+html,body{background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+a:hover{color:#9AD4B4}
+.mast{background:rgba(15,26,20,.94);border-bottom-color:var(--line)}
+.brand,.brand b,.nav a,.mast-nav a,.iconbtn,.print-btn,.mob-menu summary{color:var(--ink)}
+.nav a:hover,.mast-nav a:hover,.mob-menu-panel a:hover{background:var(--surface-2);color:var(--ink)}
+.card,.dcard,.now,.now-rest,.usecase,details.toc,.dir-search,.chip,.dir-filter,.share-btn,.print-btn,.iconbtn,.mob-menu summary,.mob-menu-panel,.jump nav,.verify summary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.notice{background:#2A2414;border-color:#6A5420;color:#F3E2B0}
+.notice a,.local-notes a{color:var(--accent)}
+.local-notes{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.local-notes strong{color:var(--accent)}
+.disclaim,.hero,.hero--inner,.hero--sponsor,footer.site,.site-footer,.util{background:var(--paper-2)}
+.util{background:#0B1610;color:#E9EFEA}
+.hero{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+h1,h2,h3,h4,.lede,.muted,.sub,p.muted,.kicker,.eyebrow,.breadcrumb{color:inherit}
+h1,h2,h3,h4{color:var(--ink)}
+.lede,.muted,.sub,p.muted,.breadcrumb{color:var(--muted)}
+.kicker,.eyebrow,.kicker a{color:var(--accent)}
+.btn{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost,.btn-outline{background:var(--surface);color:var(--accent);border-color:var(--line-2)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"],.dir-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.dir-search input,.updates-email,input,textarea,select{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+#updates .updates-form{color-scheme:dark}
+#updates .updates-email{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.share-btn.is-failed{background:var(--surface);color:#F0A0A0;border-color:#F0A0A0}
+::selection{background:#1D2E24;color:#EDEAE2}
+.photo-band{background:#0B1610}
+table,th,td,.tbl-wrap,table.data{background:var(--surface);color:var(--ink);border-color:var(--line)}
+th,table.data th{background:var(--surface-2);color:var(--muted)}
+.contact-box{background:#0B1610}
+.skip,.skip-link{background:var(--ink);color:#0F1A14}
+}
+.iconbtn,.hdr-search{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;flex-shrink:0}
+.mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.mob-menu-panel .menu-label{margin:8px 12px 4px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mob-menu-panel .menu-print{display:none}
+@media (max-width:980px){
+  .nav,.mast-nav{display:none}
+  .iconbtn,.hdr-search,.mob-menu{display:inline-flex}
+  .mast-actions{margin-left:auto}
+}
+@media (max-width:600px){
+  .util{display:none!important}
+  .jump{display:none!important}
+  .mast{position:sticky;top:0;z-index:40}
+  .mast .wrap{height:56px!important;min-height:56px!important;max-height:56px;padding-top:0!important;padding-bottom:0!important;gap:8px}
+  .print-btn{display:none!important}
+  .iconbtn,.hdr-search,.mob-menu summary{width:44px;height:44px}
+  .brand b{font-size:17px}
+  .brand small{display:none}
+  .kicker,.eyebrow,.breadcrumb,.mtag,.fbadge,.count,.dir-count,.verified-note,p.muted,.mono,.flabel,.snap-top span,.dgrp-head span,.photo-credit,.mk,.items .law{font-size:13px!important}
+  .mob-menu-panel{position:fixed;left:12px;right:12px;top:64px;max-height:calc(100vh - 80px);overflow:auto;min-width:0}
+  .mob-menu-panel .menu-print{display:flex;align-items:center;min-height:44px;padding:10px 12px;border:0;background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;text-align:left;width:100%;border-radius:8px}
+}
+@media (min-width:601px) and (max-width:980px){
+  .print-btn .print-label{display:none}
+  .print-btn{width:44px;height:44px;padding:0;justify-content:center}
+}
+.site-footer,.footer.site,footer.site{font-family:var(--sans);font-size:14px}
+.site-footer .wrap,footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media (prefers-color-scheme:dark){
+  a:not(.btn):not(.btn-outline):not(.brand):not(.iconbtn):not(.hdr-search):not(.chip):not(.share-btn){color:var(--accent)}
+  a:not(.btn):not(.btn-outline):hover{color:#9AD4B4}
+  .btn,.btn:hover,a.btn,a.btn:hover{color:#fff!important}
+  .btn-outline,a.btn-outline{color:var(--accent)!important;background:var(--surface);border-color:var(--accent)}
+  .breadcrumb a,.toc summary,.jump a,.topic-chips a,footer a,.site-footer a,.local-notes strong,.dcard details summary,.usecase-body a{color:var(--accent)}
+  details.toc summary,.dcard details summary{color:var(--accent)}
+  .pill.green,.fbadge[data-f="Checklist"]{color:var(--accent);background:var(--surface-2);border-color:var(--line-2)}
+  .mast{height:56px;max-height:56px}
+}
+.mob-menu:not([open]) .mob-menu-panel{display:none!important}
+.mob-menu[open] .mob-menu-panel{display:flex}
+.mast{box-sizing:border-box}
+@media (max-width:600px){
+  .mast{height:56px!important;max-height:56px!important}
+  .mast .wrap{height:56px!important;max-height:56px!important}
+}
+
+@media (prefers-color-scheme:dark){
+  .breadcrumb a,.crumb a{text-decoration:underline;text-underline-offset:3px}
+  strong,.addon-note>strong,li strong,.mono,strong>.mono{color:var(--ink)}
+  .local-notes strong{color:var(--accent)}
+  .sponsor-logo{color:var(--accent);background:var(--surface-2);border-color:var(--line-2)}
+  .tag.fed,.tag.sc,.tag.both,.pill.green,.pill.neutral{color:var(--ink);background:var(--surface-2);border-color:var(--line-2)}
+  .usecase-body h3,.usecase-body h4,.ctrl-label,.info-item .k{color:var(--gold)}
 }
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
@@ -338,19 +477,33 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
 </div></nav>
 <header class="mast"><div class="wrap">
  <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
- <nav class="nav" aria-label="Primary"><a href="#now">Right now</a><a href="#directory">Directory</a><a href="#verify-sec">How we verify</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
- <button class="iconbtn" id="hdr-search" aria-label="Search the directory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
- <button class="iconbtn" aria-label="Menu" onclick="document.getElementById('jumpd').open=true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="nav mast-nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="directory.html">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
+ <div class="mast-actions">
+  <a class="iconbtn hdr-search" id="hdr-search" href="#hero-q" aria-label="Search playbooks"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <button type="button" class="print-btn" onclick="window.print()" aria-label="Print page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print page</span></button>
+  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html" aria-current="page">Home</a><a href="directory.html">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#now">What's happening right now?</a><a href="#directory">Playbook directory</a><a href="#verify-sec">How we verify</a><a href="#law">The law, cited</a><a href="#updates">Email updates</a><a href="#useful">Was this useful?</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><a href="https://oklandlordhub.com/">OK Landlord Hub · Field Playbooks</a><button type="button" class="menu-print" onclick="window.print()">Print page</button></div></details>
+ </div>
 </div></header>
-<div class="jump"><div class="wrap"><details id="jumpd"><summary>Jump to <span aria-hidden="true">▾</span></summary><nav aria-label="On this page (mobile)">
-<a href="#now">What’s happening right now?</a><a href="#directory">Playbook directory</a><a href="#verify-sec">How we verify</a><a href="#law">The law, cited</a><a href="#updates">Email updates</a><a href="#useful">Was this useful?</a></nav></details></div></div>
 <main id="main">
-<section class="hero grain" aria-labelledby="h1"><svg class="topo" viewBox="0 0 760 640" aria-hidden="true"><path d="M453.5 320.0L455.7 330.3L451.2 340.4L440.2 348.1L425.8 352.7L411.7 355.3L399.1 357.8L386.7 361.1L372.8 364.0L357.6 364.3L343.5 360.7L332.6 353.8L325.2 345.6L319.0 337.5L312.5 329.2L306.5 320.0L304.3 309.7L308.8 299.6L319.8 291.9L334.2 287.3L348.3 284.7L360.9 282.2L373.3 278.9L387.2 276.0L402.4 275.7L416.5 279.3L427.4 286.2L434.8 294.4L441.0 302.5L447.5 310.8L453.5 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M497.8 320.0L496.2 335.9L484.0 349.8L465.0 359.7L445.2 366.5L427.6 373.0L410.7 380.8L391.3 388.9L368.0 393.6L343.7 391.9L322.7 383.8L306.8 372.2L294.2 360.1L281.9 348.1L269.9 335.0L262.2 320.0L263.8 304.1L276.0 290.2L295.0 280.3L314.8 273.5L332.4 267.0L349.3 259.2L368.7 251.1L392.0 246.4L416.3 248.1L437.3 256.2L453.2 267.8L465.8 279.9L478.1 291.9L490.1 305.0L497.8 320.0Z" fill="none" stroke="#C5922E" stroke-opacity="0.35" stroke-width="1.2"/><path d="M537.0 320.0L528.8 340.3L509.8 357.2L487.4 370.2L467.1 382.2L448.3 396.0L425.9 410.9L396.7 422.2L362.8 425.1L330.4 418.1L304.2 404.4L283.4 389.0L264.1 374.1L244.7 358.7L228.7 340.7L223.0 320.0L231.2 299.7L250.2 282.8L272.6 269.8L292.9 257.8L311.7 244.0L334.1 229.1L363.3 217.8L397.2 214.9L429.6 221.9L455.8 235.6L476.6 251.0L495.9 265.9L515.3 281.3L531.3 299.3L537.0 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M571.3 320.0L557.6 344.3L536.7 364.8L516.3 383.7L497.9 404.2L475.6 426.4L443.5 445.7L402.1 455.1L358.5 451.5L320.5 437.8L289.8 420.4L262.5 403.9L234.4 388.0L207.7 369.3L190.3 345.9L188.7 320.0L202.4 295.7L223.3 275.2L243.7 256.3L262.1 235.8L284.4 213.6L316.5 194.3L357.9 184.9L401.5 188.5L439.5 202.2L470.2 219.6L497.5 236.1L525.6 252.0L552.3 270.7L569.7 294.1L571.3 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M605.5 320.0L590.2 348.7L572.4 375.1L556.1 402.3L536.4 431.7L504.9 459.0L459.1 476.5L406.0 478.8L355.9 467.6L314.1 450.5L277.4 434.3L239.8 420.1L200.8 403.7L168.2 380.6L151.8 351.2L154.5 320.0L169.8 291.3L187.6 264.9L203.9 237.7L223.6 208.3L255.1 181.0L300.9 163.5L354.0 161.2L404.1 172.4L445.9 189.5L482.6 205.7L520.2 219.9L559.2 236.3L591.8 259.4L608.2 288.8L605.5 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M642.3 320.0L629.3 354.1L616.6 387.7L601.4 423.4L573.9 458.4L528.1 484.9L468.7 495.5L407.8 490.2L354.4 476.5L307.6 463.2L260.2 453.4L208.6 442.3L159.3 423.1L124.5 393.1L111.9 356.6L117.7 320.0L130.7 285.9L143.4 252.3L158.6 216.6L186.1 181.6L231.9 155.1L291.3 144.5L352.2 149.8L405.6 163.5L452.4 176.8L499.8 186.6L551.4 197.7L600.7 216.9L635.5 246.9L648.1 283.4L642.3 320.0Z" fill="none" stroke="#C5922E" stroke-opacity="0.35" stroke-width="1.2"/><path d="M678.6 320.0L670.7 359.7L661.8 400.7L642.1 442.4L601.6 478.2L541.3 499.6L472.9 503.8L409.0 497.2L352.2 489.9L295.7 486.8L232.8 483.9L167.4 471.8L113.1 444.7L82.2 405.2L75.3 361.6L81.4 320.0L89.3 280.3L98.2 239.3L117.9 197.6L158.4 161.8L218.7 140.4L287.1 136.2L351.0 142.8L407.8 150.1L464.3 153.2L527.2 156.1L592.6 168.2L646.9 195.3L677.8 234.8L684.7 278.4L678.6 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M710.3 320.0L710.0 365.1L702.1 412.2L673.3 457.0L619.0 490.6L548.6 507.7L477.0 512.0L411.6 513.4L347.4 519.1L275.8 526.1L197.2 523.6L124.5 502.4L74.2 462.9L51.8 413.9L48.5 365.3L49.7 320.0L50.0 274.9L57.9 227.8L86.7 183.0L141.0 149.4L211.4 132.3L283.0 128.0L348.4 126.6L412.6 120.9L484.2 113.9L562.8 116.4L635.5 137.6L685.8 177.1L708.2 226.1L711.5 274.7L710.3 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M741.4 320.0L749.8 370.5L739.3 422.8L699.0 469.0L633.6 501.1L558.8 519.1L486.9 531.6L417.1 547.0L340.0 564.4L252.2 572.9L164.1 560.4L94.5 523.8L54.4 472.1L38.2 417.8L29.7 367.9L18.6 320.0L10.2 269.5L20.7 217.2L61.0 171.0L126.4 138.9L201.2 120.9L273.1 108.4L342.9 93.0L420.0 75.6L507.8 67.1L595.9 79.6L665.5 116.2L705.6 167.9L721.8 222.2L730.3 272.1L741.4 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M784.1 320.0L797.8 377.1L779.2 434.3L726.2 481.7L653.4 515.2L577.7 540.1L504.0 565.3L424.6 592.7L332.2 612.6L233.0 610.9L145.5 581.1L85.6 530.2L52.5 473.0L30.4 420.1L4.4 371.3L-24.1 320.0L-37.8 262.9L-19.2 205.7L33.8 158.3L106.6 124.8L182.3 99.9L256.0 74.7L335.4 47.3L427.8 27.4L527.0 29.1L614.5 58.9L674.4 109.8L707.5 167.0L729.6 219.9L755.6 268.7L784.1 320.0Z" fill="none" stroke="#C5922E" stroke-opacity="0.35" stroke-width="1.2"/><path d="M846.9 320.0L855.7 385.0L821.7 446.4L755.9 495.6L679.1 533.5L603.2 568.5L524.0 605.0L431.7 636.1L326.5 647.3L224.2 628.3L143.6 583.2L89.9 527.1L49.9 474.2L6.0 427.1L-45.2 378.1L-86.9 320.0L-95.7 255.0L-61.7 193.6L4.1 144.4L80.9 106.5L156.8 71.5L236.0 35.0L328.3 3.9L433.5 -7.3L535.8 11.7L616.4 56.8L670.1 112.9L710.1 165.8L754.0 212.9L805.2 261.9L846.9 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/><path d="M920.9 320.0L910.7 392.5L856.8 456.5L781.8 507.7L705.2 552.2L628.9 597.1L541.4 639.3L436.4 665.2L324.1 661.8L224.1 628.4L147.5 578.9L86.4 529.6L22.6 486.9L-51.6 443.5L-121.8 388.6L-160.9 320.0L-150.7 247.5L-96.8 183.5L-21.8 132.3L54.8 87.8L131.1 42.9L218.6 0.7L323.6 -25.2L435.9 -21.8L535.9 11.6L612.5 61.1L673.6 110.4L737.4 153.1L811.6 196.5L881.8 251.4L920.9 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/></svg>
- <div class="wrap hero-grid">
-  <div>
-   <div class="eyebrow"><span class="eye-label">Field playbooks · Oklahoma · Fort&nbsp;Gibson&nbsp;Lake</span></div>
+<section class="hero grain" aria-labelledby="h1">
+ <div class="hero-visual">
+  <picture>
+   <source media="(min-width:601px)" srcset="img/fort-gibson-lake-hero.webp" type="image/webp" width="1200" height="520">
+   <img src="img/fort-gibson-lake-hero-mobile.webp" alt="Aerial view of Fort Gibson Lake in Green Country, Oklahoma" width="780" height="440" fetchpriority="high" decoding="sync">
+  </picture>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-visual-copy">
+   <div class="eyebrow"><span class="eye-label">Field playbooks · Oklahoma · Fort Gibson Lake</span></div>
    <h1 id="h1">Oklahoma landlord playbooks for the job in front of you.</h1>
-   <p class="lede">Which tools, forms, vendors and checklists to reach for, with local notes for Tahlequah, Wagoner, Tulsa and Fort Gibson Lake. Practical ops, not legal advice.</p>
+  </div>
+ </div>
+ <svg class="topo" viewBox="0 0 760 640" aria-hidden="true"><path d="M453.5 320.0L455.7 330.3L451.2 340.4L440.2 348.1L425.8 352.7L411.7 355.3L399.1 357.8L386.7 361.1L372.8 364.0L357.6 364.3L343.5 360.7L332.6 353.8L325.2 345.6L319.0 337.5L312.5 329.2L306.5 320.0L304.3 309.7L308.8 299.6L319.8 291.9L334.2 287.3L348.3 284.7L360.9 282.2L373.3 278.9L387.2 276.0L402.4 275.7L416.5 279.3L427.4 286.2L434.8 294.4L441.0 302.5L447.5 310.8L453.5 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/></svg>
+<div class="wrap hero-grid">
+  <div>
+   <form class="hero-search dir-search" role="search" action="directory.html" method="get">
+    <label class="sr" for="hero-q">Search playbooks</label>
+    <input id="hero-q" type="search" name="q" autocomplete="off" placeholder="Search playbooks, e.g. late rent, Wagoner, STR…" enterkeyhint="search">
+   </form>
    <div class="hero-now">
     <p class="hero-now-label" id="now-h">What’s happening right now?</p>
     <div class="tabs" role="tablist" aria-label="Situation">
@@ -360,6 +513,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
      <button class="chip" role="tab" id="tab-applicant" aria-controls="now-panel" aria-selected="false" tabindex="-1" data-list="applicant">New applicant</button>
     </div>
    </div>
+   <p class="lede">Which tools, forms, vendors and checklists to reach for, with local notes for Tahlequah, Wagoner, Tulsa and Fort Gibson Lake. Practical ops, not legal advice.</p>
    <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="hero-text-link" href="#updates">Get new playbooks by email</a><a class="hero-text-link" href="https://rentstatute.com/oklahoma/">Look up the statute</a></div>
    <div class="share-wrap"><button type="button" class="share-btn" data-share data-share-url="https://oklandlordhub.com/" data-share-text="Playbooks for Oklahoma landlords and Fort Gibson Lake STR hosts"><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
    <details class="verify" id="verify"><summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> How we verify <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
@@ -396,17 +550,6 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
      </div>
      <button type="button" class="linkbtn" id="now-reset">Reset</button>
     </div>
-    <form id="hero-updates-form" class="hero-updates" action="https://oklandlordhub-subscribe.oklandlordhub.workers.dev/api/subscribe" method="POST" novalidate>
-     <p class="hero-updates-promise">You'll get 4 short welcome emails over 9 days pointing to our live Oklahoma playbooks, then one short email only when a new playbook, checklist, or county guide publishes. No account, no fixed newsletter schedule, unsubscribe anytime.</p>
-     <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
-     <input type="hidden" name="source" value="oklandlordhub-hero-checklist">
-     <label class="updates-label" for="hero-updates-email">Email address</label>
-     <div class="updates-row">
-      <input id="hero-updates-email" class="updates-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="320" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="hero-updates-status">
-      <button type="submit" class="btn updates-btn">Send me updates</button>
-     </div>
-     <p id="hero-updates-status" class="updates-status" role="status" aria-live="polite"></p>
-    </form>
    </div>
   </div>
  </div>
@@ -495,9 +638,9 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
  </div></aside>
 </div>
 </main>
-<footer class="site"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>OK Landlord Hub · Informational only, not legal advice</span><span><a href="https://rentstatute.com/oklahoma/">RentStatute</a> · <a href="https://oklandlordhub.com/about.html">About</a> · <a href="https://oklandlordhub.com/sponsorship.html">Sponsor the hub</a></span></div></footer><script>window.HUBDATA={"cards":[{"t":"Late rent","sum":"5‑day §131 demand, ledger, payment‑plan script","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#late-rent","note":"County court practices differ: learn your courthouse path before you need it. Partial payments can complicate notice periods; get counsel if unsure.","law":{"t":"5-day notice to pay or quit","u":"https://rentstatute.com/oklahoma/late-rent-5-day-notice/"}},{"t":"Move-out & deposits","sum":"Walkthrough, itemized deductions, 45‑day §115 return","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#move-out","note":"The 45‑day clock starts only after all three: tenancy ends, possession is delivered, and the tenant makes written demand (41 O.S. §115(B)). Rural properties: document wells, septic, outbuildings.","law":{"t":"Oklahoma security deposit rules","u":"https://rentstatute.com/oklahoma/security-deposit/"}},{"t":"Before you file an eviction","sum":"Documents to gather, pre-filing checklist, when to call a lawyer","fmt":"Checklist","mk":["state"],"upd":"2026-10-27","updl":"Verified","url":"https://oklandlordhub.com/eviction-checklist.html","note":"Changing the locks instead of filing is a risk: 41 O.S. §123 gives a wrongfully excluded tenant up to the greater of 2× average monthly rent or 2× actual damages.","law":{"t":"Oklahoma eviction process","u":"https://rentstatute.com/oklahoma/eviction-process/"}},{"t":"Entry notice","sum":"1-day notice under §128, unless notice is impracticable or it's an emergency, plus a notice template","fmt":"Form","mk":["state"],"upd":"2026-11-28","url":"https://oklandlordhub.com/entry-notice.html","note":"The statute summary doesn’t set a delivery method or define “reasonable times”: put both in your lease and keep proof.","law":{"t":"Landlord entry rules (§128)","u":"https://rentstatute.com/oklahoma/landlord-entry/"}},{"t":"Tenant repair requests","sum":"Written requests, same‑day reply, 14‑day §121 clock","fmt":"Checklist","mk":["state"],"upd":"2026-11-28","url":"https://oklandlordhub.com/repairs.html","note":"Triage first: life-safety, no heat/AC and water before\u00a0cosmetic.","law":{"t":"Repairs and repair-and-deduct","u":"https://rentstatute.com/oklahoma/repairs-and-repair-and-deduct/"}},{"t":"Raise rent: notice letter","sum":"Renewal offer, rent‑change notice, and how much notice to give","fmt":"Form","mk":["state"],"upd":"2026-10-19","updl":"Verified","url":"https://oklandlordhub.com/rent-increase.html","note":"Comps differ sharply between Tulsa metro and smaller towns: don’t copy Tulsa rents into Tahlequah."},{"t":"Pet fee vs pet deposit vs pet\u00a0rent","sum":"Which charge is which, and how a pet deposit fits §115","fmt":"Form","mk":["state"],"upd":"2026-11-06","updl":"Verified","url":"https://oklandlordhub.com/pet-fee-deposit-rent.html","note":"Assistance animals are a reasonable‑accommodation question, not a pet‑fee one."},{"t":"Maintenance vendor sheet","sum":"After-hours numbers, W-9/COI requests, written spend limits","fmt":"Vendor list","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#maintenance","note":"Green Country vendor listings are still being added. Keep your own after‑hours list in the meantime."},{"t":"Tahlequah: line up vendors\u00a0early","sum":"Fewer 24/7 vendors: HVAC before the heat, a plumber before the first freeze","fmt":"Vendor list","mk":["tahlequah","lake"],"upd":"2026-11-28","url":"https://oklandlordhub.com/repairs.html","note":"Tahlequah and lake areas have fewer 24/7 vendors than Tulsa. Build relationships before winter and keep a flood/freeze short list."},{"t":"Tahlequah:\u00a0turnover\u00a0timing","sum":"Student and seasonal timing can cluster turnovers","fmt":"Local note","mk":["tahlequah"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#turnovers","note":"Plan make‑ready crews around the clusters; empty days are unpaid inventory."},{"t":"Tulsa: faster market, deeper\u00a0bench","sum":"Same screening criteria, more timeline pressure; more vendors at higher rates","fmt":"Local note","mk":["tulsa"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#screening","note":"Tulsa’s market runs faster than Tahlequah’s. Tulsa has more vendor depth but higher rates."},{"t":"Tulsa comps aren’t Tahlequah\u00a0comps","sum":"Pull local rents before a renewal increase","fmt":"Local note","mk":["tulsa","tahlequah"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#leases-renewals","note":"Comps differ sharply between Tulsa metro and smaller towns."},{"t":"County court paths differ","sum":"Cherokee, Wagoner and Tulsa County procedures and wait times aren’t the same","fmt":"Local note","mk":["tahlequah","wagoner","tulsa"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#eviction","note":"Get local counsel: the eviction section is orientation, not a DIY kit. Filing fees vary by county; check the court clerk’s fee schedule."},{"t":"Oklahoma county court & clerk\u00a0lookup","sum":"Verified clerk contacts, addresses, hours, forms, and statutory base fees for Tulsa, Wagoner, and Cherokee Counties","fmt":"Local note","mk":["tulsa","wagoner","tahlequah"],"upd":"2026-12-17","updl":"Checked","url":"https://oklandlordhub.com/county-court-lookup.html","note":"Interactive lookup for District 14 (Tulsa) and District 15 (Wagoner, Cherokee) FED and Small Claims filing details, with printable county sheets.","law":{"t":"Eviction timeline","u":"https://rentstatute.com/oklahoma/eviction-timeline/"}},{"t":"Fort Gibson Lake: STR turnover\u00a0SOP","sum":"Room‑by‑room clean plus docks, kayaks, life jackets, mud and sand","fmt":"Checklist","mk":["lake","wagoner"],"upd":"2026-12-14","url":"https://oklandlordhub.com/turnover-cleaning-checklist.html","note":"Lake STR turnover is every checkout: SOP and cleaner reliability matter more than paint color."},{"t":"Can an HOA ban your\u00a0Airbnb?","sum":"Read the covenants before you list a lake STR","fmt":"Local note","mk":["lake","wagoner"],"upd":"2026-11-13","updl":"Checked","url":"https://oklandlordhub.com/oklahoma-hoa-short-term-rental.html","note":"Always re‑check city/county STR ordinances; they move."},{"t":"Lake STR insurance","sum":"Tell your agent you list on Airbnb; dock liability and flood matter","fmt":"Local note","mk":["lake"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#insurance","note":"Silent STR use can void coverage. Know wind/hail and water deductibles before storm season."},{"t":"Wagoner area: seasonal lake\u00a0demand","sum":"Weather and dock/lake access drive reviews and wear","fmt":"Local note","mk":["wagoner","lake"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#str-vs-ltr","note":"Fort Gibson Lake (Wagoner area): seasonal demand, weather, and dock/lake access drive reviews and wear."},{"t":"Rental registration & STR\u00a0permits","sum":"Search city + county sites before each new listing","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#licensing","note":"Rules differ by municipality: Tahlequah, Wagoner, Tulsa and lake‑area towns are not identical."}],"lists":{"moveout":{"t":"Move-out turnover","sub":"From keys back to rent-ready, with the §115 deposit clock","items":[["Compare the unit to\u00a0the\u00a0move\u2011in\u00a0condition: normal\u00a0wear\u00a0vs\u00a0damage",""],["Itemize deductions in\u00a0a\u00a0written statement, delivered by\u00a0return\u2011receipt mail\u00a0or in\u00a0person","41 O.S. §115","https://rentstatute.com/oklahoma/security-deposit/"],["Return the balance within 45 days after the tenancy ends,\u00a0possession is\u00a0returned,\u00a0and\u00a0the\u00a0tenant’s written\u00a0demand","41 O.S. §115","https://rentstatute.com/oklahoma/security-deposit/"],["Rekey after possession is\u00a0returned",""],["Same\u2011day trash\u2011out after\u00a0keys",""],["Repairs before paint; paint before the\u00a0final clean",""],["Test HVAC, water heater\u00a0and\u00a0appliances",""],["Update the listing the day it’s truly ready, not before",""]]},"late":{"t":"Late rent","sub":"Calm, documented, and in the statute’s order","items":[["Confirm the ledger: credits, partial payments, fees",""],["Serve a written demand for\u00a0past\u2011due\u00a0rent; the tenant has 5 days after it to\u00a0pay","41 O.S. §131","https://rentstatute.com/oklahoma/late-rent-5-day-notice/"],["Serve in the §111(E) order\u00a0and\u00a0keep proof\u00a0of\u00a0delivery","41 O.S. §111(E)","https://rentstatute.com/oklahoma/serving-notices/"],["Don’t accept side deals that contradict the lease unless you amend in writing",""],["Offered a partial payment after the\u00a0notice? Ask an\u00a0attorney first",""],["Know the next legal step (an FED filing) before you threaten it","","https://rentstatute.com/oklahoma/eviction-timeline/"],["No lockouts or utility\u00a0shutoffs","41 O.S. §§123, 121(C)","https://rentstatute.com/oklahoma/landlord-faq/"]]},"freeze":{"t":"Freeze prep","sub":"Practice, not law: built from the hub’s maintenance and lake notes","items":[["Line up a plumber before the\u00a0first freeze (and HVAC before the\u00a0first heat\u00a0wave)",""],["Keep a flood / freeze vendor short list with\u00a0after\u2011hours\u00a0numbers",""],["Authorize vendor spend limits in\u00a0writing",""],["Triage calls: life\u2011safety, no heat/AC\u00a0and water before\u00a0cosmetic",""],["Know your wind/hail\u00a0and\u00a0water\u00a0deductibles",""],["Lake units: set\u00a0the\u00a0thermostat to\u00a0your vacant setting at\u00a0every\u00a0turnover",""],["Rural properties: note wells, septic\u00a0and outbuildings",""]]},"applicant":{"t":"New applicant","sub":"One process, the same criteria for everyone","items":[["Post your criteria before you accept\u00a0applications",""],["Collect an application fee only where allowed,\u00a0and\u00a0disclose it",""],["Verify income and ID; run checks only with\u00a0written\u00a0consent",""],["Judge every applicant on\u00a0the\u00a0same criteria sheet",""],["Send an adverse action notice when a\u00a0consumer report drives a\u00a0denial",""],["Check listing language\u00a0and\u00a0occupancy limits against fair housing\u00a0rules","","https://oklandlordhub.com/fair-housing-families.html"],["Document the\u00a0decision\u00a0and\u00a0keep the\u00a0records",""]]}},"snapshots":{"tahlequah":{"name":"Tahlequah · Cherokee\u00a0County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Vendors","v":"Fewer 24/7 trades than Tulsa — line up HVAC before summer heat and a plumber before the first freeze."},{"k":"Turnovers & comps","v":"Student and seasonal timing can cluster turnovers; pull local comps rather than copying Tulsa rents."},{"k":"Courts & rules","v":"Cherokee County court procedures and wait times differ; check city/county rental registration before listing."}]},"wagoner":{"name":"Wagoner · Wagoner\u00a0County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Lake & seasonal ops","v":"Fort Gibson Lake (Wagoner area) seasonal demand, weather, and dock/lake access drive reviews and wear."},{"k":"Courts","v":"Wagoner County procedures and wait times differ — check your court clerk’s fee schedule and get local counsel."},{"k":"STR rules & HOAs","v":"Check HOA covenants and city/county STR ordinances before listing; local rules move."}]},"tulsa":{"name":"Tulsa · Tulsa County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Market pace","v":"Runs faster than Tahlequah — keep the same screening criteria sheet, with tighter timeline pressure."},{"k":"Vendors & comps","v":"More 24/7 vendor depth than smaller towns, at higher rates; Tulsa metro comps differ sharply from smaller towns."},{"k":"Courts & licensing","v":"Tulsa County court procedures differ; verify city/county rental registration and STR rules."}]},"lake":{"name":"Fort Gibson Lake · STR & Lake\u00a0Ops","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Turnover SOP","v":"Turnover is every checkout — cleaner reliability and dock/kayak/life‑jacket checks matter more than paint color."},{"k":"Insurance & weather","v":"Tell your agent if you list on Airbnb/VRBO (silent STR use can void coverage); check flood and dock liability."},{"k":"Vendors & rules","v":"Fewer 24/7 trades near the lake — keep a flood/freeze short list before winter, and verify HOA covenants and lodging tax."}]}}};</script><script>
+<footer class="site site-footer"><div class="wrap"><span>OK Landlord Hub · Informational only, not legal advice</span><span><a href="https://rentstatute.com/oklahoma/">RentStatute</a> · <a href="about.html">About</a> · <a href="directory.html">Directory</a> · <a href="sponsorship.html">Sponsor the hub</a></span></div></footer><script>window.HUBDATA={"cards":[{"t":"Late rent","sum":"5‑day §131 demand, ledger, payment‑plan script","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#late-rent","note":"County court practices differ: learn your courthouse path before you need it. Partial payments can complicate notice periods; get counsel if unsure.","law":{"t":"5-day notice to pay or quit","u":"https://rentstatute.com/oklahoma/late-rent-5-day-notice/"}},{"t":"Move-out & deposits","sum":"Walkthrough, itemized deductions, 45‑day §115 return","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#move-out","note":"The 45‑day clock starts only after all three: tenancy ends, possession is delivered, and the tenant makes written demand (41 O.S. §115(B)). Rural properties: document wells, septic, outbuildings.","law":{"t":"Oklahoma security deposit rules","u":"https://rentstatute.com/oklahoma/security-deposit/"}},{"t":"Before you file an eviction","sum":"Documents to gather, pre-filing checklist, when to call a lawyer","fmt":"Checklist","mk":["state"],"upd":"2026-10-27","updl":"Verified","url":"https://oklandlordhub.com/eviction-checklist.html","note":"Changing the locks instead of filing is a risk: 41 O.S. §123 gives a wrongfully excluded tenant up to the greater of 2× average monthly rent or 2× actual damages.","law":{"t":"Oklahoma eviction process","u":"https://rentstatute.com/oklahoma/eviction-process/"}},{"t":"Entry notice","sum":"1-day notice under §128, unless notice is impracticable or it's an emergency, plus a notice template","fmt":"Form","mk":["state"],"upd":"2026-11-28","url":"https://oklandlordhub.com/entry-notice.html","note":"The statute summary doesn’t set a delivery method or define “reasonable times”: put both in your lease and keep proof.","law":{"t":"Landlord entry rules (§128)","u":"https://rentstatute.com/oklahoma/landlord-entry/"}},{"t":"Tenant repair requests","sum":"Written requests, same‑day reply, 14‑day §121 clock","fmt":"Checklist","mk":["state"],"upd":"2026-11-28","url":"https://oklandlordhub.com/repairs.html","note":"Triage first: life-safety, no heat/AC and water before cosmetic.","law":{"t":"Repairs and repair-and-deduct","u":"https://rentstatute.com/oklahoma/repairs-and-repair-and-deduct/"}},{"t":"Raise rent: notice letter","sum":"Renewal offer, rent‑change notice, and how much notice to give","fmt":"Form","mk":["state"],"upd":"2026-10-19","updl":"Verified","url":"https://oklandlordhub.com/rent-increase.html","note":"Comps differ sharply between Tulsa metro and smaller towns: don’t copy Tulsa rents into Tahlequah."},{"t":"Pet fee vs pet deposit vs pet rent","sum":"Which charge is which, and how a pet deposit fits §115","fmt":"Form","mk":["state"],"upd":"2026-11-06","updl":"Verified","url":"https://oklandlordhub.com/pet-fee-deposit-rent.html","note":"Assistance animals are a reasonable‑accommodation question, not a pet‑fee one."},{"t":"Maintenance vendor sheet","sum":"After-hours numbers, W-9/COI requests, written spend limits","fmt":"Vendor list","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#maintenance","note":"Green Country vendor listings are still being added. Keep your own after‑hours list in the meantime."},{"t":"Tahlequah: line up vendors early","sum":"Fewer 24/7 vendors: HVAC before the heat, a plumber before the first freeze","fmt":"Vendor list","mk":["tahlequah","lake"],"upd":"2026-11-28","url":"https://oklandlordhub.com/repairs.html","note":"Tahlequah and lake areas have fewer 24/7 vendors than Tulsa. Build relationships before winter and keep a flood/freeze short list."},{"t":"Tahlequah: turnover timing","sum":"Student and seasonal timing can cluster turnovers","fmt":"Local note","mk":["tahlequah"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#turnovers","note":"Plan make‑ready crews around the clusters; empty days are unpaid inventory."},{"t":"Tulsa: faster market, deeper bench","sum":"Same screening criteria, more timeline pressure; more vendors at higher rates","fmt":"Local note","mk":["tulsa"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#screening","note":"Tulsa’s market runs faster than Tahlequah’s. Tulsa has more vendor depth but higher rates."},{"t":"Tulsa comps aren’t Tahlequah comps","sum":"Pull local rents before a renewal increase","fmt":"Local note","mk":["tulsa","tahlequah"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#leases-renewals","note":"Comps differ sharply between Tulsa metro and smaller towns."},{"t":"County court paths differ","sum":"Cherokee, Wagoner and Tulsa County procedures and wait times aren’t the same","fmt":"Local note","mk":["tahlequah","wagoner","tulsa"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#eviction","note":"Get local counsel: the eviction section is orientation, not a DIY kit. Filing fees vary by county; check the court clerk’s fee schedule."},{"t":"Oklahoma county court & clerk lookup","sum":"Verified clerk contacts, addresses, hours, forms, and statutory base fees for Tulsa, Wagoner, and Cherokee Counties","fmt":"Local note","mk":["tulsa","wagoner","tahlequah"],"upd":"2026-12-17","updl":"Checked","url":"https://oklandlordhub.com/county-court-lookup.html","note":"Interactive lookup for District 14 (Tulsa) and District 15 (Wagoner, Cherokee) FED and Small Claims filing details, with printable county sheets.","law":{"t":"Eviction timeline","u":"https://rentstatute.com/oklahoma/eviction-timeline/"}},{"t":"Fort Gibson Lake: STR turnover SOP","sum":"Room‑by‑room clean plus docks, kayaks, life jackets, mud and sand","fmt":"Checklist","mk":["lake","wagoner"],"upd":"2026-12-14","url":"https://oklandlordhub.com/turnover-cleaning-checklist.html","note":"Lake STR turnover is every checkout: SOP and cleaner reliability matter more than paint color."},{"t":"Can an HOA ban your Airbnb?","sum":"Read the covenants before you list a lake STR","fmt":"Local note","mk":["lake","wagoner"],"upd":"2026-11-13","updl":"Checked","url":"https://oklandlordhub.com/oklahoma-hoa-short-term-rental.html","note":"Always re‑check city/county STR ordinances; they move."},{"t":"Lake STR insurance","sum":"Tell your agent you list on Airbnb; dock liability and flood matter","fmt":"Local note","mk":["lake"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#insurance","note":"Silent STR use can void coverage. Know wind/hail and water deductibles before storm season."},{"t":"Wagoner area: seasonal lake demand","sum":"Weather and dock/lake access drive reviews and wear","fmt":"Local note","mk":["wagoner","lake"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#str-vs-ltr","note":"Fort Gibson Lake (Wagoner area): seasonal demand, weather, and dock/lake access drive reviews and wear."},{"t":"Rental registration & STR permits","sum":"Search city + county sites before each new listing","fmt":"Checklist","mk":["state"],"upd":"2026-12-14","url":"https://oklandlordhub.com/directory.html#licensing","note":"Rules differ by municipality: Tahlequah, Wagoner, Tulsa and lake‑area towns are not identical."}],"lists":{"moveout":{"t":"Move-out turnover","sub":"From keys back to rent-ready, with the §115 deposit clock","items":[["Compare the unit to the move\u2011in condition: normal wear vs damage",""],["Itemize deductions in a written statement, delivered by return\u2011receipt mail or in person","41 O.S. §115","https://rentstatute.com/oklahoma/security-deposit/"],["Return the balance within 45 days after the tenancy ends, possession is returned, and the tenant’s written demand","41 O.S. §115","https://rentstatute.com/oklahoma/security-deposit/"],["Rekey after possession is returned",""],["Same\u2011day trash\u2011out after keys",""],["Repairs before paint; paint before the final clean",""],["Test HVAC, water heater and appliances",""],["Update the listing the day it’s truly ready, not before",""]]},"late":{"t":"Late rent","sub":"Calm, documented, and in the statute’s order","items":[["Confirm the ledger: credits, partial payments, fees",""],["Serve a written demand for past\u2011due rent; the tenant has 5 days after it to pay","41 O.S. §131","https://rentstatute.com/oklahoma/late-rent-5-day-notice/"],["Serve in the §111(E) order and keep proof of delivery","41 O.S. §111(E)","https://rentstatute.com/oklahoma/serving-notices/"],["Don’t accept side deals that contradict the lease unless you amend in writing",""],["Offered a partial payment after the notice? Ask an attorney first",""],["Know the next legal step (an FED filing) before you threaten it","","https://rentstatute.com/oklahoma/eviction-timeline/"],["No lockouts or utility shutoffs","41 O.S. §§123, 121(C)","https://rentstatute.com/oklahoma/landlord-faq/"]]},"freeze":{"t":"Freeze prep","sub":"Practice, not law: built from the hub’s maintenance and lake notes","items":[["Line up a plumber before the first freeze (and HVAC before the first heat wave)",""],["Keep a flood / freeze vendor short list with after\u2011hours numbers",""],["Authorize vendor spend limits in writing",""],["Triage calls: life\u2011safety, no heat/AC and water before cosmetic",""],["Know your wind/hail and water deductibles",""],["Lake units: set the thermostat to your vacant setting at every turnover",""],["Rural properties: note wells, septic and outbuildings",""]]},"applicant":{"t":"New applicant","sub":"One process, the same criteria for everyone","items":[["Post your criteria before you accept applications",""],["Collect an application fee only where allowed, and disclose it",""],["Verify income and ID; run checks only with written consent",""],["Judge every applicant on the same criteria sheet",""],["Send an adverse action notice when a consumer report drives a denial",""],["Check listing language and occupancy limits against fair housing rules","","https://oklandlordhub.com/fair-housing-families.html"],["Document the decision and keep the records",""]]}},"snapshots":{"tahlequah":{"name":"Tahlequah · Cherokee County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Vendors","v":"Fewer 24/7 trades than Tulsa — line up HVAC before summer heat and a plumber before the first freeze."},{"k":"Turnovers & comps","v":"Student and seasonal timing can cluster turnovers; pull local comps rather than copying Tulsa rents."},{"k":"Courts & rules","v":"Cherokee County court procedures and wait times differ; check city/county rental registration before listing."}]},"wagoner":{"name":"Wagoner · Wagoner County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Lake & seasonal ops","v":"Fort Gibson Lake (Wagoner area) seasonal demand, weather, and dock/lake access drive reviews and wear."},{"k":"Courts","v":"Wagoner County procedures and wait times differ — check your court clerk’s fee schedule and get local counsel."},{"k":"STR rules & HOAs","v":"Check HOA covenants and city/county STR ordinances before listing; local rules move."}]},"tulsa":{"name":"Tulsa · Tulsa County","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Market pace","v":"Runs faster than Tahlequah — keep the same screening criteria sheet, with tighter timeline pressure."},{"k":"Vendors & comps","v":"More 24/7 vendor depth than smaller towns, at higher rates; Tulsa metro comps differ sharply from smaller towns."},{"k":"Courts & licensing","v":"Tulsa County court procedures differ; verify city/county rental registration and STR rules."}]},"lake":{"name":"Fort Gibson Lake · STR & Lake Ops","tagline":"Verified local operating notes from OK Landlord Hub","facts":[{"k":"Turnover SOP","v":"Turnover is every checkout — cleaner reliability and dock/kayak/life‑jacket checks matter more than paint color."},{"k":"Insurance & weather","v":"Tell your agent if you list on Airbnb/VRBO (silent STR use can void coverage); check flood and dock liability."},{"k":"Vendors & rules","v":"Fewer 24/7 trades near the lake — keep a flood/freeze short list before winter, and verify HOA covenants and lodging tax."}]}}};</script><script>
 var H=window.HUBDATA;function $(id){return document.getElementById(id)}
-var MK={state:"Statewide",tahlequah:"Tahlequah",wagoner:"Wagoner",tulsa:"Tulsa",lake:"Fort\u00a0Gibson\u00a0Lake"};
+var MK={state:"Statewide",tahlequah:"Tahlequah",wagoner:"Wagoner",tulsa:"Tulsa",lake:"Fort Gibson Lake"};
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fd(s){var p=s.split("-");return MON[+p[1]-1]+" "+(+p[2])+", "+p[0]}
 function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return ok}
@@ -516,7 +659,7 @@ var AUD={
 };
 function makeCard(c){
  var el=document.createElement("article");el.className="card dcard";el.setAttribute("data-mk",c.mk.join(" "));el.setAttribute("data-f",c.fmt);
- var audKey=(c.t||"").replace(/\u00a0/g," ").replace(/\u2011/g,"-");
+ var audKey=(c.t||"").replace(/ /g," ").replace(/\u2011/g,"-");
  el.setAttribute("data-aud",AUD[audKey]||"ltr");
  var searchBlob=(c.t+" "+c.sum+" "+c.note+" "+c.fmt+" "+c.mk.map(function(m){return MK[m]}).join(" ")).toLowerCase();
  el.setAttribute("data-q",searchBlob);
@@ -524,16 +667,16 @@ function makeCard(c){
  var h=document.createElement("h4");var a=document.createElement("a");a.href=c.url;a.textContent=c.t;h.appendChild(a);el.appendChild(h);
  var p=document.createElement("p");p.className="sum";p.textContent=c.sum;el.appendChild(p);
  var ft=document.createElement("div");ft.className="ft";var u=document.createElement("span");u.textContent=(c.updl||"Updated")+" "+fd(c.upd);ft.appendChild(u);el.appendChild(ft);
- var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var row=document.createElement("div");row.className="link-row";var l1=document.createElement("a");l1.href=c.url;l1.className="play";l1.textContent=c.law?"Open the playbook \u2192":"Open the playbook";row.appendChild(l1);if(c.law){var sep=document.createElement("span");sep.className="sep";sep.textContent="\u00b7";row.appendChild(sep);var pair=document.createElement("span");pair.className="statute-pair";var l2=document.createElement("a");l2.className="statute";l2.href=c.law.u;l2.dataset.title=c.law.t.replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011");l2.textContent=l2.dataset.title;pair.appendChild(l2);var src=document.createElement("span");src.className="source";src.textContent="RentStatute";pair.appendChild(src);row.appendChild(pair)}db.appendChild(row);d.appendChild(db);el.appendChild(d);
+ var d=document.createElement("details");var s=document.createElement("summary");s.innerHTML="Local note &amp; links"+chev;d.appendChild(s);var db=document.createElement("div");db.className="db";var np=document.createElement("p");np.style.margin="0 0 8px";np.textContent=c.note;db.appendChild(np);var row=document.createElement("div");row.className="link-row";var l1=document.createElement("a");l1.href=c.url;l1.className="play";l1.textContent=c.law?"Open the playbook \u2192":"Open the playbook";row.appendChild(l1);if(c.law){var sep=document.createElement("span");sep.className="sep";sep.textContent="\u00b7";row.appendChild(sep);var pair=document.createElement("span");pair.className="statute-pair";var l2=document.createElement("a");l2.className="statute";l2.href=c.law.u;l2.dataset.title=c.law.t.replace(/ /g," ").replace(/-(?=\w)/g,"\u2011");l2.textContent=l2.dataset.title;pair.appendChild(l2);var src=document.createElement("span");src.className="source";src.textContent="RentStatute";pair.appendChild(src);row.appendChild(pair)}db.appendChild(row);d.appendChild(db);el.appendChild(d);
  return el;
 }
 H.cards.forEach(function(c){(c.mk.indexOf("state")>-1?gCore:gLocal).appendChild(makeCard(c))});
 
 function statuteTokens(title){
- var parts=title.replace(/\u00a0/g," ").replace(/-(?=\w)/g,"\u2011").split(/\s+/);
+ var parts=title.replace(/ /g," ").replace(/-(?=\w)/g,"\u2011").split(/\s+/);
  var toks=[];
  for(var i=0;i<parts.length;i++){
-  if(/^\(/.test(parts[i])&&toks.length)toks[toks.length-1]+="\u00a0"+parts[i];
+  if(/^\(/.test(parts[i])&&toks.length)toks[toks.length-1]+=" "+parts[i];
   else toks.push(parts[i]);
  }
  return toks;
@@ -549,9 +692,9 @@ function statuteChoices(title,maxW,measure){
  var FUN=/^(and|or|to|of|in|for)$/i;
  var toks=statuteTokens(title);
  function show(tok){return tok;}
- function words(s){return s.replace(/\u00a0/g," ").replace(/\u2011/g,"-").trim().split(/\s+/).filter(Boolean).length;}
+ function words(s){return s.replace(/ /g," ").replace(/\u2011/g,"-").trim().split(/\s+/).filter(Boolean).length;}
  function edgeWord(line,start){
-  var bits=line.replace(/\u00a0/g," ").trim().split(/\s+/);
+  var bits=line.replace(/ /g," ").trim().split(/\s+/);
   return (start?bits[0]:bits[bits.length-1]).replace(/\u2011/g,"-").replace(/-+$/,"");
  }
  function badEdge(line,start){
@@ -560,7 +703,7 @@ function statuteChoices(title,maxW,measure){
   if(start&&/^(and|or|to|of|in|for)-/i.test(w))return true;
   return false;
  }
- function loneParen(line){return /^\([^)]*\)$/.test(line.replace(/\u00a0/g," ").trim());}
+ function loneParen(line){return /^\([^)]*\)$/.test(line.replace(/ /g," ").trim());}
  var full=toks.map(show).join(" ");
  if(measure(full)<=maxW)return [full];
  var best=null;
@@ -578,14 +721,14 @@ function statuteChoices(title,maxW,measure){
 function leadSplit(title,room,maxW,measure){
  var toks=statuteTokens(title);
  function show(tok){return tok;}
- function words(s){return s.replace(/\u00a0/g," ").replace(/\u2011/g,"-").trim().split(/\s+/).filter(Boolean).length;}
+ function words(s){return s.replace(/ /g," ").replace(/\u2011/g,"-").trim().split(/\s+/).filter(Boolean).length;}
  var FUN=/^(and|or|to|of|in|for)$/i;
  var best=null;
  for(var n=1;n<toks.length;n++){
   var a=toks.slice(0,n).map(show).join(" ");
   var b=toks.slice(n).map(show).join(" ");
-  var end=a.replace(/\u00a0/g," ").trim().split(/\s+/).pop().replace(/\u2011/g,"-");
-  var start=b.replace(/\u00a0/g," ").trim().split(/\s+/)[0].replace(/\u2011/g,"-");
+  var end=a.replace(/ /g," ").trim().split(/\s+/).pop().replace(/\u2011/g,"-");
+  var start=b.replace(/ /g," ").trim().split(/\s+/)[0].replace(/\u2011/g,"-");
   if(FUN.test(end)||FUN.test(start)||/^(and|or|to|of|in|for)-/i.test(start))continue;
   if(words(b)<2)continue;
   if(room+measure(a)>maxW||measure(b)>maxW)continue;
@@ -702,7 +845,7 @@ $("dir-reset").addEventListener("click",function(){
  });
  filt();dq.focus();
 });
-$("hdr-search").addEventListener("click",function(){$("directory").scrollIntoView({behavior:"smooth"});setTimeout(function(){dq.focus({preventScroll:true})},120)});
+$("hdr-search").addEventListener("click",function(e){e.preventDefault();var hq=$("hero-q")||dq;hq.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){hq.focus({preventScroll:true})},120)});
 document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==dq&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("directory").scrollIntoView();dq.focus({preventScroll:true});dq.select()}});
 
 /* checklists + copy + print */
@@ -784,7 +927,7 @@ function bindSignup(form){
   var company=companyEl?companyEl.value:"";
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>320){
    updatesStatus.className="updates-status is-err";
-   updatesStatus.textContent="Enter a valid email address, then\u00a0try\u00a0again.";
+   updatesStatus.textContent="Enter a valid email address, then try again.";
    updatesEmail.setAttribute("aria-invalid","true");
    return;
   }
@@ -804,14 +947,15 @@ function bindSignup(form){
  });
 }
 bindSignup($("updates-form"));
-bindSignup($("hero-updates-form"));
 /* spy */
 var secs=["now","directory","verify-sec","law","updates","useful"].map(function(id){return $(id)});
 function spy(){var y=window.scrollY+160,c="now";secs.forEach(function(s){if(s.getBoundingClientRect().top+window.scrollY<=y)c=s.id});document.querySelectorAll("#railnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+c)})}
 window.addEventListener("scroll",spy,{passive:true});
-document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener("click",function(){$("jumpd").open=false})});
+document.querySelectorAll(".mob-menu-panel a").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("details");if(d)d.open=false})});
+var hq=$("hero-q");if(hq){hq.addEventListener("input",function(){dq.value=hq.value;query=hq.value;filt()});hq.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();dq.value=hq.value;query=hq.value;filt();$("directory").scrollIntoView({behavior:"smooth"})}})}
+try{var uq=new URLSearchParams(location.search).get("q");if(uq){dq.value=uq;query=uq;if(hq)hq.value=uq;filt()}}catch(e){}
 filt();
 </script><script src="share.js" defer></script><script>
-window.addEventListener('load',function(){var run=function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://5dogsproperties.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.body.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(run,{timeout:1500});}else{setTimeout(run,1);}});
+window.addEventListener('load',function(){var run=function(){if(window.__gc)return;window.__gc=1;var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://5dogsproperties.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.body.appendChild(s);};['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,run,{once:true,passive:true});});setTimeout(run,8000);});
 </script>
 </body></html>

@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B4332" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1A14" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4332'/%3E%3Cpath d='M7 25h18' stroke='%23C5922E' stroke-width='2'/%3E%3C/svg%3E">
   <title>Oklahoma Landlord Checklist After a Repair Complaint — OK Landlord Hub</title>
   <meta name="description" content="What Oklahoma landlords should do after a tenant complains about repairs: document, respond, stay consistent, and know when to call a lawyer.">
@@ -88,14 +92,106 @@ details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(-
   .print-btn .print-label{display:none}
   .print-btn{width:44px;height:44px;padding:0;justify-content:center}
   .hero--inner{padding:1.5rem 0 1.25rem}
-  .hero h1{font-size:1.7rem}
+  .hero h1{font-size:32px}
   .hero .lede,.notice,p.muted{font-size:16px}
 }
 @media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}}
-@media (max-width:390px){.wrap{width:min(100% - 1.5rem,var(--max))}.hero h1{font-size:1.55rem}}
+@media (max-width:390px){.wrap{width:min(100% - 1.5rem,var(--max))}.hero h1{font-size:32px}}
 @media (max-width:360px){.util a{padding:6px 6px}.brand b{font-size:18px}}
 @media (max-width:320px){.util .wrap,.mast .wrap,.site-footer .wrap{padding:0 12px}.mast .wrap{gap:6px}.brand{min-width:0;gap:6px}.brand b{font-size:15px}.mast-actions{gap:6px;flex-shrink:0}}
-  </style>
+  
+:root{color-scheme:light dark;--bg:var(--paper);--surface:var(--card);--surface-2:var(--paper-2);--muted:var(--ink-2);--accent:var(--green)}
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0F1A14;--paper-2:#1D2E24;--card:#16241C;--line:#2C4034;--line-2:#3D5648;--ink:#EDEAE2;--ink-2:#B8C4BC;--muted:#B8C4BC;--green:#1F5A3F;--green-d:#174833;--green-tint:#1D2E24;--gold:#D9A845;--gold-ink:#E8C56A;--gold-tint:#2A2414;--bg:#0F1A14;--surface:#16241C;--surface-2:#1D2E24;--accent:#7FC8A0;--shadow:0 1px 0 rgba(0,0,0,.25),0 8px 24px -12px rgba(0,0,0,.45)}
+html,body{background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+a:hover{color:#9AD4B4}
+.mast{background:rgba(15,26,20,.94);border-bottom-color:var(--line)}
+.brand,.brand b,.nav a,.mast-nav a,.iconbtn,.print-btn,.mob-menu summary{color:var(--ink)}
+.nav a:hover,.mast-nav a:hover,.mob-menu-panel a:hover{background:var(--surface-2);color:var(--ink)}
+.card,.dcard,.now,.now-rest,.usecase,details.toc,.dir-search,.chip,.dir-filter,.share-btn,.print-btn,.iconbtn,.mob-menu summary,.mob-menu-panel,.jump nav,.verify summary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.notice{background:#2A2414;border-color:#6A5420;color:#F3E2B0}
+.notice a,.local-notes a{color:var(--accent)}
+.local-notes{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.local-notes strong{color:var(--accent)}
+.disclaim,.hero,.hero--inner,.hero--sponsor,footer.site,.site-footer,.util{background:var(--paper-2)}
+.util{background:#0B1610;color:#E9EFEA}
+.hero{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+h1,h2,h3,h4,.lede,.muted,.sub,p.muted,.kicker,.eyebrow,.breadcrumb{color:inherit}
+h1,h2,h3,h4{color:var(--ink)}
+.lede,.muted,.sub,p.muted,.breadcrumb{color:var(--muted)}
+.kicker,.eyebrow,.kicker a{color:var(--accent)}
+.btn{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost,.btn-outline{background:var(--surface);color:var(--accent);border-color:var(--line-2)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"],.dir-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.dir-search input,.updates-email,input,textarea,select{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+#updates .updates-form{color-scheme:dark}
+#updates .updates-email{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.share-btn.is-failed{background:var(--surface);color:#F0A0A0;border-color:#F0A0A0}
+::selection{background:#1D2E24;color:#EDEAE2}
+.photo-band{background:#0B1610}
+table,th,td,.tbl-wrap,table.data{background:var(--surface);color:var(--ink);border-color:var(--line)}
+th,table.data th{background:var(--surface-2);color:var(--muted)}
+.contact-box{background:#0B1610}
+.skip,.skip-link{background:var(--ink);color:#0F1A14}
+}
+.iconbtn,.hdr-search{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;flex-shrink:0}
+.mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.mob-menu-panel .menu-label{margin:8px 12px 4px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mob-menu-panel .menu-print{display:none}
+@media (max-width:980px){
+  .nav,.mast-nav{display:none}
+  .iconbtn,.hdr-search,.mob-menu{display:inline-flex}
+  .mast-actions{margin-left:auto}
+}
+@media (max-width:600px){
+  .util{display:none!important}
+  .jump{display:none!important}
+  .mast{position:sticky;top:0;z-index:40}
+  .mast .wrap{height:56px!important;min-height:56px!important;max-height:56px;padding-top:0!important;padding-bottom:0!important;gap:8px}
+  .print-btn{display:none!important}
+  .iconbtn,.hdr-search,.mob-menu summary{width:44px;height:44px}
+  .brand b{font-size:17px}
+  .brand small{display:none}
+  .kicker,.eyebrow,.breadcrumb,.mtag,.fbadge,.count,.dir-count,.verified-note,p.muted,.mono,.flabel,.snap-top span,.dgrp-head span,.photo-credit,.mk,.items .law{font-size:13px!important}
+  .mob-menu-panel{position:fixed;left:12px;right:12px;top:64px;max-height:calc(100vh - 80px);overflow:auto;min-width:0}
+  .mob-menu-panel .menu-print{display:flex;align-items:center;min-height:44px;padding:10px 12px;border:0;background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;text-align:left;width:100%;border-radius:8px}
+}
+@media (min-width:601px) and (max-width:980px){
+  .print-btn .print-label{display:none}
+  .print-btn{width:44px;height:44px;padding:0;justify-content:center}
+}
+.site-footer,.footer.site,footer.site{font-family:var(--sans);font-size:14px}
+.site-footer .wrap,footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media (prefers-color-scheme:dark){
+  a:not(.btn):not(.btn-outline):not(.brand):not(.iconbtn):not(.hdr-search):not(.chip):not(.share-btn){color:var(--accent)}
+  a:not(.btn):not(.btn-outline):hover{color:#9AD4B4}
+  .btn,.btn:hover,a.btn,a.btn:hover{color:#fff!important}
+  .btn-outline,a.btn-outline{color:var(--accent)!important;background:var(--surface);border-color:var(--accent)}
+  .breadcrumb a,.toc summary,.jump a,.topic-chips a,footer a,.site-footer a,.local-notes strong,.dcard details summary,.usecase-body a{color:var(--accent)}
+  details.toc summary,.dcard details summary{color:var(--accent)}
+  .pill.green,.fbadge[data-f="Checklist"]{color:var(--accent);background:var(--surface-2);border-color:var(--line-2)}
+  .mast{height:56px;max-height:56px}
+}
+.mob-menu:not([open]) .mob-menu-panel{display:none!important}
+.mob-menu[open] .mob-menu-panel{display:flex}
+.mast{box-sizing:border-box}
+@media (max-width:600px){
+  .mast{height:56px!important;max-height:56px!important}
+  .mast .wrap{height:56px!important;max-height:56px!important}
+}
+
+@media (prefers-color-scheme:dark){
+  .breadcrumb a,.crumb a{text-decoration:underline;text-underline-offset:3px}
+  strong,.addon-note>strong,li strong,.mono,strong>.mono{color:var(--ink)}
+  .local-notes strong{color:var(--accent)}
+  .sponsor-logo{color:var(--accent);background:var(--surface-2);border-color:var(--line-2)}
+  .tag.fed,.tag.sc,.tag.both,.pill.green,.pill.neutral{color:var(--ink);background:var(--surface-2);border-color:var(--line-2)}
+  .usecase-body h3,.usecase-body h4,.ctrl-label,.info-item .k{color:var(--gold)}
+}
+</style>
   <script>
   window.addEventListener("load",function(){
     var l=document.createElement("link");
@@ -115,13 +211,30 @@ details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(-
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "After a Tenant Repair Complaint: An Oklahoma Landlord Checklist", "description": "What Oklahoma landlords should do after a tenant complains about repairs: document, respond, stay consistent, and know when to call a lawyer.", "url": "https://oklandlordhub.com/retaliation-checklist.html", "mainEntityOfPage": "https://oklandlordhub.com/retaliation-checklist.html", "datePublished": "2026-10-28", "dateModified": "2026-10-28", "author": {"@type": "Organization", "name": "5 Dogs Properties"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "url": "https://oklandlordhub.com/"}, "isPartOf": {"@type": "WebSite", "name": "OK Landlord Hub", "url": "https://oklandlordhub.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Oklahoma have a landlord retaliation law?", "acceptedAnswer": {"@type": "Answer", "text": "No general anti-retaliation section was found in the RLTA. Advocates report Oklahoma is one of few states without one. See the RentStatute landlord retaliation page for what the statutes say and the bills that failed."}}, {"@type": "Question", "name": "Can I send a late-rent notice after a tenant complained about repairs?", "acceptedAnswer": {"@type": "Answer", "text": "The notice rules are the same before and after a complaint. See notice rules. Whether a tenant can raise retaliation as a defense is a question for an Oklahoma attorney."}}]}]}</script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DMPNE976DK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DMPNE976DK');
-  </script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DMPNE976DK');
+(function(){
+  var loaded=false;
+  function load(){
+    if(loaded)return;
+    loaded=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-DMPNE976DK';
+    document.head.appendChild(s);
+  }
+  ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
+    window.addEventListener(ev,load,{once:true,passive:true});
+  });
+  window.addEventListener('load',function(){
+    setTimeout(load,8000);
+  });
+})();
+</script>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -130,13 +243,14 @@ details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(-
     <a href="https://oklandlordhub.com/" aria-current="page"><span class="dot" style="background:#8FB89C"></span>OK Landlord Hub<span class="label-long sep">·</span><span class="label-long">Field Playbooks</span></a>
   </div></nav>
   <header class="mast"><div class="wrap">
-    <a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
-    <nav class="mast-nav" aria-label="Primary"><a href="index.html">Home</a><a href="directory.html" aria-current="true">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
-    <div class="mast-actions">
-      <button type="button" class="print-btn" onclick="window.print()" aria-label="Print checklist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print checklist</span></button>
-      <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html">Home</a><a href="directory.html" aria-current="true">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></div></details>
-    </div>
-  </div></header>
+ <a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
+ <nav class="nav mast-nav" aria-label="Primary"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
+ <div class="mast-actions">
+  <a class="iconbtn hdr-search" id="hdr-search" href="directory.html" aria-label="Search the directory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <button type="button" class="print-btn" onclick="window.print()" aria-label="Print checklist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print checklist</span></button>
+  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#log-the-request-and-your-response-practice">1. Log the request and your response (Practice)</a><a href="#fix-or-schedule-it-in-writing-practice">2. Fix or schedule it in writing (Practice)</a><a href="#keep-rent-and-renewal-decisions-consistent-practice">3. Keep rent and renewal decisions consistent (Practice)</a><a href="#don-t-cut-services-or-lock-out">4. Don't cut services or lock out</a><a href="#complaint-then-late-rent-follow-the-normal-notice-steps">5. Complaint, then late rent: follow the normal notice steps</a><a href="#when-to-talk-to-an-attorney">6. When to talk to an attorney</a><a href="#faq">FAQ</a><a href="#next-step">Next step</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><a href="https://oklandlordhub.com/">OK Landlord Hub · Field Playbooks</a><button type="button" class="menu-print" onclick="window.print()">Print checklist</button></div></details>
+ </div>
+</div></header>
   <div class="print-meta" aria-hidden="true">
     <div class="pm-brand">OK Landlord Hub · Green Country Field Playbooks</div>
     <div class="pm-title">After a Tenant Repair Complaint: An Oklahoma Landlord Checklist</div>
@@ -203,13 +317,10 @@ details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(-
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>OK Landlord Hub · Informational only, not legal advice · Talk to an Oklahoma attorney · <a href="https://rentstatute.com/">RentStatute: statute-cited landlord copilot</a></span>
-      <span><a href="sponsorship.html">Sponsor the hub</a></span>
-    </div>
-  </footer>
+  <footer class="site site-footer"><div class="wrap"><span>OK Landlord Hub · Informational only, not legal advice</span><span><a href="https://rentstatute.com/oklahoma/">RentStatute</a> · <a href="about.html">About</a> · <a href="directory.html">Directory</a> · <a href="sponsorship.html">Sponsor the hub</a></span></div></footer>
 <script src="share.js" defer></script>
-<script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+window.addEventListener("load",function(){var run=function(){var s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://5dogsproperties.goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.body.appendChild(s);};["pointerdown","keydown","touchstart","scroll"].forEach(function(ev){window.addEventListener(ev,run,{once:true,passive:true});});setTimeout(run,8000);});
+</script>
 </body>
 </html>

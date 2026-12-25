@@ -32,7 +32,7 @@
       }
     });
     if (count) {
-      count.textContent = "Showing " + shown + " of " + total + " playbooks";
+      count.textContent = "Showing " + shown + " of " + total + " topic guides";
     }
     if (empty) empty.hidden = shown !== 0;
   }
@@ -70,5 +70,10 @@
 
   if (q) q.addEventListener("input", apply);
   if (reset) reset.addEventListener("click", resetAll);
+  try {
+    var uq = new URLSearchParams(location.search).get("q");
+    if (uq && q) q.value = uq;
+  } catch (e) {}
+  if (location.hash === "#dir-q" && q) q.focus();
   apply();
 })();
