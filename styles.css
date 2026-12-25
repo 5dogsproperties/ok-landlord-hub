@@ -581,7 +581,14 @@ body{line-height:1.7}
 .breadcrumb a,.jump a,details.toc li a,.site-footer a{
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   min-height:44px;
+}
+.breadcrumb a,.crumb a{
+  min-width:44px;
+  min-height:44px;
+  padding-inline:.4rem;
+  box-sizing:border-box;
 }
 details.toc summary,details.usecase summary{min-height:44px}
 .dir-toolbar{display:flex;flex-direction:column;gap:.85rem;margin:.35rem 0 1.15rem}
