@@ -131,7 +131,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grain{background-image:radial-gradient(rgba(20,28,24,.035) 1px,transparent 1px);background-size:4px 4px}
 @media (max-width:1023px){.rail-col{display:none}.jump{display:block}section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-margin-top:124px}}
-@media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.nav{display:none}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-margin-top:116px}}
+@media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.nav{display:none}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],#updates{scroll-margin-top:116px}#now-panel{scroll-margin-top:128px}}
 @media (max-width:320px){.wrap{padding:0 12px}.mast .wrap{gap:6px}.brand b{font-size:15px}.brand{gap:6px;min-width:0}}
 @media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}.draft{padding:5px 8px;font-size:10.5px}}
 @media (max-width:360px){.util .lm{display:none}.util a{padding:6px 6px}.brand b{font-size:18px}}
@@ -347,10 +347,10 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <div class="hero-now">
     <p class="hero-now-label" id="now-h">What’s happening right now?</p>
     <div class="tabs" role="tablist" aria-label="Situation">
-     <button class="chip" role="tab" aria-selected="false" data-list="moveout">Move-out turnover</button>
-     <button class="chip" role="tab" aria-selected="false" data-list="late">Late rent</button>
-     <button class="chip" role="tab" aria-selected="false" data-list="freeze">Freeze prep</button>
-     <button class="chip" role="tab" aria-selected="false" data-list="applicant">New applicant</button>
+     <button class="chip" role="tab" id="tab-moveout" aria-controls="now-panel" aria-selected="false" data-list="moveout">Move-out turnover</button>
+     <button class="chip" role="tab" id="tab-late" aria-controls="now-panel" aria-selected="false" data-list="late">Late rent</button>
+     <button class="chip" role="tab" id="tab-freeze" aria-controls="now-panel" aria-selected="false" data-list="freeze">Freeze prep</button>
+     <button class="chip" role="tab" id="tab-applicant" aria-controls="now-panel" aria-selected="false" data-list="applicant">New applicant</button>
     </div>
    </div>
    <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="hero-text-link" href="#updates">Get new playbooks by email</a><a class="hero-text-link" href="https://rentstatute.com/oklahoma/">Look up the statute</a></div>
@@ -365,7 +365,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
    <div class="mk"><span>Small OK landlords</span><span>Fort Gibson Lake STR hosts</span><span>Tahlequah · Wagoner · Tulsa</span></div>
   </div>
   <div id="now">
-   <article class="card now" id="now-panel" aria-labelledby="now-h" hidden>
+   <div class="card now" id="now-panel" role="tabpanel" aria-labelledby="now-title" hidden>
     <div class="now-top"><span class="eyebrow" style="font-size:11.5px">Interactive checklist</span><span class="pill green" id="now-saved">Saved on this device</span></div>
     <h2 id="now-title">Checklist</h2>
     <p class="sub" id="now-sub"></p>
@@ -389,7 +389,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
      </div>
      <p id="hero-updates-status" class="updates-status" role="status" aria-live="polite"></p>
     </form>
-   </article>
+   </div>
   </div>
  </div>
 </section>
@@ -698,7 +698,7 @@ function renderList(){var L=H.lists[cur];$("now-title").textContent=L.t;$("now-s
   inp.addEventListener("change",function(){var k=st.indexOf(i);if(inp.checked&&k<0)st.push(i);if(!inp.checked&&k>-1)st.splice(k,1);save();prog()});
   lab.appendChild(inp);lab.appendChild(bx);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li)});prog()}
 function prog(){var n=H.lists[cur].items.length,d=(state[cur]||[]).length;$("now-count").textContent=d+" of "+n+" done";$("now-bar").style.width=(n?d/n*100:0)+"%"}
-document.querySelectorAll("[data-list]").forEach(function(b){b.addEventListener("click",function(){cur=b.getAttribute("data-list");document.querySelectorAll("[data-list]").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});var panel=$("now-panel");panel.hidden=false;renderList();track("checklist_select",{scenario:cur});if(window.innerWidth<1100){var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}})});
+document.querySelectorAll("[data-list]").forEach(function(b){b.addEventListener("click",function(){cur=b.getAttribute("data-list");document.querySelectorAll("[data-list]").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});var panel=$("now-panel");panel.hidden=false;panel.setAttribute("aria-labelledby",b.id||"now-title");renderList();track("checklist_select",{scenario:cur});if(window.innerWidth<1100){var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}})});
 $("now-reset").addEventListener("click",function(){state[cur]=[];save();renderList()});
 $("now-copy").addEventListener("click",function(){
  var L=H.lists[cur],st=state[cur]||[];
