@@ -779,3 +779,9 @@ html{color-scheme:light dark}
   .tag.fed,.tag.sc,.tag.both,.pill.green,.pill.neutral{color:var(--ink);background:var(--surface-2);border-color:var(--line-2)}
   .usecase-body h3,.usecase-body h4,.ctrl-label,.info-item .k{color:var(--gold)}
 }
+
+
+.menu-backdrop{position:fixed;inset:56px 0 0 0;background:rgba(15,26,20,.42);z-index:45}
+.menu-backdrop[hidden]{display:none!important}
+.mast{z-index:60}
+.mob-menu[open] .mob-menu-panel{z-index:70}

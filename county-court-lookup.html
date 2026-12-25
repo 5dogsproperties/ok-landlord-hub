@@ -436,6 +436,11 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
   .usecase-body h3,.usecase-body h4,.ctrl-label,.info-item .k{color:var(--gold)}
   .rules-list li strong,.addon-note strong,.county-panel strong{color:var(--ink)}
 }
+
+.menu-backdrop{position:fixed;inset:56px 0 0 0;background:rgba(15,26,20,.42);z-index:45}
+.menu-backdrop[hidden]{display:none!important}
+.mast{z-index:60}
+.mob-menu[open] .mob-menu-panel{z-index:70}
 </style>
 </head>
 <body id="top">
@@ -1097,6 +1102,7 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
   applyFilter("all");
 })();
 </script>
+<script src="nav.js" defer></script>
 <script src="share.js" defer></script>
 <script>
 window.addEventListener("load",function(){var run=function(){var s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://5dogsproperties.goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.body.appendChild(s);};["pointerdown","keydown","touchstart","scroll"].forEach(function(ev){window.addEventListener(ev,run,{once:true,passive:true});});setTimeout(run,8000);});

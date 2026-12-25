@@ -469,6 +469,27 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
   .tag.fed,.tag.sc,.tag.both,.pill.green,.pill.neutral{color:var(--ink);background:var(--surface-2);border-color:var(--line-2)}
   .usecase-body h3,.usecase-body h4,.ctrl-label,.info-item .k{color:var(--gold)}
 }
+
+.menu-backdrop{position:fixed;inset:56px 0 0 0;background:rgba(15,26,20,.42);z-index:45}
+.menu-backdrop[hidden]{display:none!important}
+.mast{z-index:60}
+.mob-menu[open] .mob-menu-panel{z-index:70}
+
+@media (max-width:360px){
+  .hero-visual{height:160px;min-height:160px}
+  .hero-search{margin-top:10px}
+  .hero-now{margin-top:8px}
+  .hero .lede{margin-top:10px}
+  .ctas{margin-top:10px}
+  .hero-grid > div:first-child{display:flex;flex-direction:column}
+  .hero-search{order:1}
+  .hero-now{order:2}
+  .ctas{order:3}
+  .hero .lede{order:4}
+  .share-wrap{order:5}
+  .verify{order:6}
+  .mk{order:7}
+}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <nav class="util" aria-label="Sister publications"><div class="wrap">
@@ -955,7 +976,8 @@ document.querySelectorAll(".mob-menu-panel a").forEach(function(a){a.addEventLis
 var hq=$("hero-q");if(hq){hq.addEventListener("input",function(){dq.value=hq.value;query=hq.value;filt()});hq.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();dq.value=hq.value;query=hq.value;filt();$("directory").scrollIntoView({behavior:"smooth"})}})}
 try{var uq=new URLSearchParams(location.search).get("q");if(uq){dq.value=uq;query=uq;if(hq)hq.value=uq;filt()}}catch(e){}
 filt();
-</script><script src="share.js" defer></script><script>
+</script><script src="nav.js" defer></script>
+<script src="share.js" defer></script><script>
 window.addEventListener('load',function(){var run=function(){if(window.__gc)return;window.__gc=1;var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://5dogsproperties.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.body.appendChild(s);};['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,run,{once:true,passive:true});});setTimeout(run,8000);});
 </script>
 </body></html>
