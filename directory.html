@@ -217,6 +217,10 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
 .menu-backdrop[hidden]{display:none!important}
 .mast{z-index:60}
 .mob-menu[open] .mob-menu-panel{z-index:70}
+
+html.menu-open,body.menu-open{overflow:hidden}
+html.menu-open .mast{position:fixed;top:0;left:0;right:0;width:100%}
+footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inline:8px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 </style>
   <script>
   window.addEventListener("load",function(){
@@ -287,7 +291,7 @@ gtag('config', 'G-DMPNE976DK');
     <section class="hero hero--inner">
       <div class="wrap">
         <h1>Playbook directory</h1>
-        <form class="dir-search" role="search" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search playbooks, e.g. late rent, Wagoner, STR…" autocomplete="off"></form>
+        <form class="dir-search" role="search" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search playbooks" autocomplete="off"></form>
         <nav class="jump topic-chips" aria-label="Jump to a section"><a href="#screening">Screening</a> <a href="#lease-start">Lease start</a> <a href="#late-rent">Late rent</a> <a href="#move-out">Move-out &amp; deposits</a> <a href="#maintenance">Maintenance</a> <a href="#str-vs-ltr">STR vs long-term</a> <a href="#eviction">Eviction</a> <a href="#insurance">Insurance</a> <a href="#tax-records">Tax &amp; records</a> <a href="#licensing">Licensing</a> <a href="#turnovers">Turnovers</a> <a href="#leases-renewals">Leases &amp; renewals</a></nav>
         <div class="dir-toolbar">
         <div class="dir-filters" role="group" aria-label="Filter playbooks by audience">

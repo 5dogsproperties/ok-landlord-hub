@@ -13,6 +13,8 @@
   function sync() {
     var open = menu.open;
     backdrop.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
+    document.body.classList.toggle("menu-open", open);
     if (summary) summary.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
@@ -68,5 +70,9 @@
     a.addEventListener("click", function () {
       closeMenu(false);
     });
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 980) closeMenu(false);
   });
 })();

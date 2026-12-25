@@ -85,7 +85,8 @@ section[id],div[id="now"],#now-panel,article[id="glossary"],#updates{scroll-marg
 .util .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
 .util .sep{opacity:.45}
 .draft{margin-left:auto;background:var(--gold-tint);color:var(--gold-ink);border:1px solid var(--gold);font:600 11.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.mast{background:rgba(250,248,244,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.mast{background:rgba(250,248,244,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.mast::before{content:"";position:absolute;inset:0;backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);pointer-events:none;z-index:-1}
 .mast .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand b{font:700 21px/1 var(--serif);letter-spacing:-.01em}
@@ -364,6 +365,7 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
 .hero-visual-copy h1{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);margin-top:8px}
 .hero-search{margin:16px 0 0;max-width:40rem}
 .hero-search input{width:100%;min-height:48px;font:500 16px/1.2 var(--sans);padding:12px 16px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink)}
+.hero-search input:focus{border-color:var(--green);outline:3px solid var(--gold);outline-offset:2px}
 .hero .lede{margin-top:16px}
 @media (min-width:601px){
   .hero-visual{height:280px;min-height:280px;margin:18px auto 0;max-width:1200px;border-radius:18px;width:calc(100% - 56px)}
@@ -490,6 +492,10 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
   .verify{order:6}
   .mk{order:7}
 }
+
+html.menu-open,body.menu-open{overflow:hidden}
+html.menu-open .mast{position:fixed;top:0;left:0;right:0;width:100%}
+footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inline:8px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <nav class="util" aria-label="Sister publications"><div class="wrap">
@@ -521,9 +527,9 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
  <svg class="topo" viewBox="0 0 760 640" aria-hidden="true"><path d="M453.5 320.0L455.7 330.3L451.2 340.4L440.2 348.1L425.8 352.7L411.7 355.3L399.1 357.8L386.7 361.1L372.8 364.0L357.6 364.3L343.5 360.7L332.6 353.8L325.2 345.6L319.0 337.5L312.5 329.2L306.5 320.0L304.3 309.7L308.8 299.6L319.8 291.9L334.2 287.3L348.3 284.7L360.9 282.2L373.3 278.9L387.2 276.0L402.4 275.7L416.5 279.3L427.4 286.2L434.8 294.4L441.0 302.5L447.5 310.8L453.5 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/></svg>
 <div class="wrap hero-grid">
   <div>
-   <form class="hero-search dir-search" role="search" action="directory.html" method="get">
+   <form class="hero-search" role="search" action="directory.html" method="get">
     <label class="sr" for="hero-q">Search playbooks</label>
-    <input id="hero-q" type="search" name="q" autocomplete="off" placeholder="Search playbooks, e.g. late rent, Wagoner, STR…" enterkeyhint="search">
+    <input id="hero-q" type="search" name="q" autocomplete="off" placeholder="Search playbooks" enterkeyhint="search">
    </form>
    <div class="hero-now">
     <p class="hero-now-label" id="now-h">What’s happening right now?</p>

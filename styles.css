@@ -102,9 +102,17 @@ main[id]:focus{outline:none}
 /* Sticky Editorial Masthead */
 .mast{
   background:rgba(250,248,244,.95);
-  backdrop-filter:saturate(1.2) blur(8px);
   border-bottom:1px solid var(--line);
   position:sticky;top:0;z-index:40;
+}
+.mast::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  backdrop-filter:saturate(1.2) blur(8px);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px);
+  pointer-events:none;
+  z-index:-1;
 }
 .mast .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
@@ -604,11 +612,14 @@ body{line-height:1.7}
 .util a{min-height:44px}
 .mast-nav a{display:inline-flex;align-items:center;min-height:44px}
 .print-btn,.mob-menu summary{min-width:44px;min-height:44px}
-.breadcrumb a,.jump a,details.toc li a,.site-footer a{
+.breadcrumb a,.jump a,details.toc li a,.site-footer a,footer a{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   min-height:44px;
+  min-width:44px;
+  padding-inline:8px;
+  text-align:center;
 }
 .breadcrumb a,.crumb a{
   min-width:44px;
@@ -785,3 +796,6 @@ html{color-scheme:light dark}
 .menu-backdrop[hidden]{display:none!important}
 .mast{z-index:60}
 .mob-menu[open] .mob-menu-panel{z-index:70}
+html.menu-open,body.menu-open{overflow:hidden}
+html.menu-open .mast{position:fixed;top:0;left:0;right:0;width:100%}
+.hero-search.dir-search{border:0;padding:0;background:transparent;box-shadow:none}

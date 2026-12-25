@@ -196,6 +196,10 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
 .menu-backdrop[hidden]{display:none!important}
 .mast{z-index:60}
 .mob-menu[open] .mob-menu-panel{z-index:70}
+
+html.menu-open,body.menu-open{overflow:hidden}
+html.menu-open .mast{position:fixed;top:0;left:0;right:0;width:100%}
+footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inline:8px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 </style>
   <script>
   window.addEventListener("load",function(){
