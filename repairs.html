@@ -3,13 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4332'/%3E%3Cpath d='M7 25h18' stroke='%23C5922E' stroke-width='2'/%3E%3C/svg%3E">
   <title>Tenant Repair Requests: Oklahoma Landlord Playbook — OK Landlord Hub</title>
   <meta name="description" content="A practical repair-request playbook for Oklahoma landlords: intake, triage, vendors, documentation, and where the Landlord-Tenant Act comes in.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="reveal.js"></script>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--paper:#FAF8F4;--paper-2:#F3EFE6;--card:#FFFFFF;--line:#E2DCD0;--line-2:#D3CBBB;--ink:#141C18;--ink-2:#45524B;--green:#1B4332;--green-d:#133124;--green-tint:#E8F0EA;--gold:#C5922E;--gold-ink:#7C5810;--gold-tint:#FBF3DF;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:14px;--r-sm:9px;--max:1040px;--max-wide:1200px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.7 var(--sans);overflow-wrap:break-word}
+img,svg{max-width:100%;height:auto}
+a{color:var(--green)}
+.skip-link,.skip{position:absolute;left:-9999px;top:8px}
+.visually-hidden,.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+.util .wrap,.mast .wrap,.site-footer .wrap{max-width:var(--max-wide);width:100%;padding:0 28px}
+.util{background:var(--green-d);color:#E9EFEA;font-size:13px}
+.util .wrap{display:flex;align-items:center;gap:6px;min-height:38px}
+.util a{color:#E9EFEA;text-decoration:none;padding:6px 10px;border-radius:999px;display:inline-flex;gap:7px;align-items:center;white-space:nowrap;min-height:44px}
+.util .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex-shrink:0}
+.mast{background:rgba(250,248,244,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.mast .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0;min-height:44px}
+.brand b{font:700 21px/1 var(--serif);letter-spacing:-.01em}
+.brand small{font:500 11px/1 var(--mono);color:var(--ink-2);letter-spacing:.04em;text-transform:uppercase;border-left:1px solid var(--line-2);padding-left:10px}
+.mast-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.mast-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.print-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:500 13.5px/1 var(--sans);min-width:44px;min-height:44px}
+.mob-menu{display:none;position:relative}
+.mob-menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.mob-menu summary::-webkit-details-marker{display:none}
+.mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.print-meta{display:none}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);letter-spacing:-.015em;margin:0}
+.hero{padding:2.5rem 0 2rem;background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%);border-bottom:1px solid var(--line)}
+.hero--inner{padding:2.25rem 0 1.85rem}
+.kicker{font:500 12.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px;margin:0 0 .7rem}
+.kicker::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block}
+.breadcrumb{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .85rem}
+.breadcrumb a{color:var(--green);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:.4rem}
+.hero h1{font-weight:600;line-height:1.12;font-size:clamp(1.85rem,4.2vw,2.75rem);margin:0 0 .85rem;max-width:26ch;letter-spacing:-.02em}
+.hero .lede{font-size:clamp(1.04rem,1.6vw,1.18rem);line-height:1.65;color:var(--ink-2);margin:0 0 1.15rem;max-width:62ch}
+.hero .muted,.muted{color:var(--ink-2)}
+p.muted{font:500 1rem/1.55 var(--mono);color:var(--ink-2)}
+.notice{background:var(--gold-tint);border:1px solid rgba(197,146,46,.45);border-left:4px solid var(--gold);color:#5C4109;padding:1rem 1.2rem;border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:1rem;line-height:1.65;margin:1.35rem 0}
+.hero .notice{margin:1rem 0 .75rem;max-width:58ch}
+.share-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:1rem 0 0}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:10.75rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--green);font:600 14px/1 var(--sans)}
+.share-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+details.toc{margin:1.15rem 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);max-width:42rem}
+details.toc summary{cursor:pointer;padding:.75rem 1rem;font:600 .92rem/1.2 var(--sans);color:var(--green-d);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(--green)}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:0 0 .85rem}
+.jump a{color:var(--green);text-decoration:none;padding:.35rem .15rem;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.dir-toolbar{display:flex;flex-direction:column;gap:.85rem;margin:.35rem 0 1.15rem}
+.dir-search{margin:.5rem 0 1.15rem;max-width:34rem}
+.dir-search input{width:100%;min-height:46px;font:inherit;font-size:1rem;padding:.7rem 1.1rem;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink)}
+.dir-filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.dir-filter{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .95rem;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:600 1rem/1.2 var(--sans)}
+.dir-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.dir-count{margin:0;font:500 1rem/1.4 var(--mono);color:var(--ink);min-height:1.4em}
+.dir-empty[hidden]{display:none}
+.sponsor-hero-copy{max-width:58ch}
+.sponsor-hero-copy h1{font-weight:600;line-height:1.12;font-size:clamp(1.85rem,4.2vw,2.75rem);margin:0 0 .85rem}
+.sponsor-hero-copy .lede{font-size:clamp(1.04rem,1.6vw,1.18rem);line-height:1.65;color:var(--ink-2);margin:0 0 1.15rem}
+.sponsor-sample{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.35rem 1.45rem;margin:1.25rem 0}
+.photo-band{margin:0;height:clamp(110px,14vw,175px);overflow:hidden;background:var(--green-d);border-bottom:1px solid var(--line)}
+.photo-band img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-band--dir{display:none}
+@media (min-width:981px){.mast-actions{margin-left:8px}}
+@media (max-width:980px){.mast-nav{display:none}.mob-menu{display:block}.mast-actions{margin-left:auto}}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:min(100% - 2rem,var(--max))}
+  .util .wrap,.mast .wrap,.site-footer .wrap{padding:0 18px}
+  .util .label-long{display:none}
+  .mast .wrap{min-height:56px;height:auto;padding-top:6px;padding-bottom:6px;gap:10px}
+  .brand b{font-size:19px}
+  .brand small{display:none}
+  .print-btn .print-label{display:none}
+  .print-btn{width:44px;height:44px;padding:0;justify-content:center}
+  .hero--inner{padding:1.5rem 0 1.25rem}
+  .hero h1{font-size:1.7rem}
+  .hero .lede,.notice,p.muted{font-size:16px}
+}
+@media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}}
+@media (max-width:390px){.wrap{width:min(100% - 1.5rem,var(--max))}.hero h1{font-size:1.55rem}}
+@media (max-width:360px){.util a{padding:6px 6px}.brand b{font-size:18px}}
+@media (max-width:320px){.util .wrap,.mast .wrap,.site-footer .wrap{padding:0 12px}.mast .wrap{gap:6px}.brand{min-width:0;gap:6px}.brand b{font-size:15px}.mast-actions{gap:6px;flex-shrink:0}}
+  </style>
+  <script>
+  window.addEventListener("load",function(){
+    var l=document.createElement("link");
+    l.rel="stylesheet";
+    l.href="styles.css";
+    document.head.appendChild(l);
+  });
+  </script>
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+  <script src="reveal.js" defer></script>
   <link rel="canonical" href="https://oklandlordhub.com/repairs.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="OK Landlord Hub">
@@ -17,7 +113,7 @@
   <meta property="og:description" content="A practical repair-request playbook for Oklahoma landlords: intake, triage, vendors, documentation, and where the Landlord-Tenant Act comes in.">
   <meta property="og:url" content="https://oklandlordhub.com/repairs.html">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tenant repair requests: a playbook for Oklahoma landlords", "description": "A practical repair-request playbook for Oklahoma landlords: intake, triage, vendors, documentation, and where the Landlord-Tenant Act comes in.", "url": "https://oklandlordhub.com/repairs.html", "mainEntityOfPage": "https://oklandlordhub.com/repairs.html", "datePublished": "2026-10-21", "dateModified": "2026-11-28", "author": {"@type": "Organization", "name": "5 Dogs Properties"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "url": "https://oklandlordhub.com/"}, "isPartOf": {"@type": "WebSite", "name": "OK Landlord Hub", "url": "https://oklandlordhub.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a landlord have to fix something in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "For a material breach affecting health or safety, the tenant's written notice starts a 14-day period to fix it before the tenant can end the lease (on a date at least 30 days after you receive the notice) or, if the problem materially affects health and the fix costs no more than one month's rent, repair and deduct (§121(B)). Emergencies require a faster fix. See 41 O.S. §121."}}, {"@type": "Question", "name": "Is a landlord required to provide air conditioning in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "The statute requires you to keep AC you supply in safe working order (41 O.S. §118). This page doesn't cover whether you must supply AC in the first place; ask counsel."}}, {"@type": "Question", "name": "Can my tenant withhold rent for repairs?", "acceptedAnswer": {"@type": "Answer", "text": "The Act gives tenants specific remedies after written notice, including repair-and-deduct up to one month's rent (41 O.S. §121(B)). This page doesn't cover plain rent withholding; talk to counsel."}}, {"@type": "Question", "name": "Who pays for pest control?", "acceptedAnswer": {"@type": "Answer", "text": "The Act doesn't address pest control by name. Put it in your lease and ask counsel."}}, {"@type": "Question", "name": "What if the tenant won't let the repair person in?", "acceptedAnswer": {"@type": "Answer", "text": "The tenant can't unreasonably refuse entry for repairs. Give at least 1 day's notice and come at reasonable times. If the tenant refuses lawful access, you may seek an injunction or terminate the lease (41 O.S. §128)."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tenant repair requests: a playbook for Oklahoma landlords", "description": "A practical repair-request playbook for Oklahoma landlords: intake, triage, vendors, documentation, and where the Landlord-Tenant Act comes in.", "url": "https://oklandlordhub.com/repairs.html", "mainEntityOfPage": "https://oklandlordhub.com/repairs.html", "datePublished": "2026-10-21", "dateModified": "2026-11-28", "author": {"@type": "Organization", "name": "5 Dogs Properties"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "url": "https://oklandlordhub.com/"}, "isPartOf": {"@type": "WebSite", "name": "OK Landlord Hub", "url": "https://oklandlordhub.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a landlord have to fix something in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "For a material breach affecting health or safety, the tenant's written notice starts a 14-day period to fix it before the tenant can end the lease (on a date at least 30 days after you receive the notice) or, if the problem materially affects health and the fix costs no more than one month's rent, repair and deduct (§121(B)). Emergencies require a faster fix. See 41 O.S. §121."}}, {"@type": "Question", "name": "Is a landlord required to provide air conditioning in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "The statute requires you to keep AC you supply in safe working order (41 O.S. §118). This page doesn't cover whether you must supply AC in the first place; ask counsel."}}, {"@type": "Question", "name": "Can my tenant withhold rent for repairs?", "acceptedAnswer": {"@type": "Answer", "text": "The Act gives tenants specific remedies after written notice, including repair-and-deduct up to one month's rent (41 O.S. §121(B)). This page doesn't cover plain rent withholding; talk to counsel."}}, {"@type": "Question", "name": "Who pays for pest control?", "acceptedAnswer": {"@type": "Answer", "text": "The Act doesn't address pest control by name. Put it in your lease and ask counsel."}}, {"@type": "Question", "name": "What if the tenant won't let the repair person in?", "acceptedAnswer": {"@type": "Answer", "text": "The tenant can't unreasonably refuse entry for repairs. Give at least 1 day's notice, unless notice is impracticable or it's an emergency, and come at reasonable times. If the tenant refuses lawful access, you may seek an injunction or terminate the lease (41 O.S. §128)."}}]}]}</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DMPNE976DK"></script>
   <script>
@@ -29,12 +125,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="util"><div class="wrap">
+  <nav class="util" aria-label="Sister publications"><div class="wrap">
     <a href="https://rentstatute.com/oklahoma/"><span class="dot"></span>RentStatute<span class="label-long sep">·</span><span class="label-long">Oklahoma Law</span></a>
     <a href="https://oklandlordhub.com/" aria-current="page"><span class="dot" style="background:#8FB89C"></span>OK Landlord Hub<span class="label-long sep">·</span><span class="label-long">Field Playbooks</span></a>
-  </div></div>
+  </div></nav>
   <header class="mast"><div class="wrap">
-    <a class="brand" href="index.html" aria-label="OK Landlord Hub home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
+    <a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1B4332"/><circle cx="17" cy="15" r="5.5" fill="#C5922E"/><path d="M6 21.5c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#FAF8F4" stroke-width="2" stroke-linecap="round"/><path d="M6 26c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" fill="none" stroke="#8FB89C" stroke-width="2" stroke-linecap="round"/></svg><b>OK Landlord Hub</b><small>Green Country</small></a>
     <nav class="mast-nav" aria-label="Primary"><a href="index.html">Home</a><a href="directory.html" aria-current="true">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a></nav>
     <div class="mast-actions">
       <button type="button" class="print-btn" onclick="window.print()" aria-label="Print page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print page</span></button>
@@ -59,7 +155,7 @@
       </div>
     </section>
 
-    <figure class="photo-band" aria-hidden="true"><img src="img/illinois-river-tenkiller-bluffs.webp" alt="" fetchpriority="high" decoding="async"></figure>
+    <figure class="photo-band" aria-hidden="true"><img src="img/illinois-river-tenkiller-bluffs.webp" alt="" fetchpriority="low" decoding="async"></figure>
 
     <section class="section" style="padding-top:0">
       <div class="wrap">
@@ -183,7 +279,7 @@
           <div class="card">
             <h3>Getting in to fix it</h3>
             <ul>
-              <li>The tenant can't unreasonably refuse entry for repairs. Outside emergencies, give at least 1 day's notice and enter at reasonable times. In an emergency you may enter without consent. 41 O.S. §128 (<a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71777">OSCN</a>)</li>
+              <li>The tenant can't unreasonably refuse entry for repairs. Give at least 1 day's notice, unless notice is impracticable or it's an emergency, and enter at reasonable times. In an emergency you may enter without consent. 41 O.S. §128 (<a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71777">OSCN</a>)</li>
               <li><strong>Practice:</strong> never shut off utilities or lock a tenant out. A lockout is wrongful exclusion: the tenant can recover possession or end the lease and recover up to twice the monthly rent or twice actual damages, whichever is greater (41 O.S. §123 (<a href="https://law.justia.com/codes/oklahoma/title-41/section-41-123/">Justia 2025</a> · <a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71772">OSCN</a>)). Willfully or negligently cutting heat, water, electric or gas triggers the tenant remedies in 41 O.S. §121 (<a href="https://law.justia.com/codes/oklahoma/title-41/section-41-121/">Justia 2025</a> · <a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71770">OSCN</a>), subsection (C).</li>
             </ul>
           </div>
@@ -245,7 +341,7 @@
         <details class="usecase"><summary>Is a landlord required to provide air conditioning in Oklahoma?</summary><div class="usecase-body"><p>The statute requires you to keep AC you supply in safe working order (41 O.S. §118). This page doesn't cover whether you must supply AC in the first place; ask counsel.</p></div></details>
         <details class="usecase"><summary>Can my tenant withhold rent for repairs?</summary><div class="usecase-body"><p>The Act gives tenants specific remedies after written notice, including repair-and-deduct up to one month's rent (41 O.S. §121(B)). This page doesn't cover plain rent withholding; talk to counsel.</p></div></details>
         <details class="usecase"><summary>Who pays for pest control?</summary><div class="usecase-body"><p>The Act doesn't address pest control by name. Put it in your lease and ask counsel.</p></div></details>
-        <details class="usecase"><summary>What if the tenant won't let the repair person in?</summary><div class="usecase-body"><p>The tenant can't unreasonably refuse entry for repairs. Give at least 1 day's notice and come at reasonable times. If the tenant refuses lawful access, you may seek an injunction or terminate the lease (41 O.S. §128).</p></div></details>
+        <details class="usecase"><summary>What if the tenant won't let the repair person in?</summary><div class="usecase-body"><p>The tenant can't unreasonably refuse entry for repairs. Give at least 1 day's notice, unless notice is impracticable or it's an emergency, and come at reasonable times. If the tenant refuses lawful access, you may seek an injunction or terminate the lease (41 O.S. §128).</p></div></details>
       </div>
     </section>
   </main>
@@ -258,6 +354,6 @@
     </div>
   </footer>
 <script src="share.js" defer></script>
-<script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
