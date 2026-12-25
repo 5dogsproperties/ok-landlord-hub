@@ -665,6 +665,11 @@ details.usecase[hidden]{display:none}
 .jump a{
   color:var(--green);text-decoration:none;
   padding:.35rem .15rem;font-weight:500;
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.usecase-body a,.dir-intro a,.notice a,p.muted a,.local-notes a,main li a,main p a{
+  display:inline-flex;align-items:center;min-height:44px;max-width:100%;
+  padding-block:8px;box-sizing:border-box;
 }
 .jump a:hover{text-decoration:underline}
 

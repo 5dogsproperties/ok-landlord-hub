@@ -64,6 +64,7 @@ details.toc summary::-webkit-details-marker{display:none}
 details.toc summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(--green)}
 .jump{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:0 0 .85rem}
 .jump a{color:var(--green);text-decoration:none;padding:.35rem .15rem;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.usecase-body a,.dir-intro a,.notice a,p.muted a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding-block:8px;box-sizing:border-box}
 .dir-toolbar{display:flex;flex-direction:column;gap:.85rem;margin:.35rem 0 1.15rem}
 .dir-search{margin:.5rem 0 1.15rem;max-width:34rem}
 .dir-search input{width:100%;min-height:46px;font:inherit;font-size:1rem;padding:.7rem 1.1rem;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink)}
@@ -240,7 +241,11 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
   <meta property="og:title" content="Playbook directory — OK Landlord Hub">
   <meta property="og:description" content="Oklahoma landlord use cases: screening, lease start, late rent, move-out, STR vs long-term, eviction basics, insurance, taxes, licensing, turnovers, and vendors.">
   <meta property="og:url" content="https://oklandlordhub.com/directory.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://oklandlordhub.com/assets/og-oklandlordhub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://oklandlordhub.com/assets/og-oklandlordhub.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Playbook directory \u2014 OK Landlord Hub", "description": "Oklahoma landlord use cases: screening, lease start, late rent, move-out, STR vs long-term, eviction basics, insurance, taxes, licensing, turnovers, and vendors.", "url": "https://oklandlordhub.com/directory.html", "isPartOf": {"@type": "WebSite", "name": "OK Landlord Hub", "url": "https://oklandlordhub.com/"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com", "url": "https://oklandlordhub.com/"}}</script>
   <!-- Google tag (gtag.js) -->
 <script>
@@ -280,7 +285,7 @@ gtag('config', 'G-DMPNE976DK');
  <div class="mast-actions">
   <a class="iconbtn hdr-search" id="hdr-search" href="#dir-q" aria-label="Search the directory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   <button type="button" class="print-btn" onclick="window.print()" aria-label="Print page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print page</span></button>
-  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#screening">Screening</a><a href="#lease-start">Lease start</a><a href="#late-rent">Late rent</a><a href="#move-out">Move-out & deposits</a><a href="#maintenance">Maintenance</a><a href="#str-vs-ltr">STR vs long-term</a><a href="#eviction">Eviction</a><a href="#insurance">Insurance</a><a href="#tax-records">Tax & records</a><a href="#licensing">Licensing</a><a href="#turnovers">Turnovers</a><a href="#leases-renewals">Leases & renewals</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><a href="https://oklandlordhub.com/">OK Landlord Hub · Field Playbooks</a><button type="button" class="menu-print" onclick="window.print()">Print page</button></div></details>
+  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#screening">Screening</a><a href="#lease-start">Lease start</a><a href="#late-rent">Late rent</a><a href="#move-out">Move-out & deposits</a><a href="#maintenance">Maintenance</a><a href="#str-vs-ltr">STR vs long-term</a><a href="#eviction">Eviction</a><a href="#insurance">Insurance</a><a href="#tax-records">Tax & records</a><a href="#licensing">Licensing</a><a href="#turnovers">Turnovers</a><a href="#leases-renewals">Leases & renewals</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><button type="button" class="menu-print" onclick="window.print()">Print page</button></div></details>
  </div>
 </div></header>
   <div class="print-meta" aria-hidden="true">
@@ -293,7 +298,7 @@ gtag('config', 'G-DMPNE976DK');
     <section class="hero hero--inner">
       <div class="wrap">
         <h1>Playbook directory</h1>
-        <form class="dir-search" role="search" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search playbooks" autocomplete="off"></form>
+        <form class="dir-search" role="search" aria-label="Search directory" onsubmit="return false"><label for="dir-q" class="visually-hidden">Search the directory</label><input id="dir-q" type="search" placeholder="Search playbooks" autocomplete="off"></form>
         <nav class="jump topic-chips" aria-label="Jump to a section"><a href="#screening">Screening</a> <a href="#lease-start">Lease start</a> <a href="#late-rent">Late rent</a> <a href="#move-out">Move-out &amp; deposits</a> <a href="#maintenance">Maintenance</a> <a href="#str-vs-ltr">STR vs long-term</a> <a href="#eviction">Eviction</a> <a href="#insurance">Insurance</a> <a href="#tax-records">Tax &amp; records</a> <a href="#licensing">Licensing</a> <a href="#turnovers">Turnovers</a> <a href="#leases-renewals">Leases &amp; renewals</a></nav>
         <div class="dir-toolbar">
         <div class="dir-filters" role="group" aria-label="Filter playbooks by audience">

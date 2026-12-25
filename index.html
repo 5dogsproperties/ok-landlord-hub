@@ -38,7 +38,11 @@
 <meta property="og:title" content="OK Landlord Hub — Playbooks for Oklahoma landlords &amp; lake STRs">
 <meta property="og:description" content="Practical tools, forms, vendors, and checklists for Oklahoma small landlords and Fort Gibson Lake short-term rental hosts. Tahlequah, Wagoner, Tulsa.">
 <meta property="og:url" content="https://oklandlordhub.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://oklandlordhub.com/assets/og-oklandlordhub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://oklandlordhub.com/assets/og-oklandlordhub.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OK Landlord Hub \u2014 Playbooks for Oklahoma landlords &amp; lake STRs", "description": "Practical tools, forms, vendors, and checklists for Oklahoma small landlords and Fort Gibson Lake short-term rental hosts. Tahlequah, Wagoner, Tulsa.", "url": "https://oklandlordhub.com/", "isPartOf": {"@type": "WebSite", "name": "OK Landlord Hub", "url": "https://oklandlordhub.com/"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com", "url": "https://oklandlordhub.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OK Landlord Hub", "alternateName": "Oklahoma Landlord Hub", "url": "https://oklandlordhub.com/", "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com", "url": "https://oklandlordhub.com/"}}</script>
 <!-- Google tag (gtag.js) -->
@@ -171,7 +175,8 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .hero .topo{position:absolute;left:-200px;bottom:-260px;width:760px;opacity:.45;pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
 .hero h1{margin-top:16px;font-size:clamp(34px,4.8vw,56px)}
-.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.ctas{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:24px}
+.hero-tertiary{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
 .verify{margin-top:22px;display:inline-block;max-width:100%}
 .verify summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 13.5px/1 var(--sans);color:var(--green);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:9px 14px}
 .verify summary::-webkit-details-marker{display:none}
@@ -316,7 +321,9 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
 .hero-now{margin-top:18px}
 .hero-now-label{margin:0 0 10px;font:600 18px/1.3 var(--serif);color:var(--ink)}
 .hero-now .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.hero-text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.hero-text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font:500 14px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.hero-text-link:hover{color:var(--green)}
+#updates .updates-privacy a{display:inline-flex;align-items:center;min-height:44px}
 .now[hidden],.now-rest[hidden]{display:none}
 .now-rest{display:none;padding:22px}
 .now-rest h2{font-size:25px;margin:8px 0 10px}
@@ -363,12 +370,17 @@ footer.site a{display:inline-flex;align-items:center;justify-content:center;min-
 .hero-visual-copy{position:absolute;left:0;right:0;bottom:16px;z-index:1}
 .hero-visual-copy .eyebrow,.hero-visual-copy .eyebrow .eye-label{color:#F4F1E8!important}
 .hero-visual-copy h1{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);margin-top:8px}
-.hero-search{margin:16px 0 0;max-width:40rem}
+.hero-search{margin:20px 0 0;max-width:40rem}
 .hero-search input{width:100%;min-height:48px;font:500 16px/1.2 var(--sans);padding:12px 16px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink)}
 .hero-search input:focus{border-color:var(--green);outline:3px solid var(--gold);outline-offset:2px}
 .hero .lede{margin-top:16px}
 @media (min-width:601px){
   .hero-visual{height:280px;min-height:280px;margin:18px auto 0;max-width:1200px;border-radius:18px;width:calc(100% - 56px)}
+}
+@media (min-width:981px){
+  .hero-visual{height:312px;min-height:312px;margin:22px auto 0}
+  .hero-grid{margin-top:26px;padding-top:0}
+  .hero-search{margin-top:0}
 }
 @media (max-width:600px){
   .hero-visual{min-height:35vh;height:35vh}
@@ -510,7 +522,7 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
  <div class="mast-actions">
   <a class="iconbtn hdr-search" id="hdr-search" href="#hero-q" aria-label="Search playbooks"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   <button type="button" class="print-btn" onclick="window.print()" aria-label="Print page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="print-label">Print page</span></button>
-  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html" aria-current="page">Home</a><a href="directory.html">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#now">What's happening right now?</a><a href="#directory">Playbook directory</a><a href="#verify-sec">How we verify</a><a href="#law">The law, cited</a><a href="#updates">Email updates</a><a href="#useful">Was this useful?</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><a href="https://oklandlordhub.com/">OK Landlord Hub · Field Playbooks</a><button type="button" class="menu-print" onclick="window.print()">Print page</button></div></details>
+  <details class="mob-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="mob-menu-panel"><a href="index.html" aria-current="page">Home</a><a href="directory.html">Directory</a><a href="about.html">About</a><a href="sponsorship.html">Sponsor</a><a href="https://rentstatute.com/oklahoma/">The law ↗</a><p class="menu-label">On this page</p><a href="#now">What's happening right now?</a><a href="#directory">Playbook directory</a><a href="#verify-sec">How we verify</a><a href="#law">The law, cited</a><a href="#updates">Email updates</a><a href="#useful">Was this useful?</a><p class="menu-label">Sister sites</p><a href="https://rentstatute.com/oklahoma/">RentStatute · Oklahoma Law</a><button type="button" class="menu-print" onclick="window.print()">Print page</button></div></details>
  </div>
 </div></header>
 <main id="main">
@@ -529,7 +541,7 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
  <svg class="topo" viewBox="0 0 760 640" aria-hidden="true"><path d="M453.5 320.0L455.7 330.3L451.2 340.4L440.2 348.1L425.8 352.7L411.7 355.3L399.1 357.8L386.7 361.1L372.8 364.0L357.6 364.3L343.5 360.7L332.6 353.8L325.2 345.6L319.0 337.5L312.5 329.2L306.5 320.0L304.3 309.7L308.8 299.6L319.8 291.9L334.2 287.3L348.3 284.7L360.9 282.2L373.3 278.9L387.2 276.0L402.4 275.7L416.5 279.3L427.4 286.2L434.8 294.4L441.0 302.5L447.5 310.8L453.5 320.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.13" stroke-width="1.2"/></svg>
 <div class="wrap hero-grid">
   <div>
-   <form class="hero-search" role="search" action="directory.html" method="get">
+   <form class="hero-search" role="search" aria-label="Search playbooks (hero)" action="directory.html" method="get">
     <label class="sr" for="hero-q">Search playbooks</label>
     <input id="hero-q" type="search" name="q" autocomplete="off" placeholder="Search playbooks" enterkeyhint="search">
    </form>
@@ -543,7 +555,7 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
     </div>
    </div>
    <p class="lede">Which tools, forms, vendors and checklists to reach for, with local notes for Tahlequah, Wagoner, Tulsa and Fort Gibson Lake. Practical ops, not legal advice.</p>
-   <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="hero-text-link" href="#updates">Get new playbooks by email</a><a class="hero-text-link" href="https://rentstatute.com/oklahoma/">Look up the statute</a></div>
+   <div class="ctas"><a class="btn" href="#directory">Open the directory <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="hero-tertiary"><a class="hero-text-link" href="#updates">Get new playbooks by email</a><a class="hero-text-link" href="https://rentstatute.com/oklahoma/">Look up the statute</a></p></div>
    <div class="share-wrap"><button type="button" class="share-btn" data-share data-share-url="https://oklandlordhub.com/" data-share-text="Playbooks for Oklahoma landlords and Fort Gibson Lake STR hosts"><svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span class="share-label">Share / Copy Link</span></button><span class="share-live" aria-live="polite"></span></div>
    <details class="verify" id="verify"><summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> How we verify <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
     <div class="card vbody"><ul>
@@ -588,7 +600,7 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
   <section class="sec" id="directory" aria-labelledby="dir-h" style="border-top:0;padding-top:48px">
    <div class="sec-head"><div><div class="eyebrow">Playbook directory</div><h2 id="dir-h" style="margin-top:10px">Pick your market. Pick the&nbsp;job.</h2><p>Every card shows the one‑line summary, market, format and update date before you open it.</p></div></div>
    <div class="filters">
-    <div class="dir-search" role="search">
+    <div class="dir-search" role="search" aria-label="Search directory">
      <span style="color:var(--ink-2);display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
      <label class="sr" for="dir-q">Search playbooks, forms, or cities</label>
      <input id="dir-q" type="search" autocomplete="off" placeholder="Search playbooks or cities">
@@ -895,7 +907,7 @@ function setTabState(active){
   x.setAttribute("tabindex",on?"0":"-1");
  });
 }
-function activateTab(btn){
+function activateTab(btn,opts){
  cur=btn.getAttribute("data-list");
  setTabState(btn);
  var panel=$("now-panel");
@@ -904,11 +916,18 @@ function activateTab(btn){
  if(rest)rest.hidden=true;
  panel.setAttribute("aria-labelledby",btn.id||"now-title");
  renderList();
- track("checklist_select",{scenario:cur});
- if(window.innerWidth<1100){
+ if(!(opts&&opts.silent))track("checklist_select",{scenario:cur});
+ if(!(opts&&opts.skipScroll)&&window.innerWidth<1100){
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
  }
+}
+function syncDesktopChecklist(){
+ if(window.innerWidth<1100)return;
+ var panel=$("now-panel");
+ if(panel&&!panel.hidden)return;
+ var selected=document.querySelector('[data-list][aria-selected="true"]');
+ activateTab(selected||$("tab-late"),{skipScroll:true,silent:true});
 }
 document.querySelectorAll("[data-list]").forEach(function(b,i,tabs){
  b.addEventListener("click",function(){activateTab(b)});
@@ -924,6 +943,8 @@ document.querySelectorAll("[data-list]").forEach(function(b,i,tabs){
   activateTab(tabs[n]);
  });
 });
+syncDesktopChecklist();
+window.addEventListener("resize",syncDesktopChecklist);
 $("now-reset").addEventListener("click",function(){state[cur]=[];save();renderList()});
 $("now-copy").addEventListener("click",function(){
  var L=H.lists[cur],st=state[cur]||[];
