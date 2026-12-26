@@ -210,6 +210,8 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .items input:checked~.tx .t{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line-2)}
 .items .law{display:inline-flex;margin-top:5px;font:500 12px/1 var(--mono);color:var(--green);text-decoration:none;background:var(--green-tint);border:1px solid #CFE0D4;padding:5px 8px;border-radius:6px;gap:6px}
 .items .law:hover{text-decoration:underline}
+.now-more{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:8px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--green);font:600 15px/1.2 var(--sans);cursor:pointer}
+.now-more[hidden]{display:none!important}
 .now-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2)}
 .now-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .linkbtn{background:none;border:0;color:var(--green);font:600 13.5px/1 var(--sans);cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
@@ -290,14 +292,25 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 #updates .updates-privacy a{overflow-wrap:anywhere}
 .hp-field{position:absolute;left:0;top:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}
 @media (max-width:560px){#updates .updates-form{padding:16px}#updates .updates-row{flex-direction:column}#updates .updates-btn{width:100%;min-width:0}}
-@media (max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:1100px){
+  .hero-grid{display:flex;flex-direction:column;gap:18px}
+  .hero-grid > div:first-child{display:contents}
+  .hero-search{order:1}
+  .hero-now{order:2}
+  #now{order:3}
+  .hero .lede{order:4}
+  .ctas{order:5}
+  .share-wrap{order:6}
+  .verify{order:7}
+  .mk{order:8}
+}
 @media (max-width:1023px){.layout{grid-template-columns:minmax(0,1fr)}.snap-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.dcard h4{font-size:17px}}
 @media (max-width:400px){.hero .eyebrow{flex-wrap:wrap;row-gap:6px}.hero .eyebrow .eye-label{flex:1 0 100%;white-space:nowrap;letter-spacing:0;font-size:11px}.snap{padding-left:16px;padding-right:16px}.snap-top h3{font-size:17px;white-space:nowrap}}
 @media (max-width:340px){.hero .eyebrow .eye-label{font-size:10.5px}.snap{padding-left:8px;padding-right:8px}.snap-top h3{font-size:16px}.dcard h4{font-size:16px;padding-left:8px;padding-right:8px}.count{white-space:nowrap}}
 @media (max-width:760px){.hero{padding:22px 0 30px}.hero h1{font-size:34px;margin-top:12px}.hero .lede{font-size:16.5px;margin-top:10px}.ctas{margin-top:18px}.ctas .btn{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:minmax(0,1fr)}#vgrid{grid-template-columns:minmax(0,1fr)!important}.now{padding:20px 18px 16px}.now::before{left:18px;right:18px}.flabel{min-width:100%;margin-bottom:-4px}.dir-search kbd{display:none}.count{margin-left:0}.seg button{padding:9px 11px;font-size:13px}.chip{padding:9px 12px;font-size:13px}.mk{display:none}}
 @media (max-width:359px){.hero h1{font-size:28px}}
-@media print{.util,.mast,.jump,.rail-col,#directory,#verify-sec,#law,#updates,#useful,footer,.now .tabs,.now-acts,.ctas,.verify,.mk,.topo,.share-wrap,.share-btn,.updates-share{display:none!important}.hero{background:#fff;border:0;padding:0}.hero-grid{display:block}.now{box-shadow:none;border:1px solid #999}.items label{padding:6px 0}}
+@media print{.util,.mast,.jump,.rail-col,#directory,#verify-sec,#law,#updates,#useful,footer,.now .tabs,.now-acts,.now-more,.ctas,.verify,.mk,.topo,.share-wrap,.share-btn,.updates-share{display:none!important}.hero{background:#fff;border:0;padding:0}.hero-grid{display:block}.now{box-shadow:none;border:1px solid #999}.items label{padding:6px 0}.items li[hidden]{display:list-item!important}}
 
 @page{margin:0.65in}
 @media print{body{background:#fff!important;color:#000!important;font:400 10.5pt/1.45 var(--sans)!important}h1,h2,h3{color:#000!important;break-after:avoid;page-break-after:avoid}.now,.card{break-inside:avoid;page-break-inside:avoid;background:#fff!important;color:#000!important}}
@@ -310,7 +323,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .nav a,.util a{display:inline-flex;align-items:center}
 .jump summary,.verify summary,.dcard details summary{min-height:44px}
 .jump nav a,.rail li a{min-height:44px;display:flex;align-items:center}
-.btn,.chip,.seg button,.linkbtn,.items .law{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.btn,.chip,.seg button,.linkbtn,.items .law,.now-more{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 .items .law{white-space:normal}
 .items label{min-height:44px}
 .iconbtn{width:44px;height:44px}
@@ -402,7 +415,7 @@ a:hover{color:#9AD4B4}
 .mast{background:rgba(15,26,20,.94);border-bottom-color:var(--line)}
 .brand,.brand b,.nav a,.mast-nav a,.iconbtn,.print-btn,.mob-menu summary{color:var(--ink)}
 .nav a:hover,.mast-nav a:hover,.mob-menu-panel a:hover{background:var(--surface-2);color:var(--ink)}
-.card,.dcard,.now,.now-rest,.usecase,details.toc,.dir-search,.chip,.dir-filter,.share-btn,.print-btn,.iconbtn,.mob-menu summary,.mob-menu-panel,.jump nav,.verify summary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.card,.dcard,.now,.now-rest,.usecase,details.toc,.dir-search,.chip,.dir-filter,.share-btn,.print-btn,.iconbtn,.mob-menu summary,.mob-menu-panel,.jump nav,.verify summary,.now-more{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .notice{background:#2A2414;border-color:#6A5420;color:#F3E2B0}
 .notice a,.local-notes a{color:var(--accent)}
 .local-notes{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
@@ -415,7 +428,7 @@ h1,h2,h3,h4{color:var(--ink)}
 .lede,.muted,.sub,p.muted,.breadcrumb{color:var(--muted)}
 .kicker,.eyebrow,.kicker a{color:var(--accent)}
 .btn{background:var(--green);border-color:var(--green);color:#fff}
-.btn.ghost,.btn-outline{background:var(--surface);color:var(--accent);border-color:var(--line-2)}
+.btn.ghost,.btn-outline,.now-more{background:var(--surface);color:var(--accent);border-color:var(--line-2)}
 .chip[aria-pressed="true"],.chip[aria-selected="true"],.dir-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .dir-search input,.updates-email,input,textarea,select{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
 #updates .updates-form{color-scheme:dark}
@@ -495,14 +508,15 @@ th,table.data th{background:var(--surface-2);color:var(--muted)}
   .hero-now{margin-top:8px}
   .hero .lede{margin-top:10px}
   .ctas{margin-top:10px}
-  .hero-grid > div:first-child{display:flex;flex-direction:column}
+  .hero-grid > div:first-child{display:contents}
   .hero-search{order:1}
   .hero-now{order:2}
-  .ctas{order:3}
+  #now{order:3}
   .hero .lede{order:4}
-  .share-wrap{order:5}
-  .verify{order:6}
-  .mk{order:7}
+  .ctas{order:5}
+  .share-wrap{order:6}
+  .verify{order:7}
+  .mk{order:8}
 }
 
 body.menu-open{position:fixed;left:0;right:0;width:100%}
@@ -584,6 +598,7 @@ footer a,.site-footer a,footer.site a{min-width:44px;min-height:44px;padding-inl
     <p class="sub" id="now-sub"></p>
     <div class="prog"><div class="barw"><div class="barf" id="now-bar"></div></div><b id="now-count">0 of 0 done</b></div>
     <ul class="items" id="now-items"></ul>
+    <button type="button" class="now-more" id="now-more" hidden aria-expanded="false" aria-controls="now-items">Show all 7 steps</button>
     <div class="now-foot">
      <div class="now-acts">
       <button type="button" class="btn ghost sm" id="now-copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy checklist</span></button>
@@ -890,15 +905,25 @@ $("hdr-search").addEventListener("click",function(e){e.preventDefault();var hq=$
 document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==dq&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("directory").scrollIntoView();dq.focus({preventScroll:true});dq.select()}});
 
 /* checklists + copy + print */
-var cur="moveout",state={};try{state=JSON.parse(localStorage.getItem("okhub-mock-checks-v2")||"{}")}catch(e){state={}}
+var cur="moveout",state={},listExpanded=false;try{state=JSON.parse(localStorage.getItem("okhub-mock-checks-v2")||"{}")}catch(e){state={}}
 var ck='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 function save(){try{localStorage.setItem("okhub-mock-checks-v2",JSON.stringify(state))}catch(e){}}
 function track(name, params){if(typeof window.gtag==="function")window.gtag("event",name,params||{})}
+function applyListCollapse(){
+ var L=H.lists[cur],n=L.items.length,more=$("now-more"),items=$("now-items").querySelectorAll("li");
+ var collapsible=n>4;
+ if(!collapsible)listExpanded=true;
+ items.forEach(function(li,i){li.hidden=collapsible&&!listExpanded&&i>=4});
+ if(!more)return;
+ more.hidden=!collapsible;
+ more.setAttribute("aria-expanded",listExpanded?"true":"false");
+ more.textContent=listExpanded?"Show fewer steps":("Show all "+n+" steps");
+}
 function renderList(){var L=H.lists[cur];$("now-title").textContent=L.t;$("now-sub").textContent=L.sub;var ul=$("now-items");ul.innerHTML="";var st=state[cur]||(state[cur]=[]);
  L.items.forEach(function(it,i){var li=document.createElement("li");var lab=document.createElement("label");var inp=document.createElement("input");inp.type="checkbox";inp.checked=st.indexOf(i)>-1;inp.setAttribute("data-i",i);var bx=document.createElement("span");bx.className="box";bx.innerHTML=ck;var tx=document.createElement("span");tx.className="tx";var t=document.createElement("span");t.className="t";t.textContent=it[0];tx.appendChild(t);
   if(it[2]){var br=document.createElement("br");tx.appendChild(br);var a=document.createElement("a");a.className="law";a.href=it[2];a.textContent=(it[1]||"RentStatute")+" ↗";if(!it[1]&&(it[2].indexOf("oklandlordhub.com")>-1||it[2].indexOf("ok-landlord-hub")>-1))a.textContent="Hub playbook ↗";tx.appendChild(a)}
   inp.addEventListener("change",function(){var k=st.indexOf(i);if(inp.checked&&k<0)st.push(i);if(!inp.checked&&k>-1)st.splice(k,1);save();prog()});
-  lab.appendChild(inp);lab.appendChild(bx);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li)});prog()}
+  lab.appendChild(inp);lab.appendChild(bx);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li)});applyListCollapse();prog()}
 function prog(){var n=H.lists[cur].items.length,d=(state[cur]||[]).length;$("now-count").textContent=d+" of "+n+" done";$("now-bar").style.width=(n?d/n*100:0)+"%"}
 function setTabState(active){
  document.querySelectorAll("[data-list]").forEach(function(x){
@@ -909,6 +934,7 @@ function setTabState(active){
 }
 function activateTab(btn,opts){
  cur=btn.getAttribute("data-list");
+ listExpanded=false;
  setTabState(btn);
  var panel=$("now-panel");
  var rest=$("now-rest");
@@ -922,8 +948,7 @@ function activateTab(btn,opts){
   panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
  }
 }
-function syncDesktopChecklist(){
- if(window.innerWidth<1100)return;
+function syncDefaultChecklist(){
  var panel=$("now-panel");
  if(panel&&!panel.hidden)return;
  var selected=document.querySelector('[data-list][aria-selected="true"]');
@@ -943,8 +968,9 @@ document.querySelectorAll("[data-list]").forEach(function(b,i,tabs){
   activateTab(tabs[n]);
  });
 });
-syncDesktopChecklist();
-window.addEventListener("resize",syncDesktopChecklist);
+syncDefaultChecklist();
+window.addEventListener("resize",syncDefaultChecklist);
+$("now-more").addEventListener("click",function(){listExpanded=!listExpanded;applyListCollapse()});
 $("now-reset").addEventListener("click",function(){state[cur]=[];save();renderList()});
 $("now-copy").addEventListener("click",function(){
  var L=H.lists[cur],st=state[cur]||[];
