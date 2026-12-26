@@ -772,6 +772,10 @@ html{color-scheme:light dark}
   .topic-chips{gap:6px}
   .topic-chips a{padding:10px 8px;min-height:44px}
 }
+@media (min-width:341px) and (max-width:359px){
+  .topic-chips{gap:6px}
+  .topic-chips a{padding:10px 11px;min-height:44px}
+}
 .site-footer,.footer.site,footer.site{font-family:var(--sans)}
 
 
