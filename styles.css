@@ -768,6 +768,10 @@ html{color-scheme:light dark}
   .print-btn .print-label{display:none}
   .print-btn{width:44px;height:44px;padding:0;justify-content:center}
 }
+@media (max-width:340px){
+  .topic-chips{gap:6px}
+  .topic-chips a{padding:10px 8px;min-height:44px}
+}
 .site-footer,.footer.site,footer.site{font-family:var(--sans)}
 
 
